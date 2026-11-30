@@ -1,0 +1,18 @@
+# Decisions log: custody reconciliation engine
+
+One line per decision, newest last. Only decisions I made go here; the reasons are in the Why column.
+
+| Date | Decision | Why |
+|---|---|---|
+| 27 Nov 2026 | **Scenario: custody reconciliation.** Three funds' own books against their custodian's daily reports, for securities and cash. | It is the daily work of a securities services team. Its cash half is also a bank-statement reconciliation. Not chosen: bank statement against the ledger (a smaller part of the same thing) and intercompany (too hard to make realistic). |
+| 27 Nov 2026 | **Data: synthetic, seeded, with an answer key.** A generator makes one true month and records it twice (books and custodian), plants breaks on purpose, and writes `data/ground_truth.csv`. The engine never reads the answer key; it only scores the engine. | No real custody data is public. A known answer turns "it seems to work" into a measured score. |
+| 27 Nov 2026 | **Size: medium.** 3 fictional funds, 40 fictional securities (USD, EUR, HKD), October 2026 (22 business days), about 1,900 records a side. Set in `config.py`. | About 20 cases per break type, so one miss moves a type's score by about 5 points, and a day's file still reads in Excel. Far more breaks than real books have, on purpose. |
+| 27 Nov 2026 | **Nine break types:** late settlement (timing), missing on one side, quantity, amount, corporate action not booked (split or dividend), FX rate, fee not booked, duplicate booking, withholding tax (30% withheld instead of 15%). | The everyday breaks of a custody reconciliation; each one can be found and labelled by a rule. |
+| 27 Nov 2026 | **Three look-alikes that must match, not break:** rounding inside the tolerance, a ticker instead of an ISIN, one trade settled in two deliveries. | A reconciliation that raises false breaks wastes the team's day. Each look-alike tests one matching pass. |
+| 27 Nov 2026 | **Tolerances:** shares must match exactly; cash within USD 5, EUR 5 or HKD 40. | A percentage would let real money through on large trades: 0.01% of USD 10m is USD 1,000. |
+| 27 Nov 2026 | **Score the look-alikes too,** and **score after each matching pass.** | The headline counts breaks found and false breaks raised; the README shows what each pass adds. |
+| 27 Nov 2026 | **Trades carry the fund's reference, which the custodian echoes back; the first pass pairs on it.** | A matching key that includes the quantity could never pair a quantity mismatch: it would show as two "missing" breaks instead of one quantity break. |
+| 27 Nov 2026 | **The custodian also sends a daily pending report** (trades past their settlement date that have not settled, with the reason). | Without it, on the first day a late settlement and a trade the custodian never received look the same. |
+| 27 Nov 2026 | **Score on five fresh seeds too,** and say plainly what that proves. | I design both the data and the engine. Fresh seeds show the score is not luck of one dataset; they cannot show it catches breaks nobody designed. |
+| 27 Nov 2026 | **Fictional names, real conventions:** ISINs with a valid check digit; US settlement T+1, Europe and Hong Kong T+2; Hong Kong closed on 1 and 19 October 2026. | No real company gets a fake split, and the data still behaves like the real thing. |
+| 27 Nov 2026 | **AI investigation notes: decide at Phase 6.** | Only if the engine and its controls are done by about 9 December. |
