@@ -1,1 +1,2 @@
 business_date,record_id,account_id,client_ref,isin,quantity,currency,amount,settle_date,status,reason
+2026-10-29,P000083,AUR01,AUR01-T00322,US1689768463,11800,USD,-2753253.94,2026-10-20,PENDING,CLAC

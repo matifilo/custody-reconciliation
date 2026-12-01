@@ -1,1 +1,2 @@
 business_date,record_id,account_id,client_ref,isin,quantity,currency,amount,settle_date,status,reason
+2026-10-05,P000001,VIS01,VIS01-T00016,NL3186032084,33600,EUR,-2301742.30,2026-10-05,PENDING,CLAC

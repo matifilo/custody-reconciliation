@@ -1,1 +1,225 @@
 gt_id,kind,type,side,account_id,security_id,currency,books_records,custodian_records,qty_diff,amount_diff,first_day,clears_on,note
+GT001,break,TIMING,books,AUR01,BM4541465905,HKD,B000520,C000934,136700,-6722164.40,2026-10-13,2026-10-20,Settled 4 business days late: the seller was short of shares
+GT002,break,TIMING,books,AUR01,HK8538012915,HKD,B001199,C001305,-61200,5647159.01,2026-10-23,2026-10-26,Settled 1 business day late: the buyer was short of cash
+GT003,break,TIMING,books,VIS01,FR1055008759,EUR,B001173,C001546,26700,-2133595.26,2026-10-22,2026-10-28,Settled 4 business days late: the seller was short of shares
+GT004,break,TIMING,books,AUR01,US8768045713,USD,B001039,C001071,17100,-2708112.38,2026-10-20,2026-10-21,Settled 1 business day late: the seller was short of shares
+GT005,break,TIMING,books,AUR01,US1689768463,USD,B001035,C001663,11800,-2753253.94,2026-10-20,2026-10-30,Settled 8 business days late: the seller was short of shares
+GT006,break,TIMING,books,AUR01,US6455681519,USD,B000855,C000948,-3000,937720.90,2026-10-16,2026-10-20,Settled 2 business days late: the buyer was short of cash
+GT007,break,TIMING,books,AUR01,BM4541465905,HKD,B000334,C000536,312900,-15371071.70,2026-10-09,2026-10-13,Settled 2 business days late: the seller was short of shares
+GT008,break,TIMING,books,CAL01,US1141707539,USD,B000892,C001507,3500,-455857.82,2026-10-16,2026-10-28,Settled 8 business days late: the seller was short of shares
+GT009,break,TIMING,books,AUR01,BM4541465905,HKD,B000937,C001218,46100,-2236967.92,2026-10-21,2026-10-23,Settled 2 business days late: the seller was short of shares
+GT010,break,TIMING,books,CAL01,DE8416229484,EUR,B000719,C001243,-6000,899969.79,2026-10-15,2026-10-23,Settled 6 business days late: the buyer was short of cash
+GT011,break,TIMING,books,CAL01,US1141707539,USD,B000371,C000567,-17200,2219581.65,2026-10-08,2026-10-13,Settled 3 business days late: the buyer was short of cash
+GT012,break,TIMING,books,AUR01,US6455681519,USD,B000867,C001054,5900,-1832865.98,2026-10-16,2026-10-21,Settled 3 business days late: the seller was short of shares
+GT013,break,TIMING,books,CAL01,US1141707539,USD,B000972,C001246,2400,-309346.60,2026-10-19,2026-10-23,Settled 4 business days late: the seller was short of shares
+GT014,break,TIMING,books,CAL01,NL3186032084,EUR,B001507,C001599,-35300,2368504.16,2026-10-28,2026-10-29,Settled 1 business day late: the buyer was short of cash
+GT015,break,TIMING,books,CAL01,DE8416229484,EUR,B000959,C001245,8700,-1351611.47,2026-10-20,2026-10-23,Settled 3 business days late: the seller was short of shares
+GT016,break,TIMING,books,VIS01,FR1055008759,EUR,B000573,C000769,23000,-1972545.78,2026-10-13,2026-10-15,Settled 2 business days late: the seller was short of shares
+GT017,break,TIMING,books,CAL01,NL3186032084,EUR,B000195,C000311,13400,-956836.18,2026-10-07,2026-10-08,Settled 1 business day late: the seller was short of shares
+GT018,break,TIMING,books,VIS01,ES6425247763,EUR,B000320,C000594,-3800,614722.48,2026-10-08,2026-10-13,Settled 3 business days late: the buyer was short of cash
+GT019,break,TIMING,books,AUR01,BM2105218546,HKD,B001210,C001400,-854800,22290581.13,2026-10-23,2026-10-27,Settled 2 business days late: the buyer was short of cash
+GT020,break,TIMING,books,VIS01,NL3186032084,EUR,B000083,C000253,33600,-2301742.30,2026-10-05,2026-10-07,Settled 2 business days late: the seller was short of shares
+GT021,break,TIMING,books,VIS01,ES6425247763,EUR,B000411,C000767,6100,-988144.83,2026-10-09,2026-10-15,Settled 4 business days late: the seller was short of shares
+GT022,break,TIMING,books,VIS01,DE9728379298,EUR,B000317,C001027,5100,-399223.51,2026-10-08,2026-10-20,Settled 8 business days late: the seller was short of shares
+GT023,break,TIMING,books,AUR01,HK5846450605,HKD,B000108,C000280,-48300,6243032.92,2026-10-06,2026-10-08,Settled 2 business days late: the buyer was short of cash
+GT024,break,TIMING,books,AUR01,KY1189557998,HKD,B001196,C001472,-492200,15196455.97,2026-10-23,2026-10-28,Settled 3 business days late: the buyer was short of cash
+GT025,break,TIMING,books,CAL01,HK9145244107,HKD,B001243,C001508,-249300,15780274.92,2026-10-23,2026-10-28,Settled 3 business days late: the buyer was short of cash
+GT026,break,MISSING,books,AUR01,US7847267140,USD,B001643,,5800,-1446779.03,2026-10-29,,"Booked, but never instructed: the custodian has no record of it"
+GT027,break,MISSING,books,CAL01,KY8319489398,HKD,B001415,,-68000,9541067.08,2026-10-27,,"Booked, but never instructed: the custodian has no record of it"
+GT028,break,MISSING,books,CAL01,ES6425247763,EUR,B000305,,-6700,1082245.61,2026-10-08,,"Booked, but never instructed: the custodian has no record of it"
+GT029,break,MISSING,books,AUR01,HK8538012915,HKD,B001213,,147400,-13598549.88,2026-10-23,,"Booked, but never instructed: the custodian has no record of it"
+GT030,break,MISSING,books,AUR01,BM2105218546,HKD,B001538,,-571000,14878527.02,2026-10-29,,"Booked, but never instructed: the custodian has no record of it"
+GT031,break,MISSING,books,AUR01,US7847267140,USD,B000008,,-9900,2614569.06,2026-10-02,,"Booked, but never instructed: the custodian has no record of it"
+GT032,break,MISSING,books,AUR01,HK8538012915,HKD,B000426,,-204400,18917976.28,2026-10-12,,"Booked, but never instructed: the custodian has no record of it"
+GT033,break,MISSING,books,AUR01,BM4541465905,HKD,B000434,,-177400,8654564.55,2026-10-12,,"Booked, but never instructed: the custodian has no record of it"
+GT034,break,MISSING,books,AUR01,US7847267140,USD,B001291,,-3000,711184.23,2026-10-23,,"Booked, but never instructed: the custodian has no record of it"
+GT035,break,MISSING,books,CAL01,HK6820525891,HKD,B000641,,-90500,5855135.97,2026-10-14,,"Booked, but never instructed: the custodian has no record of it"
+GT036,break,MISSING,custodian,VIS01,,EUR,,C001215,,-918621.25,2026-10-22,,"Investor subscription at the custodian, not booked"
+GT037,break,MISSING,custodian,AUR01,,USD,,C000720,,-4506387.39,2026-10-15,,"Investor subscription at the custodian, not booked"
+GT038,break,MISSING,custodian,CAL01,,USD,,C000581,,3566471.27,2026-10-13,,"Investor redemption at the custodian, not booked"
+GT039,break,MISSING,custodian,VIS01,,EUR,B001425,C000879,,-1003142.00,2026-10-16,2026-10-23,"Investor subscription at the custodian, not booked, booked 2026-10-23"
+GT040,break,MISSING,custodian,VIS01,,EUR,,C001662,,2256207.75,2026-10-29,,"Investor redemption at the custodian, not booked"
+GT041,break,MISSING,custodian,AUR01,KY1189557998,HKD,,C000647,-31000,0.00,2026-10-14,,"31,000 shares received free of payment (an in-kind transfer), not booked"
+GT042,break,MISSING,custodian,CAL01,US6987973095,USD,,C001638,-26000,0.00,2026-10-29,,"26,000 shares received free of payment (an in-kind transfer), not booked"
+GT043,break,MISSING,custodian,CAL01,FR6628360165,EUR,,C000252,-25000,0.00,2026-10-07,,"25,000 shares received free of payment (an in-kind transfer), not booked"
+GT044,break,MISSING,custodian,AUR01,KY0659397612,HKD,B001384,C000984,-38000,0.00,2026-10-20,2026-10-23,"38,000 shares received free of payment (an in-kind transfer), not booked, booked 2026-10-23"
+GT045,break,MISSING,custodian,VIS01,DE9728379298,EUR,,C000881,-49000,0.00,2026-10-16,,"49,000 shares received free of payment (an in-kind transfer), not booked"
+GT046,break,QUANTITY,both,CAL01,HK5846450605,HKD,B000146,C000147,164800,-21373705.51,2026-10-06,,"Books show the order size, 329,600 shares; the custodian settled the fill, 164,800"
+GT047,break,QUANTITY,both,VIS01,NL3186032084,EUR,B000828,C000869,1600,-107829.89,2026-10-16,,"Books show the order size, 8,200 shares; the custodian settled the fill, 6,600"
+GT048,break,QUANTITY,both,VIS01,FR6628360165,EUR,B000072,C000090,3000,-434647.22,2026-10-05,,"Books show the order size, 6,000 shares; the custodian settled the fill, 3,000"
+GT049,break,QUANTITY,both,VIS01,NL2983695796,EUR,B001106,C001133,1100,-162430.17,2026-10-21,,"Books show the order size, 5,400 shares; the custodian settled the fill, 4,300"
+GT050,break,QUANTITY,both,CAL01,US8196727312,USD,B000042,C000036,3900,-968854.19,2026-10-02,,"Books show the order size, 11,600 shares; the custodian settled the fill, 7,700"
+GT051,break,QUANTITY,both,CAL01,KY8319489398,HKD,B001150,C001173,20200,-2896511.53,2026-10-22,,"Books show the order size, 101,200 shares; the custodian settled the fill, 81,000"
+GT052,break,QUANTITY,both,CAL01,US1141707539,USD,B001070,C001020,9500,-1206532.97,2026-10-20,,"Books show the order size, 28,500 shares; the custodian settled the fill, 19,000"
+GT053,break,QUANTITY,both,CAL01,DE8416229484,EUR,B001324,C001351,-3400,511274.23,2026-10-26,,"Books show the order size, 16,800 shares; the custodian settled the fill, 13,400"
+GT054,break,QUANTITY,both,AUR01,HK8413301755,HKD,B000186,C000195,65500,-9944594.81,2026-10-07,,"Books show the order size, 131,000 shares; the custodian settled the fill, 65,500"
+GT055,break,QUANTITY,both,CAL01,HK9145244107,HKD,B001589,C001612,-26800,1627285.95,2026-10-29,,"Books show the order size, 134,200 shares; the custodian settled the fill, 107,400"
+GT056,break,QUANTITY,both,VIS01,ES6425247763,EUR,B000663,C000689,2400,-382583.20,2026-10-14,,"Books show the order size, 11,900 shares; the custodian settled the fill, 9,500"
+GT057,break,QUANTITY,both,AUR01,US1689768463,USD,B000018,C000017,1600,-377164.49,2026-10-02,,"Books show the order size, 4,800 shares; the custodian settled the fill, 3,200"
+GT058,break,QUANTITY,both,VIS01,IT2226468612,EUR,B000408,C000436,-2100,155469.23,2026-10-09,,"Books show the order size, 10,400 shares; the custodian settled the fill, 8,300"
+GT059,break,QUANTITY,both,AUR01,US7513627015,USD,B000011,C000010,700,-136848.39,2026-10-02,,"Books show the order size, 2,200 shares; the custodian settled the fill, 1,500"
+GT060,break,QUANTITY,both,CAL01,NL2983695796,EUR,B000461,C000483,-1100,160035.94,2026-10-12,,"Books show the order size, 5,500 shares; the custodian settled the fill, 4,400"
+GT061,break,QUANTITY,both,AUR01,US6455681519,USD,B000265,C000206,9300,-2979348.93,2026-10-07,,"Books show the order size, 18,600 shares; the custodian settled the fill, 9,300"
+GT062,break,QUANTITY,both,VIS01,IT0737028388,EUR,B000230,C000259,-17900,744267.68,2026-10-07,,"Books show the order size, 35,800 shares; the custodian settled the fill, 17,900"
+GT063,break,QUANTITY,both,CAL01,KY8319489398,HKD,B000791,C000827,66800,-9260435.90,2026-10-16,,"Books show the order size, 133,600 shares; the custodian settled the fill, 66,800"
+GT064,break,QUANTITY,both,VIS01,FR6628360165,EUR,B000507,C000533,-5000,782708.45,2026-10-12,,"Books show the order size, 15,000 shares; the custodian settled the fill, 10,000"
+GT065,break,QUANTITY,both,AUR01,KY6460013041,HKD,B000846,C000939,-34100,3718449.85,2026-10-20,,"Books show the order size, 102,300 shares; the custodian settled the fill, 68,200"
+GT066,break,AMOUNT,both,VIS01,FR1055008759,EUR,B001602,C001639,0,1837.94,2026-10-29,,"Books cash amount 1,837.94 EUR off: commission keyed wrong"
+GT067,break,AMOUNT,both,AUR01,HK4948214167,HKD,B001449,C001473,0,-3491.16,2026-10-28,,"Books cash amount 3,491.16 HKD off: commission keyed wrong"
+GT068,break,AMOUNT,both,AUR01,US6455681519,USD,B000017,C000016,0,-1706.66,2026-10-02,,"Books cash amount 1,706.66 USD off: commission keyed wrong"
+GT069,break,AMOUNT,both,VIS01,NL2983695796,EUR,B001096,C001123,0,1756.10,2026-10-21,,"Books cash amount 1,756.10 EUR off: commission keyed wrong"
+GT070,break,AMOUNT,both,VIS01,FR6628360165,EUR,B001271,C001301,0,1884.61,2026-10-23,,"Books cash amount 1,884.61 EUR off: commission keyed wrong"
+GT071,break,AMOUNT,both,CAL01,US7663440029,USD,B001760,C001720,0,-522.92,2026-10-30,,Books cash amount 522.92 USD off: commission keyed wrong
+GT072,break,AMOUNT,both,VIS01,DE0798193313,EUR,B000995,C001033,0,-1514.25,2026-10-20,,"Books cash amount 1,514.25 EUR off: commission keyed wrong"
+GT073,break,AMOUNT,both,AUR01,KY8319489398,HKD,B001112,C001136,0,-1041.06,2026-10-22,,"Books cash amount 1,041.06 HKD off: commission keyed wrong"
+GT074,break,AMOUNT,both,CAL01,US7513627015,USD,B001665,C001627,0,-1303.12,2026-10-29,,"Books cash amount 1,303.12 USD off: commission keyed wrong"
+GT075,break,AMOUNT,both,AUR01,HK5846450605,HKD,B001646,C001678,0,2618.49,2026-10-30,,"Books cash amount 2,618.49 HKD off: commission keyed wrong"
+GT076,break,AMOUNT,both,VIS01,ES6425247763,EUR,B001435,C001458,0,-1538.35,2026-10-27,,"Books cash amount 1,538.35 EUR off: commission keyed wrong"
+GT077,break,AMOUNT,both,VIS01,IT2226468612,EUR,B001442,C001465,0,-137.64,2026-10-27,,Books cash amount 137.64 EUR off: commission keyed wrong
+GT078,break,AMOUNT,both,CAL01,DE8416229484,EUR,B001328,C001354,0,-561.06,2026-10-26,,Books cash amount 561.06 EUR off: commission keyed wrong
+GT079,break,AMOUNT,both,CAL01,US1141707539,USD,B001222,C001187,0,-182.23,2026-10-22,,Books cash amount 182.23 USD off: commission keyed wrong
+GT080,break,AMOUNT,both,CAL01,US9787534778,USD,B000478,C000426,0,-1384.85,2026-10-09,,"Books cash amount 1,384.85 USD off: commission keyed wrong"
+GT081,break,AMOUNT,both,AUR01,US8768045713,USD,B001021,C000960,0,-26.97,2026-10-20,,Books cash amount 26.97 USD off: commission keyed wrong
+GT082,break,AMOUNT,both,AUR01,KY6460013041,HKD,B001119,C001140,0,-8881.83,2026-10-22,,"Books cash amount 8,881.83 HKD off: commission keyed wrong"
+GT083,break,AMOUNT,both,VIS01,FR1055008759,EUR,B000922,C000928,0,121.87,2026-10-19,,Books cash amount 121.87 EUR off: commission keyed wrong
+GT084,break,AMOUNT,both,AUR01,US7513627015,USD,B000950,C000890,0,1209.50,2026-10-19,,"Books cash amount 1,209.50 USD off: commission keyed wrong"
+GT085,break,AMOUNT,both,VIS01,FR1055008759,EUR,B000504,C000530,0,896.55,2026-10-12,,Books cash amount 896.55 EUR off: commission keyed wrong
+GT086,break,CORP_ACTION,custodian,VIS01,IT0737028388,EUR,,C000616,-17200,0.00,2026-10-13,,"2-for-1 split: 17,200 new shares at the custodian, not booked"
+GT087,break,CORP_ACTION,custodian,AUR01,BM2105218546,HKD,,C000823,-3036800,0.00,2026-10-16,,"2-for-1 split: 3,036,800 new shares at the custodian, not booked"
+GT088,break,CORP_ACTION,custodian,CAL01,BM2105218546,HKD,B001301,C000858,-4998400,0.00,2026-10-16,2026-10-22,"2-for-1 split: 4,998,400 new shares at the custodian, not booked, booked 2026-10-22"
+GT089,break,CORP_ACTION,custodian,VIS01,ES6425247763,EUR,B001169,C000768,,-63031.65,2026-10-15,2026-10-20,"Dividend of 63,031.65 EUR paid by the custodian, not booked, booked 2026-10-20"
+GT090,break,CORP_ACTION,custodian,AUR01,HK4948214167,HKD,B000761,C000281,,-974812.80,2026-10-08,2026-10-14,"Dividend of 974,812.80 HKD paid by the custodian, not booked, booked 2026-10-14"
+GT091,break,CORP_ACTION,custodian,VIS01,FR6628360165,EUR,,C001115,,-130027.36,2026-10-21,,"Dividend of 130,027.36 EUR paid by the custodian, not booked"
+GT092,break,CORP_ACTION,custodian,CAL01,DE8416229484,EUR,B000870,C000309,,-74240.96,2026-10-08,2026-10-15,"Dividend of 74,240.96 EUR paid by the custodian, not booked, booked 2026-10-15"
+GT093,break,CORP_ACTION,custodian,AUR01,HK5846450605,HKD,B000762,C000282,,-1033956.60,2026-10-08,2026-10-14,"Dividend of 1,033,956.60 HKD paid by the custodian, not booked, booked 2026-10-14"
+GT094,break,CORP_ACTION,custodian,CAL01,ES6425247763,EUR,,C000732,,-42792.13,2026-10-15,,"Dividend of 42,792.13 EUR paid by the custodian, not booked"
+GT095,break,CORP_ACTION,custodian,CAL01,FR6628360165,EUR,,C001080,,-25327.69,2026-10-21,,"Dividend of 25,327.69 EUR paid by the custodian, not booked"
+GT096,break,CORP_ACTION,custodian,VIS01,IT2226468612,EUR,,C001373,,-161838.50,2026-10-26,,"Dividend of 161,838.50 EUR paid by the custodian, not booked"
+GT097,break,CORP_ACTION,custodian,AUR01,KY8319489398,HKD,B001108,C000535,,-276606.00,2026-10-13,2026-10-20,"Dividend of 276,606.00 HKD paid by the custodian, not booked, booked 2026-10-20"
+GT098,break,CORP_ACTION,custodian,CAL01,KY8319489398,HKD,B001133,C000566,,-772398.00,2026-10-13,2026-10-20,"Dividend of 772,398.00 HKD paid by the custodian, not booked, booked 2026-10-20"
+GT099,break,CORP_ACTION,custodian,CAL01,HK5846450605,HKD,B000789,C000310,,-801002.30,2026-10-08,2026-10-14,"Dividend of 801,002.30 HKD paid by the custodian, not booked, booked 2026-10-14"
+GT100,break,CORP_ACTION,custodian,AUR01,HK8538012915,HKD,,C001217,,-124911.72,2026-10-23,,"Dividend of 124,911.72 HKD paid by the custodian, not booked"
+GT101,break,CORP_ACTION,custodian,AUR01,HK6820525891,HKD,,C000617,,-611726.32,2026-10-14,,"Dividend of 611,726.32 HKD paid by the custodian, not booked"
+GT102,break,FX,both,CAL01,,USD,B000987,C001006,,-3511.20,2026-10-20,,"USD leg of EUR deal converted at 1.1810 by the custodian, 1.1834 in the books"
+GT103,break,FX,both,CAL01,,USD,B001085,C001099,,6699.90,2026-10-21,,"USD leg of EUR deal converted at 1.1940 by the custodian, 1.1917 in the books"
+GT104,break,FX,both,AUR01,,USD,B000698,C000719,,2375.98,2026-10-15,,"USD leg of HKD deal converted at 7.7746 by the custodian, 7.7844 in the books"
+GT105,break,FX,both,AUR01,,USD,B000360,C000381,,1717.17,2026-10-09,,"USD leg of HKD deal converted at 7.7871 by the custodian, 7.7804 in the books"
+GT106,break,FX,both,CAL01,,USD,B000571,C000580,,-7885.00,2026-10-13,,"USD leg of EUR deal converted at 1.1781 by the custodian, 1.1806 in the books"
+GT107,break,FX,both,AUR01,,USD,B001475,C001497,,-964.59,2026-10-28,,"USD leg of HKD deal converted at 7.7876 by the custodian, 7.7825 in the books"
+GT108,break,FX,both,AUR01,,USD,B000190,C000199,,-1937.34,2026-10-07,,"USD leg of HKD deal converted at 7.7851 by the custodian, 7.7803 in the books"
+GT109,break,FX,both,CAL01,,USD,B001513,C001532,,953.19,2026-10-28,,"USD leg of HKD deal converted at 7.7721 by the custodian, 7.7811 in the books"
+GT110,break,FX,both,CAL01,,USD,B000402,C000412,,542.98,2026-10-09,,"USD leg of HKD deal converted at 7.7768 by the custodian, 7.7817 in the books"
+GT111,break,FX,both,CAL01,,USD,B001254,C001269,,2452.17,2026-10-23,,"USD leg of HKD deal converted at 7.7772 by the custodian, 7.7852 in the books"
+GT112,break,FX,both,CAL01,,USD,B000066,C000074,,-331.89,2026-10-05,,"USD leg of HKD deal converted at 7.7736 by the custodian, 7.7768 in the books"
+GT113,break,FX,both,CAL01,,USD,B000221,C000232,,-3305.90,2026-10-07,,"USD leg of EUR deal converted at 1.1743 by the custodian, 1.1756 in the books"
+GT114,break,FX,both,CAL01,,USD,B001420,C001436,,-3262.30,2026-10-27,,"USD leg of EUR deal converted at 1.1977 by the custodian, 1.1994 in the books"
+GT115,break,FX,both,AUR01,,USD,B000026,C000048,,-903.80,2026-10-05,,"USD leg of HKD deal converted at 7.7853 by the custodian, 7.7772 in the books"
+GT116,break,FX,both,CAL01,,USD,B000902,C000898,,-5661.90,2026-10-19,,"USD leg of EUR deal converted at 1.1785 by the custodian, 1.1812 in the books"
+GT117,break,FEE,custodian,CAL01,,USD,,C000861,,864.00,2026-10-16,,"Custodian fee of 864.00 USD, not booked"
+GT118,break,FEE,custodian,AUR01,,HKD,B001109,C000824,,9025.00,2026-10-16,2026-10-20,"Custodian fee of 9,025.00 HKD, not booked, booked 2026-10-20"
+GT119,break,FEE,custodian,CAL01,,HKD,,C000431,,1805.00,2026-10-09,,"Custodian fee of 1,805.00 HKD, not booked"
+GT120,break,FEE,custodian,AUR01,,USD,,C000211,,3149.17,2026-10-07,,"Custodian fee of 3,149.17 USD, not booked"
+GT121,break,FEE,custodian,CAL01,,HKD,,C000860,,2470.00,2026-10-16,,"Custodian fee of 2,470.00 HKD, not booked"
+GT122,break,FEE,custodian,VIS01,,EUR,B001773,C001303,,930.00,2026-10-23,2026-10-29,"Custodian fee of 930.00 EUR, not booked, booked 2026-10-29"
+GT123,break,FEE,custodian,CAL01,,USD,B000624,C000251,,3396.53,2026-10-07,2026-10-12,"Custodian fee of 3,396.53 USD, not booked, booked 2026-10-12"
+GT124,break,FEE,custodian,VIS01,,EUR,B001257,C000880,,1020.00,2026-10-16,2026-10-21,"Custodian fee of 1,020.00 EUR, not booked, booked 2026-10-21"
+GT125,break,FEE,custodian,CAL01,,USD,,C000046,,240.00,2026-10-02,,"Custodian fee of 240.00 USD, not booked"
+GT126,break,FEE,custodian,AUR01,,USD,,C001242,,708.00,2026-10-23,,"Custodian fee of 708.00 USD, not booked"
+GT127,break,FEE,custodian,AUR01,,USD,,C001694,,432.00,2026-10-30,,"Custodian fee of 432.00 USD, not booked"
+GT128,break,FEE,custodian,AUR01,,HKD,B001789,C001241,,6555.00,2026-10-23,2026-10-30,"Custodian fee of 6,555.00 HKD, not booked, booked 2026-10-30"
+GT129,break,FEE,custodian,CAL01,,EUR,,C000430,,670.00,2026-10-09,,"Custodian fee of 670.00 EUR, not booked"
+GT130,break,FEE,custodian,VIS01,,EUR,,C001754,,1110.00,2026-10-30,,"Custodian fee of 1,110.00 EUR, not booked"
+GT131,break,FEE,custodian,VIS01,,EUR,,C000278,,1580.11,2026-10-07,,"Custodian fee of 1,580.11 EUR, not booked"
+GT132,break,FEE,custodian,AUR01,,USD,B000838,C000389,,384.00,2026-10-09,2026-10-15,"Custodian fee of 384.00 USD, not booked, booked 2026-10-15"
+GT133,break,FEE,custodian,VIS01,,EUR,,C000449,,980.00,2026-10-09,,"Custodian fee of 980.00 EUR, not booked"
+GT134,break,FEE,custodian,CAL01,,USD,B000871,C000432,,780.00,2026-10-09,2026-10-15,"Custodian fee of 780.00 USD, not booked, booked 2026-10-15"
+GT135,break,DUPLICATE,books,CAL01,US9787534778,USD,B001256;B001239,,-5200,1301325.01,2026-10-22,,Trade CAL01-T00440 booked twice
+GT136,break,DUPLICATE,books,CAL01,ES6425247763,EUR,B000905;B000809,,-11500,1820804.14,2026-10-16,,Trade CAL01-T00290 booked twice
+GT137,break,DUPLICATE,books,AUR01,BM2105218546,HKD,B000277;B000188,,265500,-13241792.59,2026-10-07,,Trade AUR01-T00072 booked twice
+GT138,break,DUPLICATE,books,VIS01,ES4725877181,EUR,B001107;B001006,,-22200,2380203.30,2026-10-20,,Trade VIS01-T00237 booked twice
+GT139,break,DUPLICATE,books,AUR01,KY1189557998,HKD,B000539;B000510,,559800,-16936816.18,2026-10-13,,Trade AUR01-T00153 booked twice
+GT140,break,DUPLICATE,books,AUR01,HK9145244107,HKD,B001385;B001278,,144800,-9171871.64,2026-10-26,,Trade AUR01-T00389 booked twice
+GT141,break,DUPLICATE,books,AUR01,US6455681519,USD,B000278;B000272,,4100,-1315322.33,2026-10-07,,Trade AUR01-T00096 booked twice
+GT142,break,DUPLICATE,books,VIS01,IT2226468612,EUR,B001014;B000919,,15300,-1083934.70,2026-10-19,,Trade VIS01-T00214 booked twice
+GT143,break,DUPLICATE,books,CAL01,US1689768463,USD,B000734;B000627,,-10600,2352235.29,2026-10-13,,Trade CAL01-T00214 booked twice
+GT144,break,DUPLICATE,books,AUR01,KY0659397612,HKD,B000363;B000257,,94400,-13922461.75,2026-10-08,,Trade AUR01-T00081 booked twice
+GT145,break,DUPLICATE,books,AUR01,KY8319489398,HKD,B001567;B001548,,122300,-17374059.69,2026-10-29,,Trade AUR01-T00467 booked twice
+GT146,break,DUPLICATE,books,CAL01,US7513627015,USD,B000735;B000639,,5200,-1037606.54,2026-10-13,,Trade CAL01-T00226 booked twice
+GT147,break,DUPLICATE,books,CAL01,HK5846450605,HKD,B000821;B000793,,44500,-5803920.51,2026-10-16,,Trade CAL01-T00274 booked twice
+GT148,break,DUPLICATE,books,AUR01,BM4541465905,HKD,B000954;B000851,,-208300,10070433.26,2026-10-20,,Trade AUR01-T00263 booked twice
+GT149,break,DUPLICATE,books,AUR01,US1689768463,USD,B000955;B000845,,-10300,2304090.38,2026-10-16,,Trade AUR01-T00257 booked twice
+GT150,break,DUPLICATE,books,VIS01,FR6628360165,EUR,B001187;B001091,,1400,-217318.60,2026-10-21,,Trade VIS01-T00246 booked twice
+GT151,break,DUPLICATE,books,CAL01,NL3186032084,EUR,B001424;B001391,,-19900,1324876.23,2026-10-27,,Trade CAL01-T00485 booked twice
+GT152,break,DUPLICATE,books,CAL01,DE0798193313,EUR,B000224;B000131,,-11300,2510846.95,2026-10-06,,Trade CAL01-T00044 booked twice
+GT153,break,DUPLICATE,books,CAL01,US7513627015,USD,B000486;B000474,,3400,-668366.02,2026-10-09,,Trade CAL01-T00175 booked twice
+GT154,break,DUPLICATE,books,CAL01,US1141707539,USD,B000989;B000889,,16100,-2097590.27,2026-10-16,,Trade CAL01-T00317 booked twice
+GT155,break,TAX,both,CAL01,US1588139980,USD,B000364,C000565,,28105.88,2026-10-13,,"Custodian withheld 30% tax instead of 15%: 28,105.88 USD less"
+GT156,break,TAX,both,AUR01,US7847267140,USD,B000091,C000279,,19643.70,2026-10-08,,"Custodian withheld 30% tax instead of 15%: 19,643.70 USD less"
+GT157,break,TAX,both,AUR01,US8768045713,USD,B001015,C001135,,15018.62,2026-10-22,,"Custodian withheld 30% tax instead of 15%: 15,018.62 USD less"
+GT158,break,TAX,both,AUR01,US6455681519,USD,B000422,C000703,,18999.38,2026-10-15,,"Custodian withheld 30% tax instead of 15%: 18,999.38 USD less"
+GT159,break,TAX,both,CAL01,US6987973095,USD,B001302,C001695,,22161.60,2026-10-30,,"Custodian withheld 30% tax instead of 15%: 22,161.60 USD less"
+GT160,break,TAX,both,CAL01,US1141707539,USD,B000540,C000731,,12493.44,2026-10-15,,"Custodian withheld 30% tax instead of 15%: 12,493.44 USD less"
+GT161,break,TAX,both,AUR01,US7513627015,USD,B001016,C001304,,5781.36,2026-10-26,,"Custodian withheld 30% tax instead of 15%: 5,781.36 USD less"
+GT162,break,TAX,both,CAL01,US8768045713,USD,B001049,C001163,,7851.93,2026-10-22,,"Custodian withheld 30% tax instead of 15%: 7,851.93 USD less"
+GT163,break,TAX,both,CAL01,US1689768463,USD,B000956,C001244,,2734.66,2026-10-23,,"Custodian withheld 30% tax instead of 15%: 2,734.66 USD less"
+GT164,break,TAX,both,CAL01,US8196727312,USD,B001303,C001415,,9910.42,2026-10-27,,"Custodian withheld 30% tax instead of 15%: 9,910.42 USD less"
+GT165,look-alike,ROUNDING,both,CAL01,DE0798193313,EUR,B001154,C001175,0,1.25,2026-10-22,,"Cash amounts 1.25 EUR apart: rounding, inside the tolerance"
+GT166,look-alike,ROUNDING,both,VIS01,DE9728379298,EUR,B000579,C000601,0,0.90,2026-10-13,,"Cash amounts 0.90 EUR apart: rounding, inside the tolerance"
+GT167,look-alike,ROUNDING,both,VIS01,DE9728379298,EUR,B000081,C000099,0,-1.72,2026-10-05,,"Cash amounts 1.72 EUR apart: rounding, inside the tolerance"
+GT168,look-alike,ROUNDING,both,CAL01,US9787534778,USD,B000722,C000678,0,-0.93,2026-10-14,,"Cash amounts 0.93 USD apart: rounding, inside the tolerance"
+GT169,look-alike,ROUNDING,both,AUR01,HK9145244107,HKD,B000949,C001068,0,-0.56,2026-10-21,,"Cash amounts 0.56 HKD apart: rounding, inside the tolerance"
+GT170,look-alike,ROUNDING,both,AUR01,BM4541465905,HKD,B001120,C001141,0,0.43,2026-10-22,,"Cash amounts 0.43 HKD apart: rounding, inside the tolerance"
+GT171,look-alike,ROUNDING,both,VIS01,ES4725877181,EUR,B000416,C000443,0,0.37,2026-10-09,,"Cash amounts 0.37 EUR apart: rounding, inside the tolerance"
+GT172,look-alike,ROUNDING,both,AUR01,KY1189557998,HKD,B000097,C000113,0,-0.09,2026-10-06,,"Cash amounts 0.09 HKD apart: rounding, inside the tolerance"
+GT173,look-alike,ROUNDING,both,CAL01,US8768045713,USD,B000883,C000850,0,-0.07,2026-10-16,,"Cash amounts 0.07 USD apart: rounding, inside the tolerance"
+GT174,look-alike,ROUNDING,both,AUR01,US8768045713,USD,B001633,C001593,0,-0.81,2026-10-29,,"Cash amounts 0.81 USD apart: rounding, inside the tolerance"
+GT175,look-alike,ROUNDING,both,CAL01,US6455681519,USD,B001313,C001276,0,-0.55,2026-10-23,,"Cash amounts 0.55 USD apart: rounding, inside the tolerance"
+GT176,look-alike,ROUNDING,both,VIS01,IT0737028388,EUR,B001008,C001046,0,1.58,2026-10-20,,"Cash amounts 1.58 EUR apart: rounding, inside the tolerance"
+GT177,look-alike,ROUNDING,both,AUR01,US1689768463,USD,B000005,C000005,0,0.52,2026-10-02,,"Cash amounts 0.52 USD apart: rounding, inside the tolerance"
+GT178,look-alike,ROUNDING,both,VIS01,IT2226468612,EUR,B000077,C000095,0,-1.57,2026-10-05,,"Cash amounts 1.57 EUR apart: rounding, inside the tolerance"
+GT179,look-alike,ROUNDING,both,AUR01,US1689768463,USD,B001020,C000959,0,1.42,2026-10-20,,"Cash amounts 1.42 USD apart: rounding, inside the tolerance"
+GT180,look-alike,ROUNDING,both,AUR01,HK6820525891,HKD,B000433,C000457,0,0.06,2026-10-12,,"Cash amounts 0.06 HKD apart: rounding, inside the tolerance"
+GT181,look-alike,ROUNDING,both,CAL01,US6455681519,USD,B001682,C001633,0,1.04,2026-10-29,,"Cash amounts 1.04 USD apart: rounding, inside the tolerance"
+GT182,look-alike,ROUNDING,both,VIS01,DE0798193313,EUR,B001700,C001743,0,-1.17,2026-10-30,,"Cash amounts 1.17 EUR apart: rounding, inside the tolerance"
+GT183,look-alike,ROUNDING,both,CAL01,US1141707539,USD,B001669,C001629,0,-1.57,2026-10-29,,"Cash amounts 1.57 USD apart: rounding, inside the tolerance"
+GT184,look-alike,ROUNDING,both,AUR01,KY1189557998,HKD,B000173,C000184,0,0.93,2026-10-07,,"Cash amounts 0.93 HKD apart: rounding, inside the tolerance"
+GT185,look-alike,TICKER,both,VIS01,FR1055008759,EUR,B001351,C001390,0,0.00,2026-10-26,,Books show the ticker CORL FP instead of the ISIN
+GT186,look-alike,TICKER,both,CAL01,US8196727312,USD,B001764,C001722,0,0.00,2026-10-30,,Books show the ticker MGFD US instead of the ISIN
+GT187,look-alike,TICKER,both,CAL01,US1141707539,USD,B000797,C000756,0,0.00,2026-10-15,,Books show the ticker CDRH US instead of the ISIN
+GT188,look-alike,TICKER,both,CAL01,US9787534778,USD,B001077,C001024,0,0.00,2026-10-20,,Books show the ticker BVRG US instead of the ISIN
+GT189,look-alike,TICKER,both,AUR01,US6455681519,USD,B001195,C001155,0,0.00,2026-10-22,,Books show the ticker IRVL US instead of the ISIN
+GT190,look-alike,TICKER,both,AUR01,US8768045713,USD,B001284,C001240,0,0.00,2026-10-23,,Books show the ticker QLMT US instead of the ISIN
+GT191,look-alike,TICKER,both,VIS01,ES6425247763,EUR,B000576,C000598,0,0.00,2026-10-13,,Books show the ticker IBLZ SM instead of the ISIN
+GT192,look-alike,TICKER,both,AUR01,HK4948214167,HKD,B000180,C000189,0,0.00,2026-10-07,,Books show the ticker 2671 HK instead of the ISIN
+GT193,look-alike,TICKER,both,VIS01,DE9728379298,EUR,B000916,C000922,0,0.00,2026-10-19,,Books show the ticker KLTE GY instead of the ISIN
+GT194,look-alike,TICKER,both,CAL01,US8768045713,USD,B000301,C000244,0,0.00,2026-10-07,,Books show the ticker QLMT US instead of the ISIN
+GT195,look-alike,TICKER,both,VIS01,DE0798193313,EUR,B000990,C001028,0,0.00,2026-10-20,,Books show the ticker RHFC GY instead of the ISIN
+GT196,look-alike,TICKER,both,CAL01,US8196727312,USD,B000136,C000083,0,0.00,2026-10-05,,Books show the ticker MGFD US instead of the ISIN
+GT197,look-alike,TICKER,both,AUR01,HK8538012915,HKD,B001455,C001479,0,0.00,2026-10-28,,Books show the ticker 1258 HK instead of the ISIN
+GT198,look-alike,TICKER,both,CAL01,NL2983695796,EUR,B000699,C000733,0,0.00,2026-10-15,,Books show the ticker DLFZ NA instead of the ISIN
+GT199,look-alike,TICKER,both,VIS01,ES6425247763,EUR,B000225,C000254,0,0.00,2026-10-07,,Books show the ticker IBLZ SM instead of the ISIN
+GT200,look-alike,TICKER,both,CAL01,HK9145244107,HKD,B001660,C001697,0,0.00,2026-10-30,,Books show the ticker 3519 HK instead of the ISIN
+GT201,look-alike,TICKER,both,VIS01,DE9728379298,EUR,B001182,C001210,0,0.00,2026-10-22,,Books show the ticker KLTE GY instead of the ISIN
+GT202,look-alike,TICKER,both,CAL01,ES4725877181,EUR,B000967,C000997,0,0.00,2026-10-20,,Books show the ticker GMON SM instead of the ISIN
+GT203,look-alike,TICKER,both,AUR01,KY0659397612,HKD,B000839,C000935,0,0.00,2026-10-20,,Books show the ticker 1529 HK instead of the ISIN
+GT204,look-alike,TICKER,both,AUR01,HK8413301755,HKD,B000532,C000551,0,0.00,2026-10-13,,Books show the ticker 1437 HK instead of the ISIN
+GT205,look-alike,PARTIAL,both,CAL01,DE0798193313,EUR,B000144,C000163;C000145,0,0.00,2026-10-06,,"Custodian settled in two deliveries: 2,100 + 2,500 shares"
+GT206,look-alike,PARTIAL,both,VIS01,ES6425247763,EUR,B001012,C001052;C001050,0,0.00,2026-10-20,,"Custodian settled in two deliveries: 8,800 + 6,000 shares"
+GT207,look-alike,PARTIAL,both,AUR01,HK5846450605,HKD,B000689,C000728;C000712,0,0.00,2026-10-15,,"Custodian settled in two deliveries: 31,400 + 21,700 shares"
+GT208,look-alike,PARTIAL,both,CAL01,US7513627015,USD,B000556,C000511;C000502,0,0.00,2026-10-12,,"Custodian settled in two deliveries: 2,700 + 2,900 shares"
+GT209,look-alike,PARTIAL,both,CAL01,US6455681519,USD,B001757,C001730;C001719,0,0.00,2026-10-30,,"Custodian settled in two deliveries: 3,200 + 5,500 shares"
+GT210,look-alike,PARTIAL,both,CAL01,ES4725877181,EUR,B000805,C000862;C000836,0,0.00,2026-10-16,,"Custodian settled in two deliveries: 1,200 + 1,300 shares"
+GT211,look-alike,PARTIAL,both,VIS01,ES6425247763,EUR,B001104,C001134;C001131,0,0.00,2026-10-21,,"Custodian settled in two deliveries: 3,900 + 3,300 shares"
+GT212,look-alike,PARTIAL,both,CAL01,US6987973095,USD,B001312,C001287;C001275,0,0.00,2026-10-23,,"Custodian settled in two deliveries: 2,200 + 4,500 shares"
+GT213,look-alike,PARTIAL,both,AUR01,HK8413301755,HKD,B000528,C000564;C000549,0,0.00,2026-10-13,,"Custodian settled in two deliveries: 16,000 + 14,300 shares"
+GT214,look-alike,PARTIAL,both,AUR01,HK8413301755,HKD,B000678,C000729;C000705,0,0.00,2026-10-15,,"Custodian settled in two deliveries: 48,300 + 50,300 shares"
+GT215,look-alike,PARTIAL,both,VIS01,FR1055008759,EUR,B000665,C000702;C000691,0,0.00,2026-10-14,,"Custodian settled in two deliveries: 13,900 + 9,500 shares"
+GT216,look-alike,PARTIAL,both,AUR01,US7513627015,USD,B001362,C001340;C001330,0,0.00,2026-10-26,,"Custodian settled in two deliveries: 1,900 + 1,400 shares"
+GT217,look-alike,PARTIAL,both,VIS01,ES4725877181,EUR,B000992,C001053;C001030,0,0.00,2026-10-20,,"Custodian settled in two deliveries: 1,300 + 1,600 shares"
+GT218,look-alike,PARTIAL,both,VIS01,DE9728379298,EUR,B001519,C001568;C001551,0,0.00,2026-10-28,,"Custodian settled in two deliveries: 12,900 + 8,600 shares"
+GT219,look-alike,PARTIAL,both,CAL01,HK6820525891,HKD,B001668,C001731;C001700,0,0.00,2026-10-30,,"Custodian settled in two deliveries: 57,600 + 31,400 shares"
+GT220,look-alike,PARTIAL,both,CAL01,US8768045713,USD,B000554,C000512;C000501,0,0.00,2026-10-12,,Custodian settled in two deliveries: 900 + 800 shares
+GT221,look-alike,PARTIAL,both,AUR01,US7847267140,USD,B000009,C000025;C000008,0,0.00,2026-10-02,,"Custodian settled in two deliveries: 6,000 + 4,800 shares"
+GT222,look-alike,PARTIAL,both,VIS01,FR1055008759,EUR,B000155,C000180;C000166,0,0.00,2026-10-06,,"Custodian settled in two deliveries: 8,100 + 9,300 shares"
+GT223,look-alike,PARTIAL,both,AUR01,HK9145244107,HKD,B000863,C000985;C000952,0,0.00,2026-10-20,,"Custodian settled in two deliveries: 56,200 + 62,700 shares"
+GT224,look-alike,PARTIAL,both,CAL01,US1588139980,USD,B000394,C000344;C000341,0,0.00,2026-10-08,,"Custodian settled in two deliveries: 5,200 + 3,000 shares"

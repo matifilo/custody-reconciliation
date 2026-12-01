@@ -17,6 +17,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import config
+import plant
 
 rng = random.Random(config.SEED)
 RAW = Path("data/raw")
@@ -234,8 +235,8 @@ for day in DAYS:
                 event(day, account, "FEE", new_ref(account, "FE"), ccy, -fee, day, custodian_knows_ref=False)
 
 
-# ---------- 7) Phase 1B plants the breaks here ----------
-truth = []
+# ---------- 7) Plant the breaks and look-alikes (plant.py), and get the answer key ----------
+truth = plant.plant_all(books, custodian, securities, rng, add_days)
 
 
 # ---------- 8) The custodian's statements, built from its own records ----------
