@@ -1,0 +1,4 @@
+account_id,fund_name,custodian,base_currency
+AUR01,Aurelian Asia Equity Fund,Kestrel Custody Bank,USD
+CAL01,Calder Global Equity Fund,Kestrel Custody Bank,USD
+VIS01,Vistula European Equity Fund,Kestrel Custody Bank,EUR
