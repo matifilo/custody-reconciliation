@@ -1,0 +1,41 @@
+isin,ticker,name,asset_class,currency,market
+BM2105218546,3186 HK,Red Sail Shipping Ltd,Equity,HKD,HK
+BM4541465905,2196 HK,Pearl Delta Logistics Ltd,Equity,HKD,HK
+DE0798193313,RHFC GY,Rheinfeld Chemie AG,Equity,EUR,EU
+DE8416229484,LDWV GY,Lindwurm Versicherung AG,Equity,EUR,EU
+DE9084520592,BALM GY,Baltrum Maschinenbau AG,Equity,EUR,EU
+DE9728379298,KLTE GY,Kaltenbach Energie AG,Equity,EUR,EU
+ES4725877181,GMON SM,Grupo Montoro SA,Equity,EUR,EU
+ES6425247763,IBLZ SM,Iberluz Energia SA,Equity,EUR,EU
+FR1055008759,CORL FP,Maison Corlay SA,Equity,EUR,EU
+FR4751779921,VCPH FP,Vauclair Pharma SA,Equity,EUR,EU
+FR6628360165,SABL FP,Sablons Industries SA,Equity,EUR,EU
+HK4948214167,2671 HK,Shek O Power Holdings Ltd,Equity,HKD,HK
+HK5846450605,0739 HK,Tsing Yi Materials Ltd,Equity,HKD,HK
+HK6820525891,1862 HK,Kowloon Pearl Properties Ltd,Equity,HKD,HK
+HK8413301755,1437 HK,Lantern Bay Holdings Ltd,Equity,HKD,HK
+HK8538012915,1258 HK,Silver Bay Insurance Ltd,Equity,HKD,HK
+HK9145244107,3519 HK,Victoria Peak Telecom Ltd,Equity,HKD,HK
+IT0737028388,BFER IM,Banca Ferrante SpA,Equity,EUR,EU
+IT2226468612,TVAL IM,Tessitura Valdora SpA,Equity,EUR,EU
+KY0659397612,1529 HK,Dragon Gate Consumer Ltd,Equity,HKD,HK
+KY1189557998,6643 HK,Lotus Gate Healthcare Ltd,Equity,HKD,HK
+KY6460013041,6127 HK,Sampan Digital Holdings Ltd,Equity,HKD,HK
+KY8319489398,2435 HK,Jade Ridge Technology Ltd,Equity,HKD,HK
+NL2983695796,DLFZ NA,Delfzijl Logistics NV,Equity,EUR,EU
+NL3186032084,OOSV NA,Oostvaart Semiconductors NV,Equity,EUR,EU
+US1141707539,CDRH US,Cedar Ridge Health Inc,Equity,USD,US
+US1588139980,NWAN US,Northwind Analytics Inc,Equity,USD,US
+US1689768463,SLPY US,Silverline Payments Inc,Equity,USD,US
+US5576169875,GBBC US,Granite Bay Bancorp,Equity,USD,US
+US6455681519,IRVL US,Ironvale Industrial Corp,Equity,USD,US
+US6987973095,BFSC US,Bluefinch Semiconductor Corp,Equity,USD,US
+US7513627015,ELMI US,Elmstead Insurance Group,Equity,USD,US
+US7663440029,CBMD US,Clearbrook Medical Inc,Equity,USD,US
+US7784864883,SAEN US,Summit Arc Energy Inc,Equity,USD,US
+US7847267140,SMLG US,Saltmarsh Logistics Inc,Equity,USD,US
+US8196727312,MGFD US,Maple Grove Foods Inc,Equity,USD,US
+US8768045713,QLMT US,Quarry Lane Materials Inc,Equity,USD,US
+US8844729405,LMPS US,Lumenpath Software Inc,Equity,USD,US
+US9787534778,BVRG US,Bayview Retail Group Inc,Equity,USD,US
+US9788093204,RWFR US,Redwood Freight Corp,Equity,USD,US

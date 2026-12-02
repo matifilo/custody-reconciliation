@@ -1,0 +1,10 @@
+code,label,description,typical_owner,first_check,auto_clears
+TIMING,Late settlement,The custodian settled after the contractual date,Settlements,Ask the custodian when the counterparty will deliver; it clears by itself when it settles.,yes
+MISSING,Missing on one side,"In the books but unknown to the custodian, or the other way round",Settlements,"Check whether the trade was instructed, or what the custodian received and why.",no
+QUANTITY,Quantity mismatch,The books and the custodian disagree on the number of shares,Fund accounting,Compare the books with the broker's confirmation; rebook the filled quantity.,no
+AMOUNT,Amount outside tolerance,"Same shares, but the cash differs by more than the tolerance",Fund accounting,Check the price and the commission against the broker's confirmation.,no
+CORP_ACTION,Corporate action not booked,A split or a dividend at the custodian that the books have not booked,Corporate actions,Find the corporate action notice and book the event.,no
+FX,FX rate difference,The custodian converted the USD leg of an FX deal at another rate,Treasury,Compare the deal rate with the custodian's FX confirmation; claim or rebook.,no
+FEE,Fee not booked,A custodian fee the books have not booked,Fund accounting,Check the fee against the custodian's fee schedule and book it.,no
+DUPLICATE,Duplicate booking,The same trade booked twice in the books,Fund accounting,Cancel the second booking.,no
+TAX,Withholding tax difference,A dividend taxed at another rate than the books expected,Tax and income,Check the fund's tax documentation and file a reclaim for the extra tax.,no

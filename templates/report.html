@@ -42,9 +42,9 @@
   .lead { display: grid; grid-template-columns: minmax(0, 1fr) 60mm; gap: 0 8mm;
           border-top: .6pt solid var(--rule); padding-top: 8pt; }
   .side { border-left: .6pt solid var(--rule); padding-left: 5mm; }
-  .side h3 { font-size: 8.2pt; font-weight: 700; color: var(--navy); padding-bottom: 2pt;
+  .side h2 { font-size: 8.2pt; font-weight: 700; color: var(--navy); padding-bottom: 2pt;
              border-bottom: .6pt solid var(--navy); margin: 0 0 3pt; }
-  .side * + h3 { margin-top: 10pt; }
+  .side * + h2 { margin-top: 10pt; }
   table.kd { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
   .kd td { padding: 2.2pt 0; border-bottom: .4pt solid var(--hair); text-align: right; white-space: nowrap; }
   .kd td:first-child { text-align: left; color: var(--soft); white-space: normal; }
@@ -124,11 +124,11 @@
   </main>
 
   <aside class="side">
-    <h3>Key figures</h3>
+    <h2>Key figures</h2>
     <table class="kd">$key_rows</table>
-    <h3>Controls, every day to $date_short</h3>
+    <h2>Controls, every day to $date_short</h2>
     <ul class="checks">$control_rows</ul>
-    <h3>Engine evaluation</h3>
+    <h2>Engine evaluation</h2>
     <table class="kd">$evaluation_rows</table>
     <p class="src">Tested against the answer key of the planted breaks, which the engine never reads.</p>
   </aside>

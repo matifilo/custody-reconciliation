@@ -83,9 +83,12 @@ key_rows = "".join(f"<tr><td>{label}</td><td>{value}</td></tr>" for label, value
 
 # 2) Exhibits 1 and 2: open breaks by type and age, and by fund
 type_rows = ""
-for type_, a, b, c, n, value in con.execute(
-        f"SELECT break_type, SUM(age_bucket = '0-1'), SUM(age_bucket = '2-5'), SUM(age_bucket = '>5'), COUNT(*), "
-        f"SUM(value_usd) {OPEN} GROUP BY break_type ORDER BY SUM(value_usd) DESC", (day,)):
+by_type = {t: r for t, *r in con.execute(
+    f"SELECT break_type, SUM(age_bucket = '0-1'), SUM(age_bucket = '2-5'), SUM(age_bucket = '>5'), COUNT(*), "
+    f"SUM(value_usd) {OPEN} GROUP BY break_type", (day,))}
+type_rows = ""
+for type_ in sorted(config.BREAK_TYPES, key=lambda t: -by_type.get(t, [0] * 5)[4]):   # every type, largest first
+    a, b, c, n, value = by_type.get(type_, [0] * 5)
     old = f'<span class="old">{c}</span>' if c else "0"
     type_rows += (f"<tr><td>{config.BREAK_TYPES[type_][0]}</td><td>{a}</td><td>{b}</td><td>{old}</td>"
                   f"<td>{n}</td><td>{value:,.0f}</td></tr>")
@@ -174,6 +177,9 @@ if notes:
 else:
     note_heading = "What to check first"
     note_source = "The first check for each type of break, from the engine's break-type table (config.py)."
+quiet = [config.BREAK_TYPES[t][0].lower() for t in config.BREAK_TYPES if t not in by_type]
+if quiet:
+    note_source += f" No open break on this day for: {', '.join(quiet)}."
 
 # 6) Title, method, and the page
 largest = con.execute(f"SELECT d.break_type, a.fund_name, d.value_usd FROM break_days AS d JOIN accounts AS a "
@@ -222,3 +228,18 @@ with tempfile.TemporaryDirectory() as profile:
 if not pdf_path.exists():
     raise SystemExit("Edge did not produce the PDF. Is Microsoft Edge installed in the usual place?")
 print(f"Report for {day}: {html_path} and {pdf_path}")
+
+
+if "--picture" in sys.argv:   # the README's picture: the top of the report as it looks on screen
+    picture = Path("docs/report-page1.png")
+    picture.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory() as profile:
+        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
+                        "--hide-scrollbars", "--window-size=900,1240", "--virtual-time-budget=15000",
+                        f"--screenshot={picture.resolve()}", html_path.resolve().as_uri()],
+                       capture_output=True, timeout=120)
+        for _ in range(60):
+            if picture.exists() and picture.stat().st_size > 0:
+                break
+            time.sleep(0.5)
+    print(f"Picture for the README: {picture}")
