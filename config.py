@@ -85,3 +85,7 @@ BREAK_TYPES = {
             "A dividend taxed at another rate than the books expected",
             "Check the fund's tax documentation and file a reclaim for the extra tax."),
 }
+
+
+# Phase 7: the model that drafts the investigation notes
+NOTES_MODEL = "claude-sonnet-5-5"

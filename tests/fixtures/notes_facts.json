@@ -1,0 +1,943 @@
+{
+ "C000823": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Corporate action not booked: A split or a dividend at the custodian that the books have not booked"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Corporate actions"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "at the custodian only"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Aurelian Asia Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "AUR01"
+  },
+  {
+   "name": "security",
+   "label": "Security",
+   "display": "Red Sail Shipping Ltd"
+  },
+  {
+   "name": "ticker",
+   "label": "Ticker",
+   "display": "3186 HK"
+  },
+  {
+   "name": "isin",
+   "label": "ISIN",
+   "display": "BM2105218546"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-16"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "10 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 9,962,992"
+  },
+  {
+   "name": "qty_diff",
+   "label": "Difference in shares between the books and the custodian",
+   "display": "3,036,800 shares"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C000823"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "SPLIT"
+  },
+  {
+   "name": "custodian_shares",
+   "label": "Shares in the custodian record",
+   "display": "3,036,800 shares"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-16"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-16"
+  },
+  {
+   "name": "custodian_position_before",
+   "label": "Shares the custodian held the day before",
+   "display": "3,036,800 shares"
+  },
+  {
+   "name": "split_ratio",
+   "label": "New shares equal the holding, as in a split of",
+   "display": "2-for-1"
+  }
+ ],
+ "C000881": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Missing on one side: In the books but unknown to the custodian, or the other way round"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Settlements"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "at the custodian only"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Vistula European Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "VIS01"
+  },
+  {
+   "name": "security",
+   "label": "Security",
+   "display": "Kaltenbach Energie AG"
+  },
+  {
+   "name": "ticker",
+   "label": "Ticker",
+   "display": "KLTE GY"
+  },
+  {
+   "name": "isin",
+   "label": "ISIN",
+   "display": "DE9728379298"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-16"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "10 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 4,566,419"
+  },
+  {
+   "name": "qty_diff",
+   "label": "Difference in shares between the books and the custodian",
+   "display": "49,000 shares"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C000881"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "TRANSFER"
+  },
+  {
+   "name": "custodian_reference",
+   "label": "Custodian reference",
+   "display": "INKIND-005"
+  },
+  {
+   "name": "custodian_shares",
+   "label": "Shares in the custodian record",
+   "display": "49,000 shares"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-16"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-16"
+  }
+ ],
+ "B000224": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Duplicate booking: The same trade booked twice in the books"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Fund accounting"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "in the books only"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Calder Global Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "CAL01"
+  },
+  {
+   "name": "security",
+   "label": "Security",
+   "display": "Rheinfeld Chemie AG"
+  },
+  {
+   "name": "ticker",
+   "label": "Ticker",
+   "display": "RHFC GY"
+  },
+  {
+   "name": "isin",
+   "label": "ISIN",
+   "display": "DE0798193313"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-06"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "18 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 3,002,200"
+  },
+  {
+   "name": "qty_diff",
+   "label": "Difference in shares between the books and the custodian",
+   "display": "11,300 shares"
+  },
+  {
+   "name": "amount_diff",
+   "label": "Difference in cash between the books and the custodian",
+   "display": "EUR 2,510,846.95"
+  },
+  {
+   "name": "books_record",
+   "label": "Books record id",
+   "display": "B000224"
+  },
+  {
+   "name": "books_type",
+   "label": "Books transaction type",
+   "display": "SELL"
+  },
+  {
+   "name": "books_reference",
+   "label": "Books reference",
+   "display": "CAL01-T00044"
+  },
+  {
+   "name": "books_shares",
+   "label": "Shares in the books record",
+   "display": "11,300 shares"
+  },
+  {
+   "name": "books_cash",
+   "label": "Cash in the books record",
+   "display": "EUR 2,510,846.95"
+  },
+  {
+   "name": "books_price",
+   "label": "Price in the books record",
+   "display": "222.31"
+  },
+  {
+   "name": "books_due",
+   "label": "Due to settle on (books)",
+   "display": "2026-10-06"
+  },
+  {
+   "name": "books_date",
+   "label": "Booked on",
+   "display": "2026-10-05"
+  },
+  {
+   "name": "twin_record",
+   "label": "The other books record with the same reference, already matched",
+   "display": "B000131"
+  },
+  {
+   "name": "twin_matched_on",
+   "label": "Matched on",
+   "display": "2026-10-06"
+  }
+ ],
+ "B000265": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Quantity mismatch: The books and the custodian disagree on the number of shares"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Fund accounting"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "on both sides, but they disagree"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Aurelian Asia Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "AUR01"
+  },
+  {
+   "name": "security",
+   "label": "Security",
+   "display": "Ironvale Industrial Corp"
+  },
+  {
+   "name": "ticker",
+   "label": "Ticker",
+   "display": "IRVL US"
+  },
+  {
+   "name": "isin",
+   "label": "ISIN",
+   "display": "US6455681519"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "17 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 2,979,349"
+  },
+  {
+   "name": "qty_diff",
+   "label": "Difference in shares between the books and the custodian",
+   "display": "9,300 shares"
+  },
+  {
+   "name": "amount_diff",
+   "label": "Difference in cash between the books and the custodian",
+   "display": "USD 2,979,348.93"
+  },
+  {
+   "name": "books_record",
+   "label": "Books record id",
+   "display": "B000265"
+  },
+  {
+   "name": "books_type",
+   "label": "Books transaction type",
+   "display": "BUY"
+  },
+  {
+   "name": "books_reference",
+   "label": "Books reference",
+   "display": "AUR01-T00089"
+  },
+  {
+   "name": "books_shares",
+   "label": "Shares in the books record",
+   "display": "18,600 shares"
+  },
+  {
+   "name": "books_cash",
+   "label": "Cash in the books record",
+   "display": "USD 5,958,697.86"
+  },
+  {
+   "name": "books_price",
+   "label": "Price in the books record",
+   "display": "320.20"
+  },
+  {
+   "name": "books_due",
+   "label": "Due to settle on (books)",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "books_date",
+   "label": "Booked on",
+   "display": "2026-10-06"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C000206"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "BUY"
+  },
+  {
+   "name": "custodian_reference",
+   "label": "Custodian reference",
+   "display": "AUR01-T00089"
+  },
+  {
+   "name": "custodian_shares",
+   "label": "Shares in the custodian record",
+   "display": "9,300 shares"
+  },
+  {
+   "name": "custodian_cash",
+   "label": "Cash in the custodian record",
+   "display": "USD 2,979,348.93"
+  },
+  {
+   "name": "custodian_price",
+   "label": "Price in the custodian record",
+   "display": "320.20"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "share_ratio",
+   "label": "Books shares divided by custodian shares",
+   "display": "2.00 times"
+  }
+ ],
+ "B001302": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Withholding tax difference: A dividend taxed at another rate than the books expected"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Tax and income"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "on both sides, but they disagree"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Calder Global Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "CAL01"
+  },
+  {
+   "name": "security",
+   "label": "Security",
+   "display": "Bluefinch Semiconductor Corp"
+  },
+  {
+   "name": "ticker",
+   "label": "Ticker",
+   "display": "BFSC US"
+  },
+  {
+   "name": "isin",
+   "label": "ISIN",
+   "display": "US6987973095"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-30"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "0 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 22,162"
+  },
+  {
+   "name": "amount_diff",
+   "label": "Difference in cash between the books and the custodian",
+   "display": "USD 22,161.60"
+  },
+  {
+   "name": "books_record",
+   "label": "Books record id",
+   "display": "B001302"
+  },
+  {
+   "name": "books_type",
+   "label": "Books transaction type",
+   "display": "DIV"
+  },
+  {
+   "name": "books_reference",
+   "label": "Books reference",
+   "display": "CAL01-DV00015"
+  },
+  {
+   "name": "books_cash",
+   "label": "Cash in the books record",
+   "display": "USD 125,582.40"
+  },
+  {
+   "name": "books_tax_rate",
+   "label": "Withholding tax rate the books expected",
+   "display": "15%"
+  },
+  {
+   "name": "books_due",
+   "label": "Due to settle on (books)",
+   "display": "2026-10-30"
+  },
+  {
+   "name": "books_date",
+   "label": "Booked on",
+   "display": "2026-10-22"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C001695"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "DIV"
+  },
+  {
+   "name": "custodian_cash",
+   "label": "Cash in the custodian record",
+   "display": "USD 103,420.80"
+  },
+  {
+   "name": "custodian_tax_rate",
+   "label": "Withholding tax rate the custodian applied",
+   "display": "30%"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-30"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-30"
+  },
+  {
+   "name": "gross_dividend",
+   "label": "Dividend before tax (from the books)",
+   "display": "USD 147,744.00"
+  },
+  {
+   "name": "extra_tax",
+   "label": "Extra tax at the custodian's rate",
+   "display": "USD 22,161.60"
+  }
+ ],
+ "B000571": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "FX rate difference: The custodian converted the USD leg of an FX deal at another rate"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Treasury"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "on both sides, but they disagree"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Calder Global Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "CAL01"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-13"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "13 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 7,885"
+  },
+  {
+   "name": "amount_diff",
+   "label": "Difference in cash between the books and the custodian",
+   "display": "USD 7,885.00"
+  },
+  {
+   "name": "books_record",
+   "label": "Books record id",
+   "display": "B000571"
+  },
+  {
+   "name": "books_type",
+   "label": "Books transaction type",
+   "display": "FX"
+  },
+  {
+   "name": "books_reference",
+   "label": "Books reference",
+   "display": "CAL01-FX00011"
+  },
+  {
+   "name": "books_cash",
+   "label": "Cash in the books record",
+   "display": "USD 3,723,612.40"
+  },
+  {
+   "name": "books_rate",
+   "label": "FX rate in the books record",
+   "display": "1.1806"
+  },
+  {
+   "name": "books_due",
+   "label": "Due to settle on (books)",
+   "display": "2026-10-13"
+  },
+  {
+   "name": "books_date",
+   "label": "Booked on",
+   "display": "2026-10-09"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C000580"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "FX"
+  },
+  {
+   "name": "custodian_reference",
+   "label": "Custodian reference",
+   "display": "CAL01-FX00011"
+  },
+  {
+   "name": "custodian_cash",
+   "label": "Cash in the custodian record",
+   "display": "USD 3,715,727.40"
+  },
+  {
+   "name": "custodian_rate",
+   "label": "FX rate in the custodian record",
+   "display": "1.1781"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-13"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-13"
+  },
+  {
+   "name": "foreign_leg",
+   "label": "The other leg of the deal (agrees on both sides)",
+   "display": "EUR 3,154,000.00"
+  },
+  {
+   "name": "rate_gap",
+   "label": "Difference between the two rates",
+   "display": "0.0025"
+  }
+ ],
+ "C000211": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Fee not booked: A custodian fee the books have not booked"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Fund accounting"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "at the custodian only"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Aurelian Asia Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "AUR01"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "17 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 3,149"
+  },
+  {
+   "name": "amount_diff",
+   "label": "Difference in cash between the books and the custodian",
+   "display": "USD 3,149.17"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C000211"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "FEE"
+  },
+  {
+   "name": "custodian_cash",
+   "label": "Cash in the custodian record",
+   "display": "USD 3,149.17"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-07"
+  },
+  {
+   "name": "fee_kind",
+   "label": "Kind of fee",
+   "display": "monthly safekeeping fee"
+  }
+ ],
+ "B001271": [
+  {
+   "name": "break_type",
+   "label": "Type of break",
+   "display": "Amount outside tolerance: Same shares, but the cash differs by more than the tolerance"
+  },
+  {
+   "name": "owner",
+   "label": "Team that owns this type of break",
+   "display": "Fund accounting"
+  },
+  {
+   "name": "side",
+   "label": "Where the records are",
+   "display": "on both sides, but they disagree"
+  },
+  {
+   "name": "fund",
+   "label": "Fund",
+   "display": "Vistula European Equity Fund"
+  },
+  {
+   "name": "account",
+   "label": "Fund's account code",
+   "display": "VIS01"
+  },
+  {
+   "name": "security",
+   "label": "Security",
+   "display": "Sablons Industries SA"
+  },
+  {
+   "name": "ticker",
+   "label": "Ticker",
+   "display": "SABL FP"
+  },
+  {
+   "name": "isin",
+   "label": "ISIN",
+   "display": "FR6628360165"
+  },
+  {
+   "name": "first_seen",
+   "label": "First on the break list",
+   "display": "2026-10-23"
+  },
+  {
+   "name": "age",
+   "label": "Open for",
+   "display": "5 business days"
+  },
+  {
+   "name": "value_usd",
+   "label": "Size of the break in USD",
+   "display": "USD 2,253"
+  },
+  {
+   "name": "amount_diff",
+   "label": "Difference in cash between the books and the custodian",
+   "display": "EUR 1,884.61"
+  },
+  {
+   "name": "books_record",
+   "label": "Books record id",
+   "display": "B001271"
+  },
+  {
+   "name": "books_type",
+   "label": "Books transaction type",
+   "display": "SELL"
+  },
+  {
+   "name": "books_reference",
+   "label": "Books reference",
+   "display": "VIS01-T00292"
+  },
+  {
+   "name": "books_shares",
+   "label": "Shares in the books record",
+   "display": "13,000 shares"
+  },
+  {
+   "name": "books_cash",
+   "label": "Cash in the books record",
+   "display": "EUR 1,931,549.29"
+  },
+  {
+   "name": "books_price",
+   "label": "Price in the books record",
+   "display": "148.51"
+  },
+  {
+   "name": "books_due",
+   "label": "Due to settle on (books)",
+   "display": "2026-10-23"
+  },
+  {
+   "name": "books_date",
+   "label": "Booked on",
+   "display": "2026-10-21"
+  },
+  {
+   "name": "custodian_record",
+   "label": "Custodian record id",
+   "display": "C001301"
+  },
+  {
+   "name": "custodian_type",
+   "label": "Custodian transaction type",
+   "display": "SELL"
+  },
+  {
+   "name": "custodian_reference",
+   "label": "Custodian reference",
+   "display": "VIS01-T00292"
+  },
+  {
+   "name": "custodian_shares",
+   "label": "Shares in the custodian record",
+   "display": "13,000 shares"
+  },
+  {
+   "name": "custodian_cash",
+   "label": "Cash in the custodian record",
+   "display": "EUR 1,929,664.68"
+  },
+  {
+   "name": "custodian_price",
+   "label": "Price in the custodian record",
+   "display": "148.51"
+  },
+  {
+   "name": "custodian_due",
+   "label": "Due to settle on (custodian)",
+   "display": "2026-10-23"
+  },
+  {
+   "name": "custodian_date",
+   "label": "Settled at the custodian on",
+   "display": "2026-10-23"
+  }
+ ]
+}

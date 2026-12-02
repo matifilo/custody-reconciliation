@@ -9,6 +9,7 @@ Run it after match.py, classify.py, score.py and controls.py.
 """
 import csv
 import html
+import json
 import sqlite3
 import subprocess
 import sys
@@ -18,8 +19,10 @@ from datetime import date
 from pathlib import Path
 from string import Template
 
+import check_notes
 import classify
 import config
+import notes
 
 con = sqlite3.connect("data/recon.db")
 days = [d for (d,) in con.execute("SELECT day FROM calendar ORDER BY day")]
@@ -47,8 +50,19 @@ def plural(n, word):
 
 
 def approved_notes():
-    """Phase 7 replaces this: the AI investigation notes that passed the checker, by break id."""
-    return {}
+    """The AI notes that passed the checker (notes.py), checked again against today's data, by break id.
+    If the data changed since they were approved, the report leaves them out rather than show stale notes."""
+    path = Path("output/notes.json")
+    if not path.exists():
+        return {}
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if saved["date"] != day:
+        return {}
+    problems = check_notes.check(saved["notes"], notes.build_facts(con, day, list(saved["notes"])))
+    if problems:
+        print(f"AI notes left out: they no longer match the data ({problems[0]}). Run notes.py again.")
+        return {}
+    return {break_id: check_notes.plain(text) for break_id, text in saved["notes"].items()}
 
 
 # 1) The day in numbers
