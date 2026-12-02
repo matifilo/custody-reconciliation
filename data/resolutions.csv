@@ -1,0 +1,6 @@
+break_id,action,on_date,note,prepared_by,approved_by
+B000364,investigate,2026-10-14,Asked the custodian why it withheld 30% US tax instead of 15%,ops_analyst_1,
+B000364,resolve,2026-10-21,The fund's US tax form had lapsed: renewed it and booked a reclaim of the 15% over-withheld,ops_analyst_1,ops_supervisor_1
+B000146,investigate,2026-10-07,Broker confirms only part of the order was filled; asked the books team to rebook it,ops_analyst_2,
+B000478,resolve,2026-10-16,Commission corrected in the books,ops_analyst_2,ops_analyst_2
+C000046,resolve,2026-10-09,,ops_analyst_1,ops_supervisor_1

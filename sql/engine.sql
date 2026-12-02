@@ -51,8 +51,9 @@ WHERE c.business_date <= run.day
   AND c.record_id NOT IN (SELECT record_id FROM matched);
 
 -- The day's breaks: everything still open on either side. A FULL OUTER JOIN keeps the records that have
--- no partner on the other side, from both sides; it puts the two sides of a trade on one row when they
--- share a reference but disagree on a detail.
+-- no partner on the other side, from both sides. It puts the two sides of one item on one row when they
+-- belong together but disagree on a detail: a trade that shares a reference, or a dividend, split or fee
+-- the custodian started, which shares no reference and is paired on what it is (Phase 4).
 CREATE VIEW break_list AS
 SELECT COALESCE(b.account_id, c.account_id) AS account_id,
        COALESCE(b.reference, c.reference)   AS reference,
@@ -61,8 +62,12 @@ SELECT COALESCE(b.account_id, c.account_id) AS account_id,
 FROM books_open AS b
 FULL OUTER JOIN custodian_open AS c
   ON  c.account_id = b.account_id
-  AND c.reference  = b.reference
-  AND c.currency   = b.currency;
+  AND c.currency   = b.currency
+  AND (c.reference = b.reference
+       OR (c.reference IS NULL
+           AND c.txn_type     = b.txn_type
+           AND c.security_id IS b.security_id
+           AND c.settle_date  = b.settle_date));
 
 -- The core control: every due record is either matched or on today's break list, never neither.
 -- Both numbers must be 0 at the end of every day.
