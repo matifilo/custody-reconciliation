@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation status, $date_long</title>
+<style>
+  /* The filings review's research-note design: print first (A4), navy for structure, greys for detail,
+     burnt orange only for exceptions. Fonts: Source Sans 3 for text, Source Serif 4 for the title. */
+  @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.3.1/files/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+
+  :root { --ink: #1b2430; --soft: #4d5b69; --faint: #7d8a97; --navy: #0f2a44;
+          --rule: #cfd6dd; --hair: #e3e8ec; --band: #f1f4f6; --flag: #b4461a; --ok: #2c6a45; }
+  @page {
+    size: A4; margin: 13mm 14mm 15mm;
+    @bottom-left { content: "Daily reconciliation status · $date_long · synthetic data"; font: 7pt "Source Sans 3", sans-serif; color: #7d8a97; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "Source Sans 3", sans-serif; color: #7d8a97; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Source Sans 3", "Segoe UI", sans-serif; font-size: 9pt; line-height: 1.42; color: var(--ink);
+         background: #fff; font-variant-numeric: tabular-nums lining-nums; }
+  @media screen {
+    html { background: #e8ebee; }
+    body { width: 210mm; margin: 24px auto; padding: 13mm 14mm 15mm; box-shadow: 0 2px 16px rgba(0, 0, 0, .12); }
+  }
+
+  .mast { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 5pt;
+          border-bottom: 2.2pt solid var(--navy); font-size: 8.2pt; color: var(--soft); }
+  .mast strong { font-size: 9.5pt; color: var(--navy); margin-right: 4pt; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 17.5pt; line-height: 1.2;
+       color: var(--navy); margin: 11pt 0 5pt; max-width: 170mm; text-wrap: balance; }
+  .dek { color: var(--soft); margin-bottom: 11pt; max-width: 170mm; }
+
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr) 60mm; gap: 0 8mm;
+          border-top: .6pt solid var(--rule); padding-top: 8pt; }
+  .side { border-left: .6pt solid var(--rule); padding-left: 5mm; }
+  .side h3 { font-size: 8.2pt; font-weight: 700; color: var(--navy); padding-bottom: 2pt;
+             border-bottom: .6pt solid var(--navy); margin: 0 0 3pt; }
+  .side * + h3 { margin-top: 10pt; }
+  table.kd { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  .kd td { padding: 2.2pt 0; border-bottom: .4pt solid var(--hair); text-align: right; white-space: nowrap; }
+  .kd td:first-child { text-align: left; color: var(--soft); white-space: normal; }
+  .kd td:last-child { font-weight: 600; padding-left: 4pt; }
+  .checks { list-style: none; font-size: 8.2pt; }
+  .checks li { display: grid; grid-template-columns: 12px 1fr; gap: 5pt; padding: 2pt 0; border-bottom: .4pt solid var(--hair); }
+  .checks svg { margin-top: 2pt; }
+  .checks .ok { color: var(--ok); }
+  .checks .no { color: var(--flag); }
+  .src { font-size: 7pt; color: var(--faint); margin-top: 3pt; line-height: 1.35; }
+
+  .exhibit { break-inside: avoid; margin-top: 10pt; }
+  .lead .exhibit:first-child { margin-top: 0; }
+  figcaption { font-size: 8.2pt; padding-bottom: 3pt; border-bottom: .6pt solid var(--navy); margin-bottom: 4pt; }
+  figcaption b { color: var(--navy); margin-right: 4pt; }
+  .exhibit svg { display: block; width: 100%; height: auto; }
+  table.fin { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  .fin th { text-align: right; font-weight: 600; color: var(--soft); padding: 2pt 5pt 3pt;
+            border-bottom: .6pt solid var(--rule); white-space: nowrap; vertical-align: bottom; }
+  .fin td { text-align: right; padding: 2.1pt 5pt; border-bottom: .4pt solid var(--hair); white-space: nowrap; }
+  .fin td:first-child, .fin th:first-child { text-align: left; padding-left: 0; }
+  .fin tr.total td { font-weight: 700; border-top: .6pt solid var(--rule); border-bottom: none; }
+  .fin .old { color: var(--flag); font-weight: 600; }
+  .fin td.l, .fin th.l { text-align: left; }
+
+  .top { break-before: page; }
+  @media screen { .top { margin-top: 18pt; } }
+  table.items { width: 100%; border-collapse: collapse; font-size: 7.8pt; line-height: 1.38; }
+  .items th { text-align: left; font-weight: 600; color: var(--soft); padding: 2pt 4pt 3pt;
+              border-bottom: .6pt solid var(--rule); white-space: nowrap; }
+  .items td { padding: 3.4pt 4pt; border-bottom: .4pt solid var(--hair); vertical-align: top; }
+  .items td.n { text-align: right; white-space: nowrap; }
+  .items th.n { text-align: right; }
+  .items td.id { font-weight: 600; white-space: nowrap; color: var(--navy); }
+  .items .who { color: var(--faint); font-size: 7pt; }
+  .tag { font-size: 6.6pt; font-weight: 600; color: var(--ok); text-transform: uppercase; letter-spacing: .04em; }
+
+  .method { margin-top: 14pt; break-inside: avoid; }
+  .method h2 { font-size: 10pt; font-weight: 700; color: var(--navy); padding-bottom: 3pt;
+               border-bottom: .6pt solid var(--navy); margin-bottom: 5pt; }
+  .method p { font-size: 8.2pt; color: var(--soft); max-width: 175mm; margin-bottom: 4pt; }
+  .disc { font-size: 7pt; color: var(--faint); }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div><strong>$custodian</strong>3 funds · securities and cash</div>
+  <div>Daily reconciliation status · $date_long</div>
+</header>
+
+<h1>$title</h1>
+<div class="dek">$dek</div>
+
+<div class="lead">
+  <main>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 1</b> Open breaks by type and age (business days)</figcaption>
+      <table class="fin">
+        <tr><th>Type</th><th>0–1</th><th>2–5</th><th>Over 5</th><th>Open</th><th>USD</th></tr>
+        $type_rows
+      </table>
+      <p class="src">Open = on the break list and not closed by a person. USD: the cash difference, or the shares at the day's closing price.</p>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 2</b> Open breaks by fund</figcaption>
+      <table class="fin">
+        <tr><th>Fund</th><th>Open</th><th>Over 5 days</th><th>USD</th></tr>
+        $fund_rows
+      </table>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 3</b> Open breaks at the end of each business day, by age</figcaption>
+      $chart
+      <p class="src">Navy: open for more than five business days. Mid grey: two to five. Light grey: up to one. Labelled: the day of this report.</p>
+    </figure>
+  </main>
+
+  <aside class="side">
+    <h3>Key figures</h3>
+    <table class="kd">$key_rows</table>
+    <h3>Controls, every day to $date_short</h3>
+    <ul class="checks">$control_rows</ul>
+    <h3>Engine evaluation</h3>
+    <table class="kd">$evaluation_rows</table>
+    <p class="src">Tested against the answer key of the planted breaks, which the engine never reads.</p>
+  </aside>
+</div>
+
+<section class="top">
+  <figure class="exhibit">
+    <figcaption><b>Exhibit 4</b> The largest open break of each type</figcaption>
+    <table class="items">
+      <tr><th>Break</th><th>Account</th><th>Type</th><th class="n">Days</th><th class="n">USD</th><th>$note_heading</th></tr>
+      $top_rows
+    </table>
+    <p class="src">$note_source</p>
+  </figure>
+
+  <section class="method">
+    <h2>Method</h2>
+    <p>$method</p>
+    <p class="disc">Synthetic data: the funds, the custodian, the companies and every record are fictional, generated with seed $seed. Generated $generated.</p>
+  </section>
+</section>
+
+</body>
+</html>

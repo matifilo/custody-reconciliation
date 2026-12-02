@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation status, 16 October 2026</title>
+<style>
+  /* The filings review's research-note design: print first (A4), navy for structure, greys for detail,
+     burnt orange only for exceptions. Fonts: Source Sans 3 for text, Source Serif 4 for the title. */
+  @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: block;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.3.1/files/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+
+  :root { --ink: #1b2430; --soft: #4d5b69; --faint: #7d8a97; --navy: #0f2a44;
+          --rule: #cfd6dd; --hair: #e3e8ec; --band: #f1f4f6; --flag: #b4461a; --ok: #2c6a45; }
+  @page {
+    size: A4; margin: 13mm 14mm 15mm;
+    @bottom-left { content: "Daily reconciliation status · 16 October 2026 · synthetic data"; font: 7pt "Source Sans 3", sans-serif; color: #7d8a97; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "Source Sans 3", sans-serif; color: #7d8a97; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Source Sans 3", "Segoe UI", sans-serif; font-size: 9pt; line-height: 1.42; color: var(--ink);
+         background: #fff; font-variant-numeric: tabular-nums lining-nums; }
+  @media screen {
+    html { background: #e8ebee; }
+    body { width: 210mm; margin: 24px auto; padding: 13mm 14mm 15mm; box-shadow: 0 2px 16px rgba(0, 0, 0, .12); }
+  }
+
+  .mast { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 5pt;
+          border-bottom: 2.2pt solid var(--navy); font-size: 8.2pt; color: var(--soft); }
+  .mast strong { font-size: 9.5pt; color: var(--navy); margin-right: 4pt; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 17.5pt; line-height: 1.2;
+       color: var(--navy); margin: 11pt 0 5pt; max-width: 170mm; text-wrap: balance; }
+  .dek { color: var(--soft); margin-bottom: 11pt; max-width: 170mm; }
+
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr) 60mm; gap: 0 8mm;
+          border-top: .6pt solid var(--rule); padding-top: 8pt; }
+  .side { border-left: .6pt solid var(--rule); padding-left: 5mm; }
+  .side h3 { font-size: 8.2pt; font-weight: 700; color: var(--navy); padding-bottom: 2pt;
+             border-bottom: .6pt solid var(--navy); margin: 0 0 3pt; }
+  .side * + h3 { margin-top: 10pt; }
+  table.kd { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  .kd td { padding: 2.2pt 0; border-bottom: .4pt solid var(--hair); text-align: right; white-space: nowrap; }
+  .kd td:first-child { text-align: left; color: var(--soft); white-space: normal; }
+  .kd td:last-child { font-weight: 600; padding-left: 4pt; }
+  .checks { list-style: none; font-size: 8.2pt; }
+  .checks li { display: grid; grid-template-columns: 12px 1fr; gap: 5pt; padding: 2pt 0; border-bottom: .4pt solid var(--hair); }
+  .checks svg { margin-top: 2pt; }
+  .checks .ok { color: var(--ok); }
+  .checks .no { color: var(--flag); }
+  .src { font-size: 7pt; color: var(--faint); margin-top: 3pt; line-height: 1.35; }
+
+  .exhibit { break-inside: avoid; margin-top: 10pt; }
+  .lead .exhibit:first-child { margin-top: 0; }
+  figcaption { font-size: 8.2pt; padding-bottom: 3pt; border-bottom: .6pt solid var(--navy); margin-bottom: 4pt; }
+  figcaption b { color: var(--navy); margin-right: 4pt; }
+  .exhibit svg { display: block; width: 100%; height: auto; }
+  table.fin { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  .fin th { text-align: right; font-weight: 600; color: var(--soft); padding: 2pt 5pt 3pt;
+            border-bottom: .6pt solid var(--rule); white-space: nowrap; vertical-align: bottom; }
+  .fin td { text-align: right; padding: 2.1pt 5pt; border-bottom: .4pt solid var(--hair); white-space: nowrap; }
+  .fin td:first-child, .fin th:first-child { text-align: left; padding-left: 0; }
+  .fin tr.total td { font-weight: 700; border-top: .6pt solid var(--rule); border-bottom: none; }
+  .fin .old { color: var(--flag); font-weight: 600; }
+  .fin td.l, .fin th.l { text-align: left; }
+
+  .top { break-before: page; }
+  @media screen { .top { margin-top: 18pt; } }
+  table.items { width: 100%; border-collapse: collapse; font-size: 7.8pt; line-height: 1.38; }
+  .items th { text-align: left; font-weight: 600; color: var(--soft); padding: 2pt 4pt 3pt;
+              border-bottom: .6pt solid var(--rule); white-space: nowrap; }
+  .items td { padding: 3.4pt 4pt; border-bottom: .4pt solid var(--hair); vertical-align: top; }
+  .items td.n { text-align: right; white-space: nowrap; }
+  .items th.n { text-align: right; }
+  .items td.id { font-weight: 600; white-space: nowrap; color: var(--navy); }
+  .items .who { color: var(--faint); font-size: 7pt; }
+  .tag { font-size: 6.6pt; font-weight: 600; color: var(--ok); text-transform: uppercase; letter-spacing: .04em; }
+
+  .method { margin-top: 14pt; break-inside: avoid; }
+  .method h2 { font-size: 10pt; font-weight: 700; color: var(--navy); padding-bottom: 3pt;
+               border-bottom: .6pt solid var(--navy); margin-bottom: 5pt; }
+  .method p { font-size: 8.2pt; color: var(--soft); max-width: 175mm; margin-bottom: 4pt; }
+  .disc { font-size: 7pt; color: var(--faint); }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div><strong>Kestrel Custody Bank</strong>3 funds · securities and cash</div>
+  <div>Daily reconciliation status · 16 October 2026</div>
+</header>
+
+<h1>76 breaks open on 16 October 2026, 25 of them for more than five business days</h1>
+<div class="dek">The largest is a corporate action not booked at Calder Global Equity Fund, USD 16.6m. 17 new and 0 closed today. Every control has passed on every day so far: each record is matched or on the break list, and the break list explains every difference in shares and cash.</div>
+
+<div class="lead">
+  <main>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 1</b> Open breaks by type and age (business days)</figcaption>
+      <table class="fin">
+        <tr><th>Type</th><th>0–1</th><th>2–5</th><th>Over 5</th><th>Open</th><th>USD</th></tr>
+        <tr><td>Corporate action not booked</td><td>4</td><td>4</td><td>0</td><td>8</td><td>27,426,639</td></tr><tr><td>Missing on one side</td><td>3</td><td>5</td><td><span class="old">3</span></td><td>11</td><td>26,595,098</td></tr><tr><td>Duplicate booking</td><td>4</td><td>4</td><td><span class="old">4</span></td><td>12</td><td>21,310,049</td></tr><tr><td>Quantity mismatch</td><td>2</td><td>4</td><td><span class="old">8</span></td><td>14</td><td>12,949,266</td></tr><tr><td>Late settlement</td><td>4</td><td>1</td><td><span class="old">1</span></td><td>6</td><td>5,626,360</td></tr><tr><td>Withholding tax difference</td><td>2</td><td>1</td><td><span class="old">1</span></td><td>4</td><td>79,242</td></tr><tr><td>FX rate difference</td><td>1</td><td>3</td><td><span class="old">4</span></td><td>8</td><td>19,000</td></tr><tr><td>Fee not booked</td><td>4</td><td>3</td><td><span class="old">3</span></td><td>10</td><td>10,987</td></tr><tr><td>Amount outside tolerance</td><td>0</td><td>2</td><td><span class="old">1</span></td><td>3</td><td>4,151</td></tr><tr class="total"><td>All</td><td></td><td></td><td>25</td><td>76</td><td>94,020,793</td></tr>
+      </table>
+      <p class="src">Open = on the break list and not closed by a person. USD: the cash difference, or the shares at the day's closing price.</p>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 2</b> Open breaks by fund</figcaption>
+      <table class="fin">
+        <tr><th>Fund</th><th>Open</th><th>Over 5 days</th><th>USD</th></tr>
+        <tr><td>Calder Global Equity Fund (CAL01)</td><td>32</td><td>8</td><td>45,606,164</td></tr><tr><td>Aurelian Asia Equity Fund (AUR01)</td><td>29</td><td>13</td><td>38,699,168</td></tr><tr><td>Vistula European Equity Fund (VIS01)</td><td>15</td><td>4</td><td>9,715,461</td></tr>
+      </table>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 3</b> Open breaks at the end of each business day, by age</figcaption>
+      <svg viewBox="0 0 120 42" role="img" aria-label="Open breaks per day"><line x1="7" x2="120" y1="37.00" y2="37.00" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="37.80" font-size="2.4" text-anchor="end" fill="#4d5b69">0</text><line x1="7" x2="120" y1="32.14" y2="32.14" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="32.94" font-size="2.4" text-anchor="end" fill="#4d5b69">20</text><line x1="7" x2="120" y1="27.29" y2="27.29" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="28.09" font-size="2.4" text-anchor="end" fill="#4d5b69">40</text><line x1="7" x2="120" y1="22.43" y2="22.43" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="23.23" font-size="2.4" text-anchor="end" fill="#4d5b69">60</text><line x1="7" x2="120" y1="17.57" y2="17.57" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="18.37" font-size="2.4" text-anchor="end" fill="#4d5b69">80</text><line x1="7" x2="120" y1="12.71" y2="12.71" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="13.51" font-size="2.4" text-anchor="end" fill="#4d5b69">100</text><line x1="7" x2="120" y1="7.86" y2="7.86" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="8.66" font-size="2.4" text-anchor="end" fill="#4d5b69">120</text><line x1="7" x2="120" y1="3.00" y2="3.00" stroke="#e3e8ec" stroke-width=".2"/><text x="5.5" y="3.80" font-size="2.4" text-anchor="end" fill="#4d5b69">140</text><text x="9.57" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">1</text><rect x="13.06" y="35.54" width="3.29" height="1.46" fill="#c9d3dc"/><text x="14.70" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">2</text><rect x="18.20" y="34.57" width="3.29" height="2.43" fill="#c9d3dc"/><text x="19.84" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">5</text><rect x="23.33" y="35.54" width="3.29" height="1.46" fill="#7d9bb8"/><rect x="23.33" y="33.84" width="3.29" height="1.70" fill="#c9d3dc"/><text x="24.98" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">6</text><rect x="28.47" y="34.81" width="3.29" height="2.19" fill="#7d9bb8"/><rect x="28.47" y="31.17" width="3.29" height="3.64" fill="#c9d3dc"/><text x="30.11" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">7</text><rect x="33.61" y="34.33" width="3.29" height="2.67" fill="#7d9bb8"/><rect x="33.61" y="29.23" width="3.29" height="5.10" fill="#c9d3dc"/><text x="35.25" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">8</text><rect x="38.74" y="31.66" width="3.29" height="5.34" fill="#7d9bb8"/><rect x="38.74" y="26.31" width="3.29" height="5.34" fill="#c9d3dc"/><text x="40.39" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">9</text><rect x="43.88" y="35.54" width="3.29" height="1.46" fill="#0f2a44"/><rect x="43.88" y="29.47" width="3.29" height="6.07" fill="#7d9bb8"/><rect x="43.88" y="25.34" width="3.29" height="4.13" fill="#c9d3dc"/><text x="45.52" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">12</text><rect x="49.02" y="34.81" width="3.29" height="2.19" fill="#0f2a44"/><rect x="49.02" y="27.29" width="3.29" height="7.53" fill="#7d9bb8"/><rect x="49.02" y="23.40" width="3.29" height="3.89" fill="#c9d3dc"/><text x="50.66" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">13</text><rect x="54.15" y="34.33" width="3.29" height="2.67" fill="#0f2a44"/><rect x="54.15" y="26.80" width="3.29" height="7.53" fill="#7d9bb8"/><rect x="54.15" y="23.16" width="3.29" height="3.64" fill="#c9d3dc"/><text x="55.80" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">14</text><rect x="59.29" y="31.90" width="3.29" height="5.10" fill="#0f2a44"/><rect x="59.29" y="25.34" width="3.29" height="6.56" fill="#7d9bb8"/><rect x="59.29" y="22.67" width="3.29" height="2.67" fill="#c9d3dc"/><text x="60.93" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">15</text><rect x="64.42" y="30.93" width="3.29" height="6.07" fill="#0f2a44"/><rect x="64.42" y="24.37" width="3.29" height="6.56" fill="#7d9bb8"/><rect x="64.42" y="18.54" width="3.29" height="5.83" fill="#c9d3dc"/><text x="66.07" y="40.00" font-size="2.3" text-anchor="middle" fill="#0f2a44" font-weight="700">16</text><text x="66.07" y="17.54" font-size="2.4" text-anchor="middle" fill="#0f2a44" font-weight="700">76</text><rect x="69.56" y="28.99" width="3.29" height="8.01" fill="#0f2a44"/><rect x="69.56" y="22.67" width="3.29" height="6.31" fill="#7d9bb8"/><rect x="69.56" y="17.33" width="3.29" height="5.34" fill="#c9d3dc"/><text x="71.20" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">19</text><rect x="74.70" y="28.01" width="3.29" height="8.99" fill="#0f2a44"/><rect x="74.70" y="20.24" width="3.29" height="7.77" fill="#7d9bb8"/><rect x="74.70" y="16.36" width="3.29" height="3.89" fill="#c9d3dc"/><text x="76.34" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">20</text><rect x="79.83" y="26.56" width="3.29" height="10.44" fill="#0f2a44"/><rect x="79.83" y="19.76" width="3.29" height="6.80" fill="#7d9bb8"/><rect x="79.83" y="15.63" width="3.29" height="4.13" fill="#c9d3dc"/><text x="81.48" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">21</text><rect x="84.97" y="25.59" width="3.29" height="11.41" fill="#0f2a44"/><rect x="84.97" y="17.57" width="3.29" height="8.01" fill="#7d9bb8"/><rect x="84.97" y="13.69" width="3.29" height="3.89" fill="#c9d3dc"/><text x="86.61" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">22</text><rect x="90.11" y="24.37" width="3.29" height="12.63" fill="#0f2a44"/><rect x="90.11" y="17.33" width="3.29" height="7.04" fill="#7d9bb8"/><rect x="90.11" y="11.99" width="3.29" height="5.34" fill="#c9d3dc"/><text x="91.75" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">23</text><rect x="95.24" y="21.70" width="3.29" height="15.30" fill="#0f2a44"/><rect x="95.24" y="15.14" width="3.29" height="6.56" fill="#7d9bb8"/><rect x="95.24" y="11.01" width="3.29" height="4.13" fill="#c9d3dc"/><text x="96.89" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">26</text><rect x="100.38" y="20.73" width="3.29" height="16.27" fill="#0f2a44"/><rect x="100.38" y="12.47" width="3.29" height="8.26" fill="#7d9bb8"/><rect x="100.38" y="9.80" width="3.29" height="2.67" fill="#c9d3dc"/><text x="102.02" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">27</text><rect x="105.52" y="19.03" width="3.29" height="17.97" fill="#0f2a44"/><rect x="105.52" y="12.23" width="3.29" height="6.80" fill="#7d9bb8"/><rect x="105.52" y="9.80" width="3.29" height="2.43" fill="#c9d3dc"/><text x="107.16" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">28</text><rect x="110.65" y="17.57" width="3.29" height="19.43" fill="#0f2a44"/><rect x="110.65" y="11.01" width="3.29" height="6.56" fill="#7d9bb8"/><rect x="110.65" y="8.34" width="3.29" height="2.67" fill="#c9d3dc"/><text x="112.30" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">29</text><rect x="115.79" y="15.87" width="3.29" height="21.13" fill="#0f2a44"/><rect x="115.79" y="10.77" width="3.29" height="5.10" fill="#7d9bb8"/><rect x="115.79" y="7.61" width="3.29" height="3.16" fill="#c9d3dc"/><text x="117.43" y="40.00" font-size="2.3" text-anchor="middle" fill="#4d5b69">30</text></svg>
+      <p class="src">Navy: open for more than five business days. Mid grey: two to five. Light grey: up to one. Labelled: the day of this report.</p>
+    </figure>
+  </main>
+
+  <aside class="side">
+    <h3>Key figures</h3>
+    <table class="kd"><tr><td>Pairs matched today</td><td>76</td></tr><tr><td>Records matched automatically, month to date</td><td>94.0%</td></tr><tr><td>Breaks open</td><td>76</td></tr><tr><td>New today</td><td>17</td></tr><tr><td>Closed today</td><td>0</td></tr><tr><td>Open for more than 5 business days</td><td>25</td></tr><tr><td>Size of open breaks</td><td>USD 94.0m</td></tr></table>
+    <h3>Controls, every day to 16 October</h3>
+    <ul class="checks"><li><svg class="ok" viewBox="0 0 16 16" width="11" height="11"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Every due record matched or on the break list: 12 of 12 days</span></li><li><svg class="ok" viewBox="0 0 16 16" width="11" height="11"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Shares: books minus custodian fully explained: 12 of 12 days</span></li><li><svg class="ok" viewBox="0 0 16 16" width="11" height="11"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Cash: books minus custodian fully explained: 12 of 12 days</span></li><li><svg class="ok" viewBox="0 0 16 16" width="11" height="11"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Every file loaded in full: 116 of 116</span></li><li><svg class="ok" viewBox="0 0 16 16" width="11" height="11"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Four eyes on closures: 2 lines applied, 2 rejected</span></li></ul>
+    <h3>Engine evaluation</h3>
+    <table class="kd"><tr><td>Planted breaks found</td><td>164 of 164</td></tr><tr><td>Right type</td><td>164</td></tr><tr><td>Right first day</td><td>164</td></tr><tr><td>Right clearing day</td><td>164</td></tr><tr><td>Look-alikes wrongly flagged</td><td>0 of 60</td></tr><tr><td>False breaks</td><td>0</td></tr></table>
+    <p class="src">Tested against the answer key of the planted breaks, which the engine never reads.</p>
+  </aside>
+</div>
+
+<section class="top">
+  <figure class="exhibit">
+    <figcaption><b>Exhibit 4</b> The largest open break of each type</figcaption>
+    <table class="items">
+      <tr><th>Break</th><th>Account</th><th>Type</th><th class="n">Days</th><th class="n">USD</th><th>What to check first</th></tr>
+      <tr><td class="id">C000858</td><td>CAL01</td><td>Corporate action not booked</td><td class="n">0</td><td class="n">16,554,116</td><td><span class="who">Owner: Corporate actions</span><br>Find the corporate action notice and book the event.</td></tr><tr><td class="id">C000252</td><td>CAL01</td><td>Missing on one side</td><td class="n">7</td><td class="n">4,609,391</td><td><span class="who">Owner: Settlements</span><br>Check whether the trade was instructed, or what the custodian received and why.</td></tr><tr><td class="id">B000265</td><td>AUR01</td><td>Quantity mismatch</td><td class="n">7</td><td class="n">2,979,349</td><td><span class="who">Owner: Fund accounting</span><br>Compare the books with the broker&#x27;s confirmation; rebook the filled quantity.</td></tr><tr><td class="id">B000224</td><td>CAL01</td><td>Duplicate booking</td><td class="n">8</td><td class="n">2,968,509</td><td><span class="who">Owner: Fund accounting</span><br>Cancel the second booking.</td></tr><tr><td class="id">B000867</td><td>AUR01</td><td>Late settlement</td><td class="n">0</td><td class="n">1,832,866</td><td><span class="who">Owner: Settlements</span><br>Ask the custodian when the counterparty will deliver; it clears by itself when it settles.</td></tr><tr><td class="id">B000364</td><td>CAL01</td><td>Withholding tax difference</td><td class="n">3</td><td class="n">28,106</td><td><span class="who">Owner: Tax and income</span><br>Check the fund&#x27;s tax documentation and file a reclaim for the extra tax.</td></tr><tr><td class="id">B000571</td><td>CAL01</td><td>FX rate difference</td><td class="n">3</td><td class="n">7,885</td><td><span class="who">Owner: Treasury</span><br>Compare the deal rate with the custodian&#x27;s FX confirmation; claim or rebook.</td></tr><tr><td class="id">C000211</td><td>AUR01</td><td>Fee not booked</td><td class="n">7</td><td class="n">3,149</td><td><span class="who">Owner: Fund accounting</span><br>Check the fee against the custodian&#x27;s fee schedule and book it.</td></tr><tr><td class="id">B000017</td><td>AUR01</td><td>Amount outside tolerance</td><td class="n">10</td><td class="n">1,707</td><td><span class="who">Owner: Fund accounting</span><br>Check the price and the commission against the broker&#x27;s confirmation.</td></tr>
+    </table>
+    <p class="src">The first check for each type of break, from the engine's break-type table (config.py).</p>
+  </figure>
+
+  <section class="method">
+    <h2>Method</h2>
+    <p>Each business day the engine compares the funds' books with the custodian's reports. It pairs records in five passes (same reference and every detail; cash within the tolerance of USD 5, EUR 5 or HKD 40; a ticker translated into an ISIN; one trade settled in several deliveries; dividends, splits and fees by what they are). What is left is the break list. Each break gets a type from fixed rules, an age in business days and a status. A break closes by itself when its missing side arrives; a person can close it only with a reason and a second person's approval.</p>
+    <p class="disc">Synthetic data: the funds, the custodian, the companies and every record are fictional, generated with seed 2026. Generated 2 December 2026.</p>
+  </section>
+</section>
+
+</body>
+</html>
