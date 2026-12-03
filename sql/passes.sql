@@ -69,25 +69,33 @@ WHERE nth_books = 1 AND nth_custodian = 1;
 -- pass: aggregate
 -- One trade in the books, settled by the custodian in several deliveries under the same reference:
 -- the deliveries together must add up to the books record (shares exactly, cash within the tolerance).
-SELECT b.record_id AS books_record, c.record_id AS custodian_record
-FROM books_open AS b
-JOIN (SELECT account_id, reference, currency, security_id,
-             SUM(quantity) AS quantity, SUM(amount_cents) AS amount_cents
-      FROM custodian_open
-      WHERE reference IS NOT NULL
-      GROUP BY account_id, reference, currency, security_id
-      HAVING COUNT(*) > 1) AS g
-  ON  g.account_id  = b.account_id
-  AND g.reference   = b.reference
-  AND g.currency    = b.currency
-  AND g.security_id = b.security_id
-JOIN custodian_open AS c
-  ON  c.account_id = g.account_id
-  AND c.reference  = g.reference
-  AND c.currency   = g.currency
-JOIN tolerance AS t ON t.currency = b.currency
-WHERE g.quantity = b.quantity
-  AND ABS(g.amount_cents - b.amount_cents) <= t.cents;
+-- If the trade sits twice in the books, only the earliest copy takes the deliveries; the other stays open.
+-- DENSE_RANK gives every row of the same books record the same number, so all its deliveries stay together.
+SELECT books_record, custodian_record
+FROM (
+    SELECT b.record_id AS books_record,
+           c.record_id AS custodian_record,
+           DENSE_RANK() OVER (PARTITION BY g.account_id, g.reference, g.currency ORDER BY b.record_id) AS nth_books
+    FROM books_open AS b
+    JOIN (SELECT account_id, reference, currency, security_id,
+                 SUM(quantity) AS quantity, SUM(amount_cents) AS amount_cents
+          FROM custodian_open
+          WHERE reference IS NOT NULL
+          GROUP BY account_id, reference, currency, security_id
+          HAVING COUNT(*) > 1) AS g
+      ON  g.account_id  = b.account_id
+      AND g.reference   = b.reference
+      AND g.currency    = b.currency
+      AND g.security_id = b.security_id
+    JOIN custodian_open AS c
+      ON  c.account_id = g.account_id
+      AND c.reference  = g.reference
+      AND c.currency   = g.currency
+    JOIN tolerance AS t ON t.currency = b.currency
+    WHERE g.quantity = b.quantity
+      AND ABS(g.amount_cents - b.amount_cents) <= t.cents
+)
+WHERE nth_books = 1;
 
 -- pass: no_reference
 -- Dividends, splits and fees: the custodian started them, so they carry no shared reference. Pair them on

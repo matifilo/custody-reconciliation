@@ -153,7 +153,7 @@ def parse(text):
 def ask_claude(system, messages):
     """Send the conversation so far; return the text and the token counts."""
     if not os.getenv("ANTHROPIC_API_KEY"):
-        raise SystemExit("No API key found. Put ANTHROPIC_API_KEY=... in the .env file (Phase 7, step 7.3).")
+        raise SystemExit("No API key found. Put a line ANTHROPIC_API_KEY=... in a .env file in the project folder.")
     response = anthropic.Anthropic().messages.create(
         model=config.NOTES_MODEL, max_tokens=4000, system=system, messages=messages)
     text = "".join(block.text for block in response.content if block.type == "text")

@@ -19,7 +19,7 @@ The data is synthetic: a seeded generator made the month and **planted 164 break
 | Daily controls (completeness, shares, cash) | passed on **22 of 22** business days |
 | Records matched automatically, month to date | 94.6% (the rest are the planted breaks: far more than real books have, on purpose) |
 | AI investigation notes | 8 of 8 passed the checker in the first round |
-| Automated tests | 35, in under a second, no API key needed |
+| Automated tests | 38, in under a second, no API key needed |
 
 ## Who does what
 
@@ -122,7 +122,7 @@ On 30 October, all 8 notes passed in the first round. The call used about 9,000 
   - references shared or reused across trades;
   - corrections booked as a cancel and rebook;
   - market claims around dividend dates;
-  - two corporate actions in one security on one day, which the no-reference pass could pair the wrong way round;
+  - two corporate actions in one security on one day: the no-reference pass could pair them the wrong way round, and if neither matches, classification stops with an error rather than guess;
   - bonds with accrued interest, and many custodians.
 - **One month, three funds, equities and cash only.** Hong Kong's two October holidays are modelled; a market with none listed is treated as open every weekday.
 - **A break keeps its id from its first day.** If a one-sided break later gained a partner that disagreed, its id would change. It doesn't happen in this data, but a production engine would need to handle it.
@@ -135,6 +135,8 @@ On 30 October, all 8 notes passed in the first round. The call used about 9,000 
 3. **A tax difference looked like two breaks.** The custodian starts a dividend payment itself, so it shares no reference with the books. The two sides showed up as two unrelated breaks, a "missing" one and a "corporate action". Pairing such records on what they are (fund, type, security, currency, date) made it one tax break with both sides.
 4. **The books' own position was the wrong evidence.** For an unbooked split, the AI's facts first compared the new shares with the books' position before the split. That was 3,302,300 shares, not the 3,036,800 the custodian credited, because other planted breaks in the same security had distorted the books. The evidence now comes from the custodian's own holding the day before. Lesson: evidence must come from a source the break itself can't distort.
 5. **"Nine types, eight rows."** Reviewing the report, I counted nine break types but only eight rows. Nothing was missing: no late settlement was open on 30 October. But the report shouldn't make the reader work that out, so it now lists every type, zeros included.
+
+6. **The quiet first day.** After publishing, an audit ran the report for every day of the month, not just the last. It crashed on 1 October, the only day with no open break, because the title named "the largest break". The report now handles an empty day. The same audit hardened two rare cases the generated data never contains, each with a test that fails on the old code: a duplicated trade settled in two deliveries, which stopped the run, and a break that changes type, which kept its first-day type. Lesson: test the empty case and the extremes, not only the day you show.
 
 ## For the Power BI dashboard
 
@@ -175,16 +177,17 @@ The result is `output/report.pdf`, plus the Power BI files in `output/powerbi/`.
 .venv\Scripts\python -m pytest
 ```
 
-35 tests in three files. None need an API key.
+38 tests in three files. None need an API key.
 
-- `tests/test_engine.py` (17): each test runs the real engine on a tiny month built in memory. They cover:
+- `tests/test_engine.py` (20): each test runs the real engine on a tiny month built in memory. They cover:
   - the tolerance edge: 5.00 apart matches, 5.01 breaks;
   - a duplicate matched once;
   - a late settlement typed as timing that clears by itself;
   - tickers, two deliveries and a tax difference;
   - the four-eyes rule;
   - an identical second run;
-  - the completeness and position controls catching a record or a share that falls through.
+  - the completeness, position and cash controls catching a record, a share or cash that nobody explains;
+  - two rare cases an audit found: a duplicated trade settled in two deliveries, and a break that changes type.
 
   Six deliberate breaks of the engine each make a test fail: no one-to-one rule, `<` instead of `<=` in the tolerance, a LEFT JOIN, no pending check, the four-eyes rule switched off, and no-reference pairing switched off.
 - `tests/test_notes.py` (9): the checker passes the real AI notes and catches each kind of mistake, broken in code so the tests work with whatever words Claude chose. One test documents what still gets through.

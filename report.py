@@ -69,6 +69,7 @@ def approved_notes():
 OPEN = "FROM break_days WHERE business_date = ? AND status <> 'resolved'"
 n_open, n_old, open_usd = con.execute(f"SELECT COUNT(*), SUM(age_bucket = '>5'), SUM(value_usd) {OPEN}",
                                       (day,)).fetchone()
+n_old, open_usd = n_old or 0, open_usd or 0   # SUM over no rows is NULL: a day with no open break
 n_new = one("SELECT COUNT(*) FROM break_register WHERE first_seen = ?", day)
 n_closed = one("SELECT COUNT(*) FROM break_register WHERE resolved_on = ?", day)
 matched_today = one("SELECT COUNT(DISTINCT match_id) FROM matched WHERE matched_on = ?", day)
@@ -82,7 +83,6 @@ key_rows = "".join(f"<tr><td>{label}</td><td>{value}</td></tr>" for label, value
     ("Open for more than 5 business days", n_old), ("Size of open breaks", usd(open_usd or 0))])
 
 # 2) Exhibits 1 and 2: open breaks by type and age, and by fund
-type_rows = ""
 by_type = {t: r for t, *r in con.execute(
     f"SELECT break_type, SUM(age_bucket = '0-1'), SUM(age_bucket = '2-5'), SUM(age_bucket = '>5'), COUNT(*), "
     f"SUM(value_usd) {OPEN} GROUP BY break_type", (day,))}
@@ -186,10 +186,14 @@ largest = con.execute(f"SELECT d.break_type, a.fund_name, d.value_usd FROM break
                       f"ON a.account_id = d.account_id WHERE d.business_date = ? AND d.status <> 'resolved' "
                       f"ORDER BY d.value_usd DESC LIMIT 1", (day,)).fetchone()
 all_passed = all(ok for ok, _ in lines)
-title = (f"{plural(n_open, 'break')} open on {long_date(day)}, "
-         f"{n_old} of them for more than five business days")
-dek = (f"The largest is a {config.BREAK_TYPES[largest[0]][0].lower()} at {largest[1]}, {usd(largest[2])}. "
-       f"{n_new} new and {n_closed} closed today. "
+if largest:
+    title = (f"{plural(n_open, 'break')} open on {long_date(day)}, "
+             f"{n_old} of them for more than five business days")
+    first = f"The largest is a {config.BREAK_TYPES[largest[0]][0].lower()} at {largest[1]}, {usd(largest[2])}. "
+else:   # the first day of the month, for example: nothing is due yet
+    title = f"No breaks open on {long_date(day)}"
+    first = "Nothing is waiting to be investigated. "
+dek = (first + f"{n_new} new and {n_closed} closed today. "
        + ("Every control has passed on every day so far: each record is matched or on the break list, "
           "and the break list explains every difference in shares and cash." if all_passed
           else "A control failed: see the controls box before using these numbers."))

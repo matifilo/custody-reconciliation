@@ -104,7 +104,7 @@ WITH ranked AS (
            ROW_NUMBER() OVER (PARTITION BY break_id ORDER BY business_date DESC) AS nth_from_last
     FROM break_days AS d
 ), ends AS (
-    SELECT f.break_id, f.account_id, f.isin, f.currency, f.break_type, f.side,
+    SELECT f.break_id, f.account_id, f.isin, f.currency, l.break_type, l.side,   -- the type as of its latest day
            f.business_date AS first_seen,
            l.business_date AS last_seen,
            l.age_days, l.qty_diff, l.amount_diff_cents, l.value_usd, l.side AS last_side,

@@ -142,3 +142,28 @@ def test_the_position_proof_notices_shares_nobody_explains():
     assert con.execute("SELECT COUNT(*) FROM position_gaps").fetchone()[0] == 0
     con.execute("UPDATE holdings SET quantity = 90 WHERE business_date = ?", (DAY2,))   # 10 shares unexplained
     assert con.execute("SELECT day, unexplained FROM position_gaps").fetchall() == [(DAY2, 10)]
+
+def test_a_duplicate_settled_in_two_deliveries_matches_once():
+    # Found in the audit: the aggregate pass used to give both copies the deliveries, and the run stopped
+    con, _ = run(books=[record("B1"), record("B2")],
+                 custodian=[record("C1", shares=60, cents=-60000), record("C2", shares=40, cents=-40000)])
+    assert passes(con) == {"B1": "aggregate", "C1": "aggregate", "C2": "aggregate"}
+    assert types(con) == ["DUPLICATE"]
+
+
+def test_a_break_takes_its_latest_type():
+    # Late on day 1 (timing), then the custodian's record arrives with another amount: now it is an amount break
+    con, _ = run(books=[record("B1")], custodian=[record("C1", day=DAY2, cents=-100900)],
+                 pending=[("P1", DAY1, "T1", ISIN, DAY1)])
+    assert types(con, DAY1) == ["TIMING"] and types(con, DAY2) == ["AMOUNT"]
+    assert con.execute("SELECT break_type FROM break_register").fetchone()[0] == "AMOUNT"
+
+
+def test_the_cash_proof_notices_cash_nobody_explains():
+    con, _ = run(books=[record("B1")], custodian=[record("C1")], holdings=[(DAY1, ISIN, 100), (DAY2, ISIN, 100)])
+    con.execute("INSERT INTO opening_cash VALUES ('F1', 'USD', 0, 'test')")
+    con.execute("UPDATE cash_balances SET balance_cents = -100000")   # the custodian paid USD 1,000.00 for B1
+    con.executescript((ROOT / "sql/controls.sql").read_text(encoding="utf-8"))
+    assert con.execute("SELECT COUNT(*) FROM cash_gaps").fetchone()[0] == 0
+    con.execute("UPDATE cash_balances SET balance_cents = -99000 WHERE business_date = ?", (DAY2,))   # USD 10 short
+    assert con.execute("SELECT day, unexplained FROM cash_gaps").fetchall() == [(DAY2, -1000)]
