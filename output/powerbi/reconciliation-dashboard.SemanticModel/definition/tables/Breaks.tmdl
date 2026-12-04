@@ -1,0 +1,186 @@
+table Breaks
+	lineageTag: 3129a78d-faa6-486e-bab6-7858a23e1475
+
+	column 'Break ID'
+		dataType: string
+		lineageTag: 15b7cb12-60a5-4221-a6a6-6b7f7a7308ef
+		summarizeBy: none
+		sourceColumn: Break ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 61e3f361-8b53-43dd-8ec3-857f60837f94
+		summarizeBy: none
+		sourceColumn: Business date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'First seen'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0e36664f-64b7-4c2b-989d-1ada66e87b96
+		summarizeBy: none
+		sourceColumn: First seen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Account ID'
+		dataType: string
+		lineageTag: be2ee5ba-5734-47cd-99bf-0f3ab96a1841
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISIN
+		dataType: string
+		lineageTag: 10375572-4dfd-486f-9247-2f549eb0582a
+		summarizeBy: none
+		sourceColumn: ISIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Break type code'
+		dataType: string
+		lineageTag: 080317f7-4643-4289-9261-23006b3fb9f5
+		summarizeBy: none
+		sourceColumn: Break type code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Side
+		dataType: string
+		lineageTag: 77c1b78f-6c74-4956-9037-46cf1a3d32f6
+		summarizeBy: none
+		sourceColumn: Side
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Share difference'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90317645-8f76-4b87-aa23-096e41fccf88
+		summarizeBy: sum
+		sourceColumn: Share difference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cash difference (USD)'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 4f0aeb90-fc61-4230-9b24-40c75d19dd0a
+		summarizeBy: sum
+		sourceColumn: Cash difference (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Value (USD)'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 31afc06a-07ac-48cb-b03b-c60285d67030
+		summarizeBy: sum
+		sourceColumn: Value (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Age (business days)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e6da11e-d5dd-404a-90c4-7f6286bc7fee
+		summarizeBy: sum
+		sourceColumn: Age (business days)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age bucket'
+		dataType: string
+		lineageTag: 42d8519c-de37-42d9-809f-8406ab965134
+		summarizeBy: none
+		sourceColumn: Age bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: e0271923-ecb6-47ff-8c53-6489528f5dcc
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resolution
+		dataType: string
+		lineageTag: c03248ff-76d8-4cfc-9bc3-a068494875e4
+		summarizeBy: none
+		sourceColumn: Resolution
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 177e7e4a-7b4a-4204-a775-ecce4fa26038
+		summarizeBy: none
+		sourceColumn: Resolved on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Age bucket order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14468231-7d06-44a0-b23a-0bb135e6a70a
+		summarizeBy: sum
+		sourceColumn: Age bucket order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Breaks = m
+		mode: import
+		source =
+				// One row per break per day it is on the break list: 164 breaks, 2 to 30 October
+				let
+				    Source = ReadCsv("fact_breaks.csv"),
+				    // Money is "Fixed decimal number" (Currency.Type): exact to the cent when summed, like the engine's whole cents
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"break_id", type text}, {"business_date", type date}, {"first_seen", type date}, {"account_id", type text},
+				        {"isin", type text}, {"break_type", type text}, {"side", type text}, {"qty_diff", Int64.Type},
+				        {"amount_diff_usd", Currency.Type}, {"value_usd", Currency.Type}, {"age_days", Int64.Type}, {"age_bucket", type text},
+				        {"status", type text}, {"resolution_reason", type text}, {"resolved_on", type date}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {
+				        {"break_id", "Break ID"}, {"business_date", "Business date"}, {"first_seen", "First seen"}, {"account_id", "Account ID"},
+				        {"isin", "ISIN"}, {"break_type", "Break type code"}, {"side", "Side"}, {"qty_diff", "Share difference"},
+				        {"amount_diff_usd", "Cash difference (USD)"}, {"value_usd", "Value (USD)"}, {"age_days", "Age (business days)"},
+				        {"age_bucket", "Age bucket"}, {"status", "Status"}, {"resolution_reason", "Resolution"}, {"resolved_on", "Resolved on"}}),
+				    // Cash breaks (FX, fees, investors' money) have no security: point them at Security's CASH row
+				    Cash = Table.ReplaceValue(Renamed, null, "CASH", Replacer.ReplaceValue, {"ISIN"}),
+				    // books / custodian / both and open / investigating / resolved, with a capital letter for visuals
+				    Capitals = Table.TransformColumns(Cash, {{"Side", Text.Proper, type text}, {"Status", Text.Proper, type text}}),
+				    // The engine writes 0-1, 2-5 and >5. In words for people; anything else becomes an error, not a wrong label
+				    Buckets = Table.TransformColumns(Capitals, {{"Age bucket", each
+				        if _ = "0-1" then "0–1 days"
+				        else if _ = "2-5" then "2–5 days"
+				        else if _ = ">5" then "Over 5 days"
+				        else error "Unknown age bucket: " & _, type text}}),
+				    // Visuals sort text alphabetically; this number keeps the buckets in age order (Phase 3)
+				    BucketOrder = Table.AddColumn(Buckets, "Age bucket order", each
+				        List.PositionOf({"0–1 days", "2–5 days", "Over 5 days"}, [Age bucket]) + 1, Int64.Type)
+				in
+				    BucketOrder
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

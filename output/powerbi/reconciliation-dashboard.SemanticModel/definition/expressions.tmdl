@@ -1,0 +1,26 @@
+/// Folder with the engine's Power BI files (output\powerbi in the repo). Change it if the repo is somewhere else.
+expression DataFolder = "C:\Users\Mateusz\Desktop\Career\projects\reconciliation\output\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d60dac8b-0927-440a-9225-13fe0e3bee3d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression ReadCsv =
+		// Reads one file of the engine's Power BI export (output\powerbi in the repo): UTF-8, comma-separated,
+		// column names in the first row. Every empty field becomes null, a true blank. Empty text only looks blank:
+		// DAX's ISBLANK says false, and the CASH step in Breaks and Matches looks for null.
+		(fileName as text) as table =>
+		let
+		    Folder  = if Text.EndsWith(DataFolder, "\") then DataFolder else DataFolder & "\",
+		    Source  = Csv.Document(File.Contents(Folder & fileName), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Blanks  = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers))
+		in
+		    Blanks
+	lineageTag: 62cd232a-9c76-4ad7-9abd-3ac9c1bf705c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

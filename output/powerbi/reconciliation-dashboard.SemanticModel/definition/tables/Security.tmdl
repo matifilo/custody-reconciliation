@@ -1,0 +1,74 @@
+table Security
+	lineageTag: baa73194-a0e4-4928-bbff-0f5ca1b39269
+
+	column ISIN
+		dataType: string
+		lineageTag: 15db420e-0b1a-4992-a2b3-369d8b2ccb07
+		summarizeBy: none
+		sourceColumn: ISIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ticker
+		dataType: string
+		lineageTag: 8fe60b9f-badd-4ec8-a35a-83cfa4dc40d4
+		summarizeBy: none
+		sourceColumn: Ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column Security
+		dataType: string
+		lineageTag: 77f9f3d3-1c22-412a-bf5c-a75725191e5d
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset class'
+		dataType: string
+		lineageTag: 41164854-7d18-40e0-94ad-825d107c0f19
+		summarizeBy: none
+		sourceColumn: Asset class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: e4da53ca-8f7d-471b-b6d9-489896cecf09
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 62ee526c-b977-4464-ab16-fb8f9633e8fb
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Security = m
+		mode: import
+		source =
+				// The 40 securities, plus one row for cash
+				let
+				    Source = ReadCsv("dim_security.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"isin", type text}, {"ticker", type text}, {"name", type text}, {"asset_class", type text},
+				        {"currency", type text}, {"market", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {
+				        {"isin", "ISIN"}, {"ticker", "Ticker"}, {"name", "Security"}, {"asset_class", "Asset class"},
+				        {"currency", "Currency"}, {"market", "Market"}}),
+				    // Cash breaks and cash matches (FX, fees, investors' money) have no security. Breaks and Matches point them
+				    // at this row, so visuals say "Cash (no security)" instead of "(Blank)"
+				    Cash = Table.InsertRows(Renamed, Table.RowCount(Renamed), {
+				        [ISIN = "CASH", Ticker = null, Security = "Cash (no security)", #"Asset class" = "Cash", Currency = null, Market = null]})
+				in
+				    Cash
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

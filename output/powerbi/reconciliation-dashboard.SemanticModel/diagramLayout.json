@@ -7,7 +7,112 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [],
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 14
+          },
+          "nodeIndex": "Break type",
+          "nodeLineageTag": "89e8a658-3102-4e0b-9817-7b50655f23bc",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "Breaks",
+          "nodeLineageTag": "3129a78d-faa6-486e-bab6-7858a23e1475",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 26
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "72f34b85-6c12-4d7a-ab16-b482b3b62986",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 50
+          },
+          "nodeIndex": "Fund",
+          "nodeLineageTag": "498ec095-2ac7-4d25-bf6d-2be26756d2e7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 2
+          },
+          "nodeIndex": "Matches",
+          "nodeLineageTag": "a4e995b9-a540-48a8-a4d1-94718018180e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 0
+          },
+          "nodeIndex": "Run log",
+          "nodeLineageTag": "2c3446af-0cf8-4d98-9093-2f0743a6c9fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 2
+          },
+          "nodeIndex": "Scorecard",
+          "nodeLineageTag": "7a3f98a1-2fc6-4d99-ab81-f9fb61852e63",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 38
+          },
+          "nodeIndex": "Security",
+          "nodeLineageTag": "baa73194-a0e4-4928-bbff-0f5ca1b39269",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
       "name": "All tables",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,

@@ -1,0 +1,103 @@
+table 'Break type'
+	lineageTag: 89e8a658-3102-4e0b-9817-7b50655f23bc
+
+	column Code
+		dataType: string
+		lineageTag: a3f5208c-fa7d-4274-b6a9-9b50619cffc6
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Break type'
+		dataType: string
+		lineageTag: 42ff06e1-b71a-4451-9981-84e11257e8c4
+		summarizeBy: none
+		sourceColumn: Break type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 394c2f8b-a55d-4a41-93a6-8909108e6953
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 36e1c4ea-4c16-4557-801c-54fba6fee30c
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First check'
+		dataType: string
+		lineageTag: 1bdd449a-94e9-43a1-ba28-1739b4beb61a
+		summarizeBy: none
+		sourceColumn: First check
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clears by itself'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e6b635be-63af-4bd3-b3aa-aaaa1d52c268
+		summarizeBy: none
+		sourceColumn: Clears by itself
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kind
+		dataType: string
+		lineageTag: 9b764b6f-564d-4fbe-b6ed-a790ca300fd6
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c069072-0270-4203-b7e2-63127f6e2fd9
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Break type' = m
+		mode: import
+		source =
+				// The nine break types, plus the three kinds of look-alike the generator planted. Look-alikes aren't break
+				// types (they must match), so the engine's file doesn't list them, but the Scorecard needs a name for each
+				let
+				    Source = ReadCsv("dim_break_type.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"code", type text}, {"label", type text}, {"description", type text}, {"typical_owner", type text},
+				        {"first_check", type text}, {"auto_clears", type text}}, "en-US"),
+				    AutoClears = Table.TransformColumns(Typed, {{"auto_clears", each _ = "yes", type logical}}),
+				    Renamed = Table.RenameColumns(AutoClears, {
+				        {"code", "Code"}, {"label", "Break type"}, {"description", "Description"}, {"typical_owner", "Owner"},
+				        {"first_check", "First check"}, {"auto_clears", "Clears by itself"}}),
+				    Kind = Table.AddColumn(Renamed, "Kind", each "Break", type text),
+				    LookAlikes = Table.InsertRows(Kind, Table.RowCount(Kind), {
+				        [Code = "ROUNDING", #"Break type" = "Rounding inside the tolerance",
+				         Description = "Cash 0.01 to 2.00 apart, inside the tolerance: must match",
+				         Owner = null, #"First check" = null, #"Clears by itself" = null, Kind = "Look-alike"],
+				        [Code = "TICKER", #"Break type" = "Ticker instead of ISIN",
+				         Description = "The books show the ticker; the securities master maps it to the ISIN: must match",
+				         Owner = null, #"First check" = null, #"Clears by itself" = null, Kind = "Look-alike"],
+				        [Code = "PARTIAL", #"Break type" = "Two deliveries",
+				         Description = "The custodian settles one trade in two deliveries that add up to it: must match",
+				         Owner = null, #"First check" = null, #"Clears by itself" = null, Kind = "Look-alike"]}),
+				    // 1 to 12, in the order the README lists them, so visuals can sort by it (Phase 3)
+				    Order = Table.AddIndexColumn(LookAlikes, "Order", 1, 1, Int64.Type)
+				in
+				    Order
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

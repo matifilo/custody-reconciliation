@@ -1,0 +1,116 @@
+table Matches
+	lineageTag: a4e995b9-a540-48a8-a4d1-94718018180e
+
+	column 'Match ID'
+		dataType: string
+		lineageTag: 13c65c96-4188-4291-b400-e97df78dbf20
+		summarizeBy: none
+		sourceColumn: Match ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8dab5fa-687a-4d88-a423-b38b4c3a99df
+		summarizeBy: none
+		sourceColumn: Business date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Account ID'
+		dataType: string
+		lineageTag: db655504-3773-4185-a4f0-5fbe4add7866
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISIN
+		dataType: string
+		lineageTag: d4564792-1287-44b7-854b-b0f6884d9865
+		summarizeBy: none
+		sourceColumn: ISIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Match pass'
+		dataType: string
+		lineageTag: 96fc121e-8518-4888-9cb3-c69400d68ddb
+		summarizeBy: none
+		sourceColumn: Match pass
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Books records'
+		dataType: int64
+		formatString: 0
+		lineageTag: e1fedb17-efab-4794-ba13-e813d9618408
+		summarizeBy: sum
+		sourceColumn: Books records
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custodian records'
+		dataType: int64
+		formatString: 0
+		lineageTag: 78961386-aea3-407b-b356-a30be6a145d7
+		summarizeBy: sum
+		sourceColumn: Custodian records
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amount (USD)'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 8e5eda97-6689-4d16-96ca-d4e809925ada
+		summarizeBy: sum
+		sourceColumn: Amount (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Pass order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cdc4530-3abf-41f1-8265-de01249e51f2
+		summarizeBy: sum
+		sourceColumn: Pass order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Matches = m
+		mode: import
+		source =
+				// One row per match: a books record paired with one custodian record, or with two deliveries
+				let
+				    Source = ReadCsv("fact_matches.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"match_id", type text}, {"business_date", type date}, {"account_id", type text}, {"isin", type text},
+				        {"match_pass", type text}, {"records_books", Int64.Type}, {"records_custodian", Int64.Type},
+				        {"amount_usd", Currency.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {
+				        {"match_id", "Match ID"}, {"business_date", "Business date"}, {"account_id", "Account ID"}, {"isin", "ISIN"},
+				        {"match_pass", "Match pass"}, {"records_books", "Books records"}, {"records_custodian", "Custodian records"},
+				        {"amount_usd", "Amount (USD)"}}),
+				    Cash = Table.ReplaceValue(Renamed, null, "CASH", Replacer.ReplaceValue, {"ISIN"}),
+				    // The five passes in words, in the order the engine runs them, strictest first
+				    Passes = Table.TransformColumns(Cash, {{"Match pass", each
+				        if _ = "exact" then "Exact"
+				        else if _ = "tolerance" then "Tolerance"
+				        else if _ = "mapped" then "Mapped"
+				        else if _ = "aggregate" then "Aggregate"
+				        else if _ = "no_reference" then "No reference"
+				        else error "Unknown match pass: " & _, type text}}),
+				    PassOrder = Table.AddColumn(Passes, "Pass order", each
+				        List.PositionOf({"Exact", "Tolerance", "Mapped", "Aggregate", "No reference"}, [Match pass]) + 1, Int64.Type)
+				in
+				    PassOrder
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

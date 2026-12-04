@@ -9,9 +9,18 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = []
+annotation PBI_QueryOrder = ["DataFolder","ReadCsv","Date","Fund","Security","Break type","Breaks","Matches","Run log","Scorecard"]
 
 annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table Fund
+ref table Security
+ref table 'Break type'
+ref table Breaks
+ref table Matches
+ref table 'Run log'
+ref table Scorecard
 
 ref cultureInfo en-US
 

@@ -1,0 +1,140 @@
+table 'Run log'
+	lineageTag: 2c3446af-0cf8-4d98-9093-2f0743a6c9fd
+
+	column 'Run ID'
+		dataType: string
+		lineageTag: 4d8876a7-25a9-499d-8113-5251caaa688b
+		summarizeBy: none
+		sourceColumn: Run ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 20633a41-2e83-45a5-b2bc-672d46d0072c
+		summarizeBy: none
+		sourceColumn: Business date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Books records to date'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cdff245-8733-4ffa-8b78-06ebd4e46bfd
+		summarizeBy: sum
+		sourceColumn: Books records to date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custodian records to date'
+		dataType: int64
+		formatString: 0
+		lineageTag: 10dc888e-f6af-4b7a-b1b4-53f6951a5c58
+		summarizeBy: sum
+		sourceColumn: Custodian records to date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pairs matched today'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7936e7b6-63d3-49bb-8b68-a836f3ebd9a1
+		summarizeBy: sum
+		sourceColumn: Pairs matched today
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New today'
+		dataType: int64
+		formatString: 0
+		lineageTag: e06a554e-c3d9-4def-b73d-4171b19a1cd8
+		summarizeBy: sum
+		sourceColumn: New today
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Open at close'
+		dataType: int64
+		formatString: 0
+		lineageTag: d89755aa-de24-4ebb-843a-8d8facdb091c
+		summarizeBy: sum
+		sourceColumn: Open at close
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cleared today'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54a27492-453d-4300-9259-849595ee7277
+		summarizeBy: sum
+		sourceColumn: Cleared today
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completeness OK'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d731f2d9-96c5-4612-b11c-8c10dad2883e
+		summarizeBy: none
+		sourceColumn: Completeness OK
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shares tie'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87dbd56a-4597-49ff-9127-21a8630aa84b
+		summarizeBy: none
+		sourceColumn: Shares tie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cash ties'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 812f68e3-0052-45db-b9da-f0af3d712f53
+		summarizeBy: none
+		sourceColumn: Cash ties
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Totals tie'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 42faaae4-6c9a-4654-bc7a-f8f6ebf585c6
+		summarizeBy: none
+		sourceColumn: Totals tie
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Run log' = m
+		mode: import
+		source =
+				// One row per business day: records due so far, pairs matched, the engine's break counts and the three controls
+				let
+				    Source = ReadCsv("fact_runs.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"run_id", type text}, {"business_date", type date}, {"records_books", Int64.Type}, {"records_custodian", Int64.Type},
+				        {"matched", Int64.Type}, {"breaks_new", Int64.Type}, {"breaks_open", Int64.Type}, {"breaks_cleared", Int64.Type},
+				        {"completeness_ok", type text}, {"positions_tie", type text}, {"cash_ties", type text}, {"totals_tie", type text}}, "en-US"),
+				    // yes / no becomes true / false, so a measure can count the days a control passed
+				    Checks = Table.TransformColumns(Typed, {
+				        {"completeness_ok", each _ = "yes", type logical}, {"positions_tie", each _ = "yes", type logical},
+				        {"cash_ties", each _ = "yes", type logical}, {"totals_tie", each _ = "yes", type logical}}),
+				    // "today" and "at close" keep these engine counts apart from the DAX measures of Phase 4
+				    Renamed = Table.RenameColumns(Checks, {
+				        {"run_id", "Run ID"}, {"business_date", "Business date"}, {"records_books", "Books records to date"},
+				        {"records_custodian", "Custodian records to date"}, {"matched", "Pairs matched today"},
+				        {"breaks_new", "New today"}, {"breaks_open", "Open at close"}, {"breaks_cleared", "Cleared today"},
+				        {"completeness_ok", "Completeness OK"}, {"positions_tie", "Shares tie"}, {"cash_ties", "Cash ties"},
+				        {"totals_tie", "Totals tie"}})
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

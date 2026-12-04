@@ -1,0 +1,111 @@
+table Scorecard
+	lineageTag: 7a3f98a1-2fc6-4d99-ab81-f9fb61852e63
+
+	column 'Planted ID'
+		dataType: string
+		lineageTag: a8e5ab01-c9de-469f-b10f-e1edd09b42d6
+		summarizeBy: none
+		sourceColumn: Planted ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kind
+		dataType: string
+		lineageTag: 730e7b7a-2a2f-4576-9ef9-bfeb9992176c
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planted type code'
+		dataType: string
+		lineageTag: f19c50a1-fb62-4acc-8ebf-45c68db54baa
+		summarizeBy: none
+		sourceColumn: Planted type code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flagged as a break'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 69c5f41c-e065-45b2-870b-f575a4b609da
+		summarizeBy: none
+		sourceColumn: Flagged as a break
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Found type code'
+		dataType: string
+		lineageTag: 90fc0afc-f08d-4bf1-9ef6-74c51fb9b2fc
+		summarizeBy: none
+		sourceColumn: Found type code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Right type'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: af307ecf-1167-46d6-a1f9-b2bf058748f8
+		summarizeBy: none
+		sourceColumn: Right type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Break ID'
+		dataType: string
+		lineageTag: 43e60eba-7fb6-497c-84a2-fdd6063ce562
+		summarizeBy: none
+		sourceColumn: Break ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Right first day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 03c014ad-2af3-4970-b969-3818ce41326e
+		summarizeBy: none
+		sourceColumn: Right first day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Right clear day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 72787341-45d2-4a07-b5d6-6c961d0112d7
+		summarizeBy: none
+		sourceColumn: Right clear day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scorecard = m
+		mode: import
+		source =
+				// One row per planted item, 164 breaks and 60 look-alikes, scored against the answer key the engine never reads
+				let
+				    Source = ReadCsv("fact_scorecard.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"ground_truth_id", type text}, {"kind", type text}, {"planted_type", type text}, {"found", type text},
+				        {"found_type", type text}, {"correct_type", type text}, {"break_id", type text},
+				        {"right_first_day", type text}, {"right_clear_day", type text}}, "en-US"),
+				    // yes / no becomes true / false. The last three only apply to a break, so for a look-alike they stay empty
+				    YesNo = Table.TransformColumns(Typed, {
+				        {"found", each _ = "yes", type logical},
+				        {"correct_type", each if _ = null then null else _ = "yes", type logical},
+				        {"right_first_day", each if _ = null then null else _ = "yes", type logical},
+				        {"right_clear_day", each if _ = null then null else _ = "yes", type logical}}),
+				    Kinds = Table.TransformColumns(YesNo, {{"kind", each
+				        if _ = "break" then "Break"
+				        else if _ = "look-alike" then "Look-alike"
+				        else error "Unknown kind: " & _, type text}}),
+				    // "found" means "flagged as a break": right for a break, wrong for a look-alike
+				    Renamed = Table.RenameColumns(Kinds, {
+				        {"ground_truth_id", "Planted ID"}, {"kind", "Kind"}, {"planted_type", "Planted type code"},
+				        {"found", "Flagged as a break"}, {"found_type", "Found type code"}, {"correct_type", "Right type"},
+				        {"break_id", "Break ID"}, {"right_first_day", "Right first day"}, {"right_clear_day", "Right clear day"}})
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,61 @@
+table Fund
+	lineageTag: 498ec095-2ac7-4d25-bf6d-2be26756d2e7
+
+	column 'Account ID'
+		dataType: string
+		lineageTag: 68ae1234-cd98-4525-be95-cbcb2e7cb1c5
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fund name'
+		dataType: string
+		lineageTag: 886ac6ed-3282-4d15-9af9-4ada8fa9cc05
+		summarizeBy: none
+		sourceColumn: Fund name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custodian
+		dataType: string
+		lineageTag: 48d5e5e5-8fb9-4f43-8020-a2c5dd37782c
+		summarizeBy: none
+		sourceColumn: Custodian
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base currency'
+		dataType: string
+		lineageTag: cd82a577-7f52-493b-ba75-b584be70547b
+		summarizeBy: none
+		sourceColumn: Base currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Text Before Delimiter'
+		dataType: string
+		lineageTag: 4b495674-165d-426f-b737-b4881037d4d9
+		summarizeBy: none
+		sourceColumn: Text Before Delimiter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fund = m
+		mode: import
+		source =
+				// The three funds, one custody account each
+				let
+				    Source = ReadCsv("dim_account.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"account_id", type text}, {"fund_name", type text}, {"custodian", type text}, {"base_currency", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {
+				        {"account_id", "Account ID"}, {"fund_name", "Fund name"}, {"custodian", "Custodian"}, {"base_currency", "Base currency"}}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(Renamed, "Text Before Delimiter", each Text.BeforeDelimiter([Fund name], " Equity Fund"), type text)
+				in
+				    #"Inserted Text Before Delimiter"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
