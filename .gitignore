@@ -4,3 +4,5 @@ __pycache__/
 data/*.db
 .env
 .impeccable/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

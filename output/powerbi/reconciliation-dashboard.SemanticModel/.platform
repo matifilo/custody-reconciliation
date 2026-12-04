@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "reconciliation-dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ac0aa329-f39d-47c4-a059-7eb13d31515c"
+  }
+}
