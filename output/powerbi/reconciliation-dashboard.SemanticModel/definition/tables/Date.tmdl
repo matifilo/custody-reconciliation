@@ -1,34 +1,29 @@
 table Date
 	lineageTag: 72f34b85-6c12-4d7a-ab16-b482b3b62986
+	dataCategory: Time
 
 	column Date
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 2a7df206-bf4b-464d-aa30-c77e95436229
 		summarizeBy: none
 		sourceColumn: Date
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
-
-	column 'Business day'
-		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 96724f62-07b0-4fa8-ae5a-73da2345514f
-		summarizeBy: none
-		sourceColumn: Business day
-
-		annotation SummarizationSetBy = Automatic
 
 	column Week
 		dataType: int64
 		formatString: 0
 		lineageTag: 93101696-472f-49e9-859a-1a6742d57573
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Week
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Month
 		dataType: string
@@ -43,15 +38,21 @@ table Date
 		lineageTag: 7769a861-d72e-4e7f-9de1-2f7a85d6031c
 		summarizeBy: none
 		sourceColumn: Weekday
+		sortByColumn: 'Weekday number'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Weekday number'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 94de0bdc-f55d-46d9-9a9c-b61cdbd87e84
 		summarizeBy: sum
 		sourceColumn: Weekday number
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -60,6 +61,9 @@ table Date
 		lineageTag: e765ebb5-00f0-42b6-a158-985e1fe7ae4d
 		summarizeBy: none
 		sourceColumn: Day
+		sortByColumn: Date
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -79,9 +83,10 @@ table Date
 				    // Monday = 1 to Sunday = 7, so weekdays can be sorted in calendar order (Phase 3)
 				    WeekdayNumber = Table.AddColumn(Renamed, "Weekday number", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
 				    // A short label for chart axes, such as "Fri 30 Oct"
-				    DayLabel = Table.AddColumn(WeekdayNumber, "Day", each Date.ToText([Date], "ddd d MMM", "en-GB"), type text)
+				    DayLabel = Table.AddColumn(WeekdayNumber, "Day", each Date.ToText([Date], "ddd d MMM", "en-GB"), type text),
+				    #"Removed Columns" = Table.RemoveColumns(DayLabel,{"Business day"})
 				in
-				    DayLabel
+				    #"Removed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

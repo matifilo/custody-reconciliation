@@ -19,9 +19,12 @@ table Scorecard
 
 	column 'Planted type code'
 		dataType: string
+		isHidden
 		lineageTag: f19c50a1-fb62-4acc-8ebf-45c68db54baa
 		summarizeBy: none
 		sourceColumn: Planted type code
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

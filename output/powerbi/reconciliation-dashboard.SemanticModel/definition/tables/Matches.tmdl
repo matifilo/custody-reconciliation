@@ -11,10 +11,13 @@ table Matches
 
 	column 'Business date'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: d8dab5fa-687a-4d88-a423-b38b4c3a99df
 		summarizeBy: none
 		sourceColumn: Business date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -22,17 +25,23 @@ table Matches
 
 	column 'Account ID'
 		dataType: string
+		isHidden
 		lineageTag: db655504-3773-4185-a4f0-5fbe4add7866
 		summarizeBy: none
 		sourceColumn: Account ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column ISIN
 		dataType: string
+		isHidden
 		lineageTag: d4564792-1287-44b7-854b-b0f6884d9865
 		summarizeBy: none
 		sourceColumn: ISIN
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -41,6 +50,9 @@ table Matches
 		lineageTag: 96fc121e-8518-4888-9cb3-c69400d68ddb
 		summarizeBy: none
 		sourceColumn: Match pass
+		sortByColumn: 'Pass order'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -75,10 +87,13 @@ table Matches
 
 	column 'Pass order'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 9cdc4530-3abf-41f1-8265-de01249e51f2
 		summarizeBy: sum
 		sourceColumn: Pass order
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

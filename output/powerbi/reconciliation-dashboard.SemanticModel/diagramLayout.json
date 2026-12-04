@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 0,
-            "y": 14
+            "x": 814,
+            "y": 0
           },
           "nodeIndex": "Break type",
           "nodeLineageTag": "89e8a658-3102-4e0b-9817-7b50655f23bc",
@@ -19,12 +19,12 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 284,
-            "y": 0
+            "x": 271,
+            "y": 338
           },
           "nodeIndex": "Breaks",
           "nodeLineageTag": "3129a78d-faa6-486e-bab6-7858a23e1475",
@@ -32,12 +32,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
-            "x": 568,
-            "y": 26
+            "x": 0,
+            "y": 0
           },
           "nodeIndex": "Date",
           "nodeLineageTag": "72f34b85-6c12-4d7a-ab16-b482b3b62986",
@@ -45,12 +45,12 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 8
         },
         {
           "location": {
-            "x": 852,
-            "y": 50
+            "x": 262,
+            "y": 0
           },
           "nodeIndex": "Fund",
           "nodeLineageTag": "498ec095-2ac7-4d25-bf6d-2be26756d2e7",
@@ -58,12 +58,12 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 1136,
-            "y": 2
+            "x": 544,
+            "y": 337
           },
           "nodeIndex": "Matches",
           "nodeLineageTag": "a4e995b9-a540-48a8-a4d1-94718018180e",
@@ -71,12 +71,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 1420,
-            "y": 0
+            "x": 0,
+            "y": 338
           },
           "nodeIndex": "Run log",
           "nodeLineageTag": "2c3446af-0cf8-4d98-9093-2f0743a6c9fd",
@@ -84,12 +84,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 1704,
-            "y": 2
+            "x": 816,
+            "y": 333
           },
           "nodeIndex": "Scorecard",
           "nodeLineageTag": "7a3f98a1-2fc6-4d99-ab81-f9fb61852e63",
@@ -97,12 +97,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 1988,
-            "y": 38
+            "x": 537,
+            "y": 0
           },
           "nodeIndex": "Security",
           "nodeLineageTag": "baa73194-a0e4-4928-bbff-0f5ca1b39269",
@@ -110,7 +110,7 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 6
         }
       ],
       "name": "All tables",

@@ -14,6 +14,9 @@ table 'Break type'
 		lineageTag: 42ff06e1-b71a-4451-9981-84e11257e8c4
 		summarizeBy: none
 		sourceColumn: Break type
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -60,10 +63,13 @@ table 'Break type'
 
 	column Order
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 3c069072-0270-4203-b7e2-63127f6e2fd9
 		summarizeBy: sum
 		sourceColumn: Order
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

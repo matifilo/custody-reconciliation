@@ -11,10 +11,13 @@ table 'Run log'
 
 	column 'Business date'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 20633a41-2e83-45a5-b2bc-672d46d0072c
 		summarizeBy: none
 		sourceColumn: Business date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -24,19 +27,19 @@ table 'Run log'
 		dataType: int64
 		formatString: 0
 		lineageTag: 6cdff245-8733-4ffa-8b78-06ebd4e46bfd
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Books records to date
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Custodian records to date'
 		dataType: int64
 		formatString: 0
 		lineageTag: 10dc888e-f6af-4b7a-b1b4-53f6951a5c58
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Custodian records to date
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Pairs matched today'
 		dataType: int64
@@ -60,10 +63,10 @@ table 'Run log'
 		dataType: int64
 		formatString: 0
 		lineageTag: d89755aa-de24-4ebb-843a-8d8facdb091c
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Open at close
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Cleared today'
 		dataType: int64

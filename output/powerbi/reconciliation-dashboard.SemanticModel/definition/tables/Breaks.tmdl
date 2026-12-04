@@ -7,14 +7,19 @@ table Breaks
 		summarizeBy: none
 		sourceColumn: Break ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Business date'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 61e3f361-8b53-43dd-8ec3-857f60837f94
 		summarizeBy: none
 		sourceColumn: Business date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -27,31 +32,42 @@ table Breaks
 		summarizeBy: none
 		sourceColumn: First seen
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Account ID'
 		dataType: string
+		isHidden
 		lineageTag: be2ee5ba-5734-47cd-99bf-0f3ab96a1841
 		summarizeBy: none
 		sourceColumn: Account ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column ISIN
 		dataType: string
+		isHidden
 		lineageTag: 10375572-4dfd-486f-9247-2f549eb0582a
 		summarizeBy: none
 		sourceColumn: ISIN
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Break type code'
 		dataType: string
+		isHidden
 		lineageTag: 080317f7-4643-4289-9261-23006b3fb9f5
 		summarizeBy: none
 		sourceColumn: Break type code
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -61,25 +77,31 @@ table Breaks
 		summarizeBy: none
 		sourceColumn: Side
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Share difference'
 		dataType: int64
 		formatString: 0
 		lineageTag: 90317645-8f76-4b87-aa23-096e41fccf88
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Share difference
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 	column 'Cash difference (USD)'
 		dataType: decimal
 		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
 		lineageTag: 4f0aeb90-fc61-4230-9b24-40c75d19dd0a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Cash difference (USD)
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
@@ -87,10 +109,12 @@ table Breaks
 		dataType: decimal
 		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
 		lineageTag: 31afc06a-07ac-48cb-b03b-c60285d67030
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Value (USD)
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
@@ -98,16 +122,23 @@ table Breaks
 		dataType: int64
 		formatString: 0
 		lineageTag: 7e6da11e-d5dd-404a-90c4-7f6286bc7fee
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Age (business days)
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 	column 'Age bucket'
 		dataType: string
 		lineageTag: 42d8519c-de37-42d9-809f-8406ab965134
 		summarizeBy: none
 		sourceColumn: Age bucket
+		sortByColumn: 'Age bucket order'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -117,6 +148,8 @@ table Breaks
 		summarizeBy: none
 		sourceColumn: Status
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Resolution
@@ -124,6 +157,8 @@ table Breaks
 		lineageTag: c03248ff-76d8-4cfc-9bc3-a068494875e4
 		summarizeBy: none
 		sourceColumn: Resolution
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -134,16 +169,21 @@ table Breaks
 		summarizeBy: none
 		sourceColumn: Resolved on
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Age bucket order'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 14468231-7d06-44a0-b23a-0bb135e6a70a
 		summarizeBy: sum
 		sourceColumn: Age bucket order
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -179,6 +219,8 @@ table Breaks
 				        List.PositionOf({"0–1 days", "2–5 days", "Over 5 days"}, [Age bucket]) + 1, Int64.Type)
 				in
 				    BucketOrder
+
+	changedProperty = IsHidden
 
 	annotation PBI_NavigationStepName = Navigation
 

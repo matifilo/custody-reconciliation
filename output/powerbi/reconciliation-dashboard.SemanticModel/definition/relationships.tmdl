@@ -1,0 +1,47 @@
+relationship 0261e793-debe-5e90-ccdc-c52424269db0
+	fromColumn: Breaks.'Business date'
+	toColumn: Date.Date
+
+relationship 3df6509c-cfd0-ded1-2d6c-62c7976a0f68
+	isActive: false
+	fromColumn: Breaks.'First seen'
+	toColumn: Date.Date
+
+relationship 4253bbeb-32fd-7818-ca49-223186978733
+	isActive: false
+	fromColumn: Breaks.'Resolved on'
+	toColumn: Date.Date
+
+relationship 36ad74c5-cbcd-dcd9-73c4-69cd093a4dfc
+	fromColumn: Breaks.'Account ID'
+	toColumn: Fund.'Account ID'
+
+relationship d8d78751-18c7-114f-4c42-46c0735173ca
+	fromColumn: Breaks.ISIN
+	toColumn: Security.ISIN
+
+relationship cc7e4eed-7ab6-c48e-053d-d33af59aca93
+	fromColumn: Breaks.'Break type code'
+	toColumn: 'Break type'.Code
+
+relationship d54b27ba-837c-83bb-d827-9368a6279806
+	fromColumn: Matches.'Business date'
+	toColumn: Date.Date
+
+relationship b4d659dc-6262-6225-26d1-65ac183df110
+	fromColumn: Matches.'Account ID'
+	toColumn: Fund.'Account ID'
+
+relationship c026fc75-cf57-1758-8799-4ee9a072ca6e
+	fromColumn: Matches.ISIN
+	toColumn: Security.ISIN
+
+relationship bd702220-fccb-4d3a-a7e6-505da4e1a6d1
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Run log'.'Business date'
+	toColumn: Date.Date
+
+relationship 430fe17c-d1d4-5264-149c-5826d0edc506
+	fromColumn: Scorecard.'Planted type code'
+	toColumn: 'Break type'.Code
+
