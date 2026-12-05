@@ -67,6 +67,15 @@ table Date
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Business day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 238ca04a-41f3-4ff4-a8c1-c27bb639d1f9
+		summarizeBy: none
+		sourceColumn: Business day
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Date = m
 		mode: import
 		source =
@@ -83,10 +92,9 @@ table Date
 				    // Monday = 1 to Sunday = 7, so weekdays can be sorted in calendar order (Phase 3)
 				    WeekdayNumber = Table.AddColumn(Renamed, "Weekday number", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
 				    // A short label for chart axes, such as "Fri 30 Oct"
-				    DayLabel = Table.AddColumn(WeekdayNumber, "Day", each Date.ToText([Date], "ddd d MMM", "en-GB"), type text),
-				    #"Removed Columns" = Table.RemoveColumns(DayLabel,{"Business day"})
+				    DayLabel = Table.AddColumn(WeekdayNumber, "Day", each Date.ToText([Date], "ddd d MMM", "en-GB"), type text)
 				in
-				    #"Removed Columns"
+				    DayLabel
 
 	annotation PBI_NavigationStepName = Navigation
 

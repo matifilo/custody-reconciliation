@@ -37,7 +37,6 @@ relationship c026fc75-cf57-1758-8799-4ee9a072ca6e
 	toColumn: Security.ISIN
 
 relationship bd702220-fccb-4d3a-a7e6-505da4e1a6d1
-	crossFilteringBehavior: bothDirections
 	fromColumn: 'Run log'.'Business date'
 	toColumn: Date.Date
 

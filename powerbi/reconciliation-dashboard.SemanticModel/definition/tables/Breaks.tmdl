@@ -94,7 +94,7 @@ table Breaks
 
 	column 'Cash difference (USD)'
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		formatString: #,0.00
 		lineageTag: 4f0aeb90-fc61-4230-9b24-40c75d19dd0a
 		summarizeBy: none
 		sourceColumn: Cash difference (USD)
@@ -103,11 +103,9 @@ table Breaks
 
 		annotation SummarizationSetBy = User
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
-
 	column 'Value (USD)'
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		formatString: #,0.00
 		lineageTag: 31afc06a-07ac-48cb-b03b-c60285d67030
 		summarizeBy: none
 		sourceColumn: Value (USD)
@@ -115,8 +113,6 @@ table Breaks
 		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = User
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	column 'Age (business days)'
 		dataType: int64

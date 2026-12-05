@@ -33,11 +33,11 @@ table Fund
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Text Before Delimiter'
+	column 'Fund short'
 		dataType: string
 		lineageTag: 4b495674-165d-426f-b737-b4881037d4d9
 		summarizeBy: none
-		sourceColumn: Text Before Delimiter
+		sourceColumn: Fund short
 
 		annotation SummarizationSetBy = Automatic
 
@@ -51,9 +51,10 @@ table Fund
 				        {"account_id", type text}, {"fund_name", type text}, {"custodian", type text}, {"base_currency", type text}}, "en-US"),
 				    Renamed = Table.RenameColumns(Typed, {
 				        {"account_id", "Account ID"}, {"fund_name", "Fund name"}, {"custodian", "Custodian"}, {"base_currency", "Base currency"}}),
-				    #"Inserted Text Before Delimiter" = Table.AddColumn(Renamed, "Text Before Delimiter", each Text.BeforeDelimiter([Fund name], " Equity Fund"), type text)
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(Renamed, "Text Before Delimiter", each Text.BeforeDelimiter([Fund name], " Equity Fund"), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Text Before Delimiter",{{"Text Before Delimiter", "Fund short"}})
 				in
-				    #"Inserted Text Before Delimiter"
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

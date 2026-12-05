@@ -76,14 +76,12 @@ table Matches
 
 	column 'Amount (USD)'
 		dataType: decimal
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		formatString: #,0.00
 		lineageTag: 8e5eda97-6689-4d16-96ca-d4e809925ada
 		summarizeBy: sum
 		sourceColumn: Amount (USD)
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	column 'Pass order'
 		dataType: int64
