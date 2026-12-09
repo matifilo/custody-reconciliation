@@ -1,8 +1,10 @@
-# Custody reconciliation: books against custodian, every day, scored against a known answer
+# Custody reconciliation engine
 
-Every business day, a fund administrator has to prove that the funds' own books agree with what the custodian bank holds, share by share and cent by cent. Whatever doesn't agree is a break, and someone has to find, explain and fix it. This engine does that for three funds over one month (October 2026). It matches the two sides in five passes, gives every break a type, an age and an owner, proves every day that nothing was lost, and prints a daily exceptions report. Claude drafts an investigation note for the largest breaks, and a checker verifies every number in them.
+Every business day, a fund administrator has to prove that the funds' own books agree with what the custodian bank holds, share by share and cent by cent. Whatever doesn't agree is a break, and someone has to find, explain and fix it. I built this engine to learn how securities services teams do this work, and how automation and AI can accelerate it and improve its accuracy.
 
-The data is synthetic: a seeded generator made the month and **planted 164 breaks and 60 look-alikes on purpose**, with an answer key the engine never reads. That turns "it seems to work" into a score.
+It reconciles three funds' records against their custodian's statements every business day, for securities and cash, under US, European and Hong Kong settlement rules. Every break gets a type, an age and an owner, daily controls confirm that nothing was lost, and a two-page exceptions report shows each open break's age and value. For the largest open break of each type, AI drafts an investigation note for the break's owner.
+
+The data is synthetic and fictional, because no real custody data is public: a generator made one month (October 2026) and **planted 164 breaks and 60 look-alikes on purpose**, with an answer key the engine never reads. That turns "it seems to work" into a score.
 
 [![First page of the daily reconciliation report, 30 October 2026](docs/report-page1.png)](output/report.pdf)
 
@@ -18,10 +20,9 @@ The data is synthetic: a seeded generator made the month and **planted 164 break
 | The same on five fresh months (seeds 1 to 5) | 164 of 164, 0 of 60, 0, every time |
 | Daily controls (completeness, shares, cash) | passed on **22 of 22** business days |
 | Records matched automatically, month to date | 94.6% (the rest are the planted breaks: far more than real books have, on purpose) |
-| AI investigation notes | 8 of 8 passed the checker in the first round |
 | Automated tests | 38, in under a second, no API key needed |
 
-## Who does what
+## How it works
 
 | Who | Does what |
 |---|---|
@@ -30,15 +31,13 @@ The data is synthetic: a seeded generator made the month and **planted 164 break
 | Claude (Sonnet) | Drafts one investigation note per break, from facts that code computed. It never matches, changes or closes anything |
 | A checker (plain code) | Verifies every number, date and record id in the notes against those facts; a note that fails is never shown |
 
-## How it works
-
 ```mermaid
 flowchart LR
     A["generate.py<br/>a synthetic month,<br/>planted breaks,<br/>answer key"] --> B["load.py<br/>SQLite: every file<br/>must tie"]
     B --> C["match.py<br/>5 passes,<br/>day by day"]
     C --> D["classify.py<br/>type, age, status,<br/>four eyes"]
     D --> E["controls.py<br/>completeness,<br/>shares, cash"]
-    D --> F["notes.py<br/>Claude drafts,<br/>checker verifies"]
+    D --> F["notes.py<br/>AI drafts notes,<br/>checked against<br/>the facts"]
     E --> G["report.py<br/>daily report,<br/>HTML + PDF"]
     F --> G
     D --> H["export_powerbi.py<br/>star schema<br/>for Power BI"]
@@ -55,7 +54,7 @@ flowchart LR
 | 5 Prove | `score.py`, `controls.py`, `seeds.py` | Scores the engine against the answer key; checks three controls every day; reruns everything on five fresh seeds |
 | 6 Report | `report.py`, `templates/report.html` | The daily exceptions report, printed to PDF by headless Microsoft Edge |
 | 7 AI notes | `notes.py`, `check_notes.py`, `prompts/notes.md` | Claude drafts a note for the largest open break of each type; the checker sends problems back, at most three rounds |
-| 8 Power BI | `export_powerbi.py` | Writes `output/powerbi/`, the files the dashboard reads |
+| 8 Power BI | `export_powerbi.py` | Writes `output/powerbi/`, a star schema for Power BI |
 | All | `run.py` | Runs every step in order and stops at the first failure |
 
 ## What was planted, and how the engine tells
@@ -138,9 +137,9 @@ On 30 October, all 8 notes passed in the first round. The call used about 9,000 
 
 6. **The quiet first day.** After publishing, an audit ran the report for every day of the month, not just the last. It crashed on 1 October, the only day with no open break, because the title named "the largest break". The report now handles an empty day. The same audit hardened two rare cases the generated data never contains, each with a test that fails on the old code: a duplicated trade settled in two deliveries, which stopped the run, and a break that changes type, which kept its first-day type. Lesson: test the empty case and the extremes, not only the day you show.
 
-## For the Power BI dashboard
+## Data for Power BI
 
-`export_powerbi.py` writes a star schema to `output/powerbi/`. Dates are written `YYYY-MM-DD`, and decimals use a point. `tests/test_exports.py` checks that every file keeps these columns.
+`export_powerbi.py` writes a star schema to `output/powerbi/`, ready to load into Power BI. Dates are written `YYYY-MM-DD`, and decimals use a point. `tests/test_exports.py` checks that every file keeps these columns.
 
 | File | One row per | Columns |
 |---|---|---|
