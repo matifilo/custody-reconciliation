@@ -225,7 +225,6 @@ table 'Key measures'
 			    )
 			)
 		formatString: #,0
-		isHidden
 		displayFolder: Checks
 		lineageTag: d004c5d0-66ea-447a-933d-2c4636d17ab6
 
