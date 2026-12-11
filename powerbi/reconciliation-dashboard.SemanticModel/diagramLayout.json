@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 447.66452792223174,
         "y": 0
       },
       "nodes": [
@@ -111,10 +111,23 @@
             "width": 234
           },
           "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 267
+          },
+          "nodeIndex": "Key measures",
+          "nodeLineageTag": "2daaa80e-e7e6-4e06-a96b-9cbf78125d23",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 40.0525547248832,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

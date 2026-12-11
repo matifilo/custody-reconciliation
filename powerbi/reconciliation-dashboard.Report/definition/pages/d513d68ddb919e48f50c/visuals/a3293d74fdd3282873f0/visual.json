@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a3293d74fdd3282873f0",
+  "position": {
+    "x": 693.33333333333337,
+    "y": 216.66666666666669,
+    "z": 4,
+    "height": 223.33333333333334,
+    "width": 233.33333333333334,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Breaks"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Breaks.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Open breaks"
+                }
+              },
+              "queryRef": "Key measures.Open breaks",
+              "nativeQueryRef": "Open breaks"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

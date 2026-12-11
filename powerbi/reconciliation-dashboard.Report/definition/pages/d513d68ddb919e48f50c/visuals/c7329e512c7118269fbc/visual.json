@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c7329e512c7118269fbc",
+  "position": {
+    "x": 693.33333333333337,
+    "y": 440,
+    "z": 3,
+    "height": 320,
+    "width": 410,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Planted breaks"
+                }
+              },
+              "queryRef": "Key measures.Planted breaks",
+              "nativeQueryRef": "Planted breaks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Breaks found"
+                }
+              },
+              "queryRef": "Key measures.Breaks found",
+              "nativeQueryRef": "Breaks found"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Detection rate"
+                }
+              },
+              "queryRef": "Key measures.Detection rate",
+              "nativeQueryRef": "Detection rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Correct-type rate"
+                }
+              },
+              "queryRef": "Key measures.Correct-type rate",
+              "nativeQueryRef": "Correct-type rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Look-alikes planted"
+                }
+              },
+              "queryRef": "Key measures.Look-alikes planted",
+              "nativeQueryRef": "Look-alikes planted"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Look-alikes flagged"
+                }
+              },
+              "queryRef": "Key measures.Look-alikes flagged",
+              "nativeQueryRef": "Look-alikes flagged"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "False breaks"
+                }
+              },
+              "queryRef": "Key measures.False breaks",
+              "nativeQueryRef": "False breaks"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Key measures"
+                  }
+                },
+                "Property": "Planted breaks"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

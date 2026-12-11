@@ -1,0 +1,255 @@
+table 'Key measures'
+	lineageTag: 2daaa80e-e7e6-4e06-a96b-9cbf78125d23
+
+	measure 'Last business day' =
+			
+			// The last day in view on which the engine ran. Snapshots (open breaks, value, age, match rate) are read on this day
+			MAX ( 'Run log'[Business date] )
+		formatString: ddd d mmm yyyy
+		displayFolder: Breaks
+		lineageTag: 86d2c207-b806-4090-9d21-3f1008c87956
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Open breaks' =
+			
+			// Breaks still open (Open or Investigating) at the end of the last business day in view.
+			// A snapshot, like a balance: read on one day, never added up across days
+			VAR LastDay = [Last business day]
+			RETURN
+			    CALCULATE (
+			        DISTINCTCOUNT ( Breaks[Break ID] ),
+			        KEEPFILTERS ( Breaks[Status] <> "Resolved" ),
+			        'Date'[Date] = LastDay
+			    )
+		formatString: #,0
+		displayFolder: Breaks
+		lineageTag: e885897e-a875-4abe-b34e-00009dd6c6f1
+
+	measure 'Open value (USD)' =
+			
+			// What the open breaks are worth on the last business day in view: the cash difference, or the shares at that day's price
+			VAR LastDay = [Last business day]
+			RETURN
+			    CALCULATE (
+			        SUM ( Breaks[Value (USD)] ),
+			        KEEPFILTERS ( Breaks[Status] <> "Resolved" ),
+			        'Date'[Date] = LastDay
+			    )
+		formatString: #,0
+		displayFolder: Breaks
+		lineageTag: 17079e3d-ed02-4c70-9dbe-198daa92d51c
+
+	measure 'Aged over 5 days' =
+			
+			// Open breaks older than five business days: the ones a manager asks about first
+			CALCULATE ( [Open breaks], KEEPFILTERS ( Breaks[Age bucket] = "Over 5 days" ) )
+		formatString: #,0
+		displayFolder: Breaks
+		lineageTag: 1145ac32-3729-4b0e-a70f-c1b8eb287c3f
+
+	measure 'Average age (business days)' =
+			
+			// How long the open breaks have been open, on average, on the last business day in view
+			VAR LastDay = [Last business day]
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( Breaks[Age (business days)] ),
+			        KEEPFILTERS ( Breaks[Status] <> "Resolved" ),
+			        'Date'[Date] = LastDay
+			    )
+		formatString: 0.0
+		displayFolder: Breaks
+		lineageTag: 97ab8364-d3fd-4dbe-b423-08759194b8af
+
+	measure 'New breaks' =
+			
+			// Breaks first seen on the days in view. A flow: it adds up across days. Counts by First seen, not the business date
+			CALCULATE (
+			    DISTINCTCOUNT ( Breaks[Break ID] ),
+			    USERELATIONSHIP ( Breaks[First seen], 'Date'[Date] )
+			)
+		formatString: #,0
+		displayFolder: Breaks
+		lineageTag: 5baf2a6f-d72e-4675-8c45-2add6b1498c6
+
+	measure 'Breaks cleared' =
+			
+			// Breaks that left the list on the days in view: cleared by themselves or closed by a person. Counts by Resolved on.
+			// Breaks still open have no Resolved on date; without the last line they would all land on the calendar's blank row
+			CALCULATE (
+			    DISTINCTCOUNT ( Breaks[Break ID] ),
+			    USERELATIONSHIP ( Breaks[Resolved on], 'Date'[Date] ),
+			    NOT ISBLANK ( Breaks[Resolved on] )
+			)
+		formatString: #,0
+		displayFolder: Breaks
+		lineageTag: 3864870a-329f-401c-a87a-afd58a535155
+
+	measure 'Pairs matched' =
+			
+			// Matches made on the days in view: a books record paired with its custodian record, or with two deliveries
+			COUNTROWS ( Matches )
+		formatString: #,0
+		displayFolder: Matching
+		lineageTag: 3e3dc11d-e197-43f4-8f42-f8ba5d5f6574
+
+	measure 'Match rate' =
+			
+			// Records matched so far ÷ all records due so far, on the last business day in view.
+			// The run log counts records for all funds together, so the rate exists only for all funds and all securities
+			VAR LastDay = [Last business day]
+			VAR Paired =
+			    CALCULATE (
+			        SUM ( Matches[Books records] ) + SUM ( Matches[Custodian records] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[Date] <= LastDay
+			    )
+			VAR Due =
+			    CALCULATE (
+			        SUM ( 'Run log'[Books records to date] ) + SUM ( 'Run log'[Custodian records to date] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[Date] = LastDay
+			    )
+			RETURN
+			    IF (
+			        NOT ISCROSSFILTERED ( Fund ) && NOT ISCROSSFILTERED ( Security ),
+			        DIVIDE ( Paired, Due )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Matching
+		lineageTag: b34b4cc3-95ff-4a46-97fe-512f1b60e06c
+
+	measure 'Days run' =
+			
+			// Business days in view on which the engine ran
+			COUNTROWS ( 'Run log' )
+		formatString: #,0
+		displayFolder: Controls
+		lineageTag: a3e4289b-62b7-4263-b06f-2fd09845eb6a
+
+	measure 'Days all checks passed' =
+			
+			// Days on which all three checks passed: completeness, shares and cash. Next to Days run, it gives "22 of 22"
+			COUNTROWS (
+			    FILTER (
+			        'Run log',
+			        'Run log'[Completeness OK] && 'Run log'[Shares tie] && 'Run log'[Cash ties]
+			    )
+			)
+		formatString: #,0
+		displayFolder: Controls
+		lineageTag: ef17983c-e2ed-4c3c-af11-b04eb9dd07e6
+
+	measure 'Checks failed' =
+			
+			// Three checks a day: every record matched or on the break list, shares tie, cash ties. Failures in view; 0 is the target
+			SUMX (
+			    'Run log',
+			    3 - INT ( 'Run log'[Completeness OK] ) - INT ( 'Run log'[Shares tie] ) - INT ( 'Run log'[Cash ties] )
+			)
+		formatString: #,0
+		displayFolder: Controls
+		lineageTag: c13acc5b-47f0-4580-ab23-51863674a632
+
+	measure 'Planted breaks' =
+			
+			// Breaks the test-data generator planted on purpose: the answer key the engine is scored against
+			CALCULATE ( COUNTROWS ( Scorecard ), KEEPFILTERS ( Scorecard[Kind] = "Break" ) )
+		formatString: #,0
+		displayFolder: Engine score
+		lineageTag: b5780ec8-cd13-4cc4-ab4d-05f304aaa7e0
+
+	measure 'Breaks found' =
+			
+			// Planted breaks the engine flagged
+			CALCULATE ( [Planted breaks], KEEPFILTERS ( Scorecard[Flagged as a break] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Engine score
+		lineageTag: 65283dd4-511c-4dea-9252-43a19fc1d72b
+
+	measure 'Detection rate' =
+			
+			// Share of the planted breaks the engine found
+			DIVIDE ( [Breaks found], [Planted breaks] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Engine score
+		lineageTag: 01573075-7640-4a66-9542-5fd154ce246b
+
+	measure 'Correct-type rate' =
+			
+			// Share of the breaks found that the engine put under the right break type
+			DIVIDE (
+			    CALCULATE ( [Breaks found], KEEPFILTERS ( Scorecard[Right type] = TRUE () ) ),
+			    [Breaks found]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Engine score
+		lineageTag: dd634d3a-186e-4237-9090-f874f47e6153
+
+	measure 'Look-alikes planted' =
+			
+			// Records planted to look like breaks that must still match: rounding, a ticker for an ISIN, two deliveries
+			CALCULATE ( COUNTROWS ( Scorecard ), KEEPFILTERS ( Scorecard[Kind] = "Look-alike" ) )
+		formatString: #,0
+		displayFolder: Engine score
+		lineageTag: fbde79a1-de6d-4d9a-b668-dfa1d0590bf7
+
+	measure 'Look-alikes flagged' =
+			
+			// Look-alikes the engine wrongly flagged as breaks. 0 is the target; + 0 shows 0 instead of a blank
+			CALCULATE ( [Look-alikes planted], KEEPFILTERS ( Scorecard[Flagged as a break] = TRUE () ) ) + 0
+		formatString: #,0
+		displayFolder: Engine score
+		lineageTag: 33b5bf7e-da03-4a9b-9339-85310033b128
+
+	measure 'False breaks' =
+			
+			// Breaks the engine raised that nobody planted. 0 is the target
+			COUNTROWS ( EXCEPT ( VALUES ( Breaks[Break ID] ), VALUES ( Scorecard[Break ID] ) ) ) + 0
+		formatString: #,0
+		displayFolder: Engine score
+		lineageTag: 52bc67c7-38ae-4d26-a649-61408538e93a
+
+	measure 'Check: run log differences' =
+			
+			// Open, new, cleared and pairs matched against the engine's own run log, day by day, for all funds.
+			// 0 on a business day means the measures and the engine agree; weekends stay blank
+			SUMX (
+			    VALUES ( 'Date'[Date] ),
+			    CALCULATE (
+			        ABS ( [Open breaks] - SUM ( 'Run log'[Open at close] ) )
+			            + ABS ( [New breaks] - SUM ( 'Run log'[New today] ) )
+			            + ABS ( [Breaks cleared] - SUM ( 'Run log'[Cleared today] ) )
+			            + ABS ( [Pairs matched] - SUM ( 'Run log'[Pairs matched today] ) )
+			    )
+			)
+		formatString: #,0
+		isHidden
+		displayFolder: Checks
+		lineageTag: d004c5d0-66ea-447a-933d-2c4636d17ab6
+
+		changedProperty = IsHidden
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 8ff9d63b-4828-43e0-a7ba-92e118360d14
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

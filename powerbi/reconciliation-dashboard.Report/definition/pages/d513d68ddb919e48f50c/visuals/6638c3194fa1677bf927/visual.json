@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6638c3194fa1677bf927",
+  "position": {
+    "x": 696.66666666666674,
+    "y": 0,
+    "z": 2,
+    "height": 216.66666666666669,
+    "width": 1173.3333333333335,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Last business day"
+                }
+              },
+              "queryRef": "Key measures.Last business day",
+              "nativeQueryRef": "Last business day"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Open breaks"
+                }
+              },
+              "queryRef": "Key measures.Open breaks",
+              "nativeQueryRef": "Open breaks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Open value (USD)"
+                }
+              },
+              "queryRef": "Key measures.Open value (USD)",
+              "nativeQueryRef": "Open value (USD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Aged over 5 days"
+                }
+              },
+              "queryRef": "Key measures.Aged over 5 days",
+              "nativeQueryRef": "Aged over 5 days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Average age (business days)"
+                }
+              },
+              "queryRef": "Key measures.Average age (business days)",
+              "nativeQueryRef": "Average age (business days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Match rate"
+                }
+              },
+              "queryRef": "Key measures.Match rate",
+              "nativeQueryRef": "Match rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Days run"
+                }
+              },
+              "queryRef": "Key measures.Days run",
+              "nativeQueryRef": "Days run"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Days all checks passed"
+                }
+              },
+              "queryRef": "Key measures.Days all checks passed",
+              "nativeQueryRef": "Days all checks passed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Checks failed"
+                }
+              },
+              "queryRef": "Key measures.Checks failed",
+              "nativeQueryRef": "Checks failed"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
