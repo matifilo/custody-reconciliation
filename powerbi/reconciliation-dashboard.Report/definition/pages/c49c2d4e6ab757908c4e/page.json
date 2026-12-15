@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c49c2d4e6ab757908c4e",
+  "displayName": "Controls",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
