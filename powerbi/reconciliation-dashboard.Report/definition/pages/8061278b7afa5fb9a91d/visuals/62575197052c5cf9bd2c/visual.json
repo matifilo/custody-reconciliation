@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "62575197052c5cf9bd2c",
   "position": {
     "x": 636,
@@ -208,6 +208,11 @@
             "metadata": "Key measures.Open value (USD)"
           }
         }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -250,6 +255,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Right-click a break → Drill through → Break detail · Source: fact_breaks, dim_break'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

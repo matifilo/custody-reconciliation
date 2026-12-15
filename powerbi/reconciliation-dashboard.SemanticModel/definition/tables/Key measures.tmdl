@@ -573,13 +573,17 @@ table 'Key measures'
 
 	measure 'Detail: history title' = ```
 			
-			        // Break detail, the break's value on each day it was listed
-			        VAR DaysListed = COUNTROWS ( Breaks )
+			        // Break detail, the break's value at each daily close it was listed: one column per close. It counts closes, not
+			        // business days: C000823 was listed at 11 closes, while its age (0 on its first day) is 10, as its AI note says
+			        VAR ClosesListed = COUNTROWS ( Breaks )
+			        VAR BreaksInView = DISTINCTCOUNT ( Breaks[Break ID] )
 			        VAR FirstDay = MIN ( Breaks[Business date] )
 			        VAR LastDay = MAX ( Breaks[Business date] )
 			        RETURN
-			            IF ( ISBLANK ( DaysListed ), "Not on the break list",
-			                "On the break list for " & DaysListed & " business day" & IF ( DaysListed <> 1, "s" ) & ", "
+			            SWITCH ( TRUE (),
+			                ISBLANK ( ClosesListed ), "Not on the break list",
+			                BreaksInView > 1, "One break's value at each daily close it was listed",
+			                "Listed at " & ClosesListed & " daily close" & IF ( ClosesListed <> 1, "s" ) & ", "
 			                    & FORMAT ( FirstDay, "d mmm", "en-US" )
 			                    & IF ( LastDay <> FirstDay, " to " & FORMAT ( LastDay, "d mmm", "en-US" ) ) )
 			```
