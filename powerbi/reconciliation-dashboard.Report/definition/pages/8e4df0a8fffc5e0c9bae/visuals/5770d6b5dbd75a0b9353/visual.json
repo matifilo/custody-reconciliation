@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5770d6b5dbd75a0b9353",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 1000,
+    "height": 96,
+    "width": 1240,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Breaks found of planted"
+                }
+              },
+              "queryRef": "Key measures.Breaks found of planted",
+              "nativeQueryRef": "Breaks found of planted",
+              "displayName": "Planted breaks found"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Correct-type rate"
+                }
+              },
+              "queryRef": "Key measures.Correct-type rate",
+              "nativeQueryRef": "Correct-type rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Look-alikes flagged of planted"
+                }
+              },
+              "queryRef": "Key measures.Look-alikes flagged of planted",
+              "nativeQueryRef": "Look-alikes flagged of planted",
+              "displayName": "Look-alikes flagged"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "False breaks"
+                }
+              },
+              "queryRef": "Key measures.False breaks",
+              "nativeQueryRef": "False breaks"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "maxTiles": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

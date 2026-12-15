@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1d5eacfb0f055b7b92e2",
+  "position": {
+    "x": 20,
+    "y": 592,
+    "z": 3000,
+    "height": 112,
+    "width": 760,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How the score works.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#1b2430",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " The program that made the test data planted each break on purpose and wrote down its type, the day it appears and the day it should clear, if it does. It also planted look-alikes: records that differ but must still match (a rounding inside the tolerance, a ticker in place of an ISIN, one trade delivered in two parts). The engine never reads this answer key. Afterwards, each planted break is scored on four steps: found, the right type, the right first day, the right clear day.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#1b2430"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
