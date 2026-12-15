@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "05d74d022ae13eec0c78",
   "position": {
-    "x": 12,
+    "x": 0,
     "y": 0,
     "z": 0,
     "height": 760,
@@ -104,5 +104,93 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "84cf76edb4c9ded7b208",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Day"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2012d5e1e455dd748343",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Key measures"
+              }
+            },
+            "Property": "Check: run log differences"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d2e6fc8dbb6598fe7aae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Key measures"
+              }
+            },
+            "Property": "Open breaks"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5456dda58547a728c8a3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Key measures"
+              }
+            },
+            "Property": "New breaks"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bb0d256f8aedff92c48d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Key measures"
+              }
+            },
+            "Property": "Breaks cleared"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a6551134dbc89b7a1a4c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Key measures"
+              }
+            },
+            "Property": "Pairs matched"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

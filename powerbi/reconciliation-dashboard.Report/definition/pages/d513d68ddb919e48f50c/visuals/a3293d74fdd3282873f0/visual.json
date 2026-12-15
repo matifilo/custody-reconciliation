@@ -4,10 +4,10 @@
   "position": {
     "x": 695.89519650655029,
     "y": 533.79912663755465,
-    "z": 4,
+    "z": 4000,
     "height": 223.33333333333334,
     "width": 233.33333333333334,
-    "tabOrder": 4
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "tableEx",
@@ -52,7 +52,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "47439e8f1bb6174a0e9b",
+        "name": "5d4fdc6fb66e3072182e",
         "field": {
           "Column": {
             "Expression": {
@@ -66,7 +66,7 @@
         "type": "Categorical"
       },
       {
-        "name": "3924e04c1ec68a182dd8",
+        "name": "8f0ba309ff729a448cbf",
         "field": {
           "Measure": {
             "Expression": {

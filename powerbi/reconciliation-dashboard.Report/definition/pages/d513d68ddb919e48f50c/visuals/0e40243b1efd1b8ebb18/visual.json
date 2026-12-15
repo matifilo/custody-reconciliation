@@ -4,10 +4,10 @@
   "position": {
     "x": 1427.9768786127167,
     "y": 221.96531791907515,
-    "z": 7,
+    "z": 7000,
     "height": 421.73410404624275,
     "width": 492.0231213872832,
-    "tabOrder": 7
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "tableEx",
@@ -65,34 +65,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "9fc7f8b50d20f4dad123",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Break register"
-              }
-            },
-            "Property": "Break ID"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "75094ce825dc7843fdc7",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Break register"
-              }
-            },
-            "Property": "Break type"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "bfcb34863415fb0986ee",
         "field": {

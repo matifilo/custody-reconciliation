@@ -1,0 +1,267 @@
+// Phase 5B: the measures the pages need, pasted once into DAX query view (step 5B.3).
+// Run shows what the pages will show, at the bottom; "Update model with changes" then adds all 28 to Key measures.
+// Text measures build the visuals' titles from the data, so a title stays true for any slicer or rerun.
+DEFINE
+    MEASURE 'Key measures'[Open value for cards] =
+        // Open value written short: 101.1M from a million up, the way Power BI writes millions, and 42,505 below.
+        // It is text, so the card's label says USD: never a $ sign
+        VAR OpenValue = [Open value (USD)]
+        RETURN
+            IF ( NOT ISBLANK ( OpenValue ),
+                IF ( OpenValue >= 1000000, FORMAT ( OpenValue / 1000000, "#,0.0", "en-US" ) & "M", FORMAT ( OpenValue, "#,0", "en-US" ) ) )
+    MEASURE 'Key measures'[Days passed of run] =
+        // "22 of 22": days on which all three checks passed, out of the days the engine ran
+        ( [Days all checks passed] + 0 ) & " of " & [Days run]
+    MEASURE 'Key measures'[Breaks found of planted] =
+        // "164 of 164": planted breaks the engine found, out of all planted breaks
+        ( [Breaks found] + 0 ) & " of " & [Planted breaks]
+    MEASURE 'Key measures'[Look-alikes flagged of planted] =
+        // "0 of 60": look-alikes wrongly flagged as breaks, out of all look-alikes
+        [Look-alikes flagged] & " of " & [Look-alikes planted]
+    MEASURE 'Key measures'[Lines logged] =
+        // Lines people logged in data\resolutions.csv: investigations and closures, applied or rejected
+        COUNTROWS ( 'Four-eyes log' )
+    MEASURE 'Key measures'[Lines rejected] =
+        // Lines the four-eyes rule rejected: a closure with no note, or approved by the person who prepared it
+        CALCULATE ( COUNTROWS ( 'Four-eyes log' ), KEEPFILTERS ( 'Four-eyes log'[Verdict] = "Rejected" ) ) + 0
+    MEASURE 'Key measures'[Verdict colour] =
+        // Font colour for the four-eyes table: orange, the exception colour, for a rejected line
+        IF ( SELECTEDVALUE ( 'Four-eyes log'[Verdict] ) = "Rejected", "#b4461a", "#1b2430" )
+    MEASURE 'Key measures'[Right type] =
+        // Breaks found that the engine put under the type that was planted
+        CALCULATE ( [Breaks found], KEEPFILTERS ( Scorecard[Right type] = TRUE () ) )
+    MEASURE 'Key measures'[Right first day] =
+        // Breaks found that the engine first listed on the day the generator planted them
+        CALCULATE ( [Breaks found], KEEPFILTERS ( Scorecard[Right first day] = TRUE () ) )
+    MEASURE 'Key measures'[Right clear day] =
+        // Breaks found that left the list on the day the answer key says they clear (or stayed open, if they never do)
+        CALCULATE ( [Breaks found], KEEPFILTERS ( Scorecard[Right clear day] = TRUE () ) )
+    MEASURE 'Key measures'[Exact pairs] =
+        // Pairs made by the first, strictest pass: same reference, every detail equal to the cent
+        CALCULATE ( [Pairs matched], KEEPFILTERS ( Matches[Match pass] = "Exact" ) )
+    MEASURE 'Key measures'[Break value on the day (USD)] =
+        // One break's size on one day: one row of Breaks. Blank for anything else, so a snapshot is never added up
+        IF ( COUNTROWS ( Breaks ) = 1, SUM ( Breaks[Value (USD)] ) )
+    MEASURE 'Key measures'[Title: open breaks by day] =
+        // Overview, open breaks by day and age
+        VAR OpenCount = [Open breaks]
+        VAR DayText = FORMAT ( [Last business day], "ddd d mmm", "en-US" )
+        RETURN
+            IF ( ISBLANK ( OpenCount ), "No break was open on " & DayText,
+                OpenCount & IF ( OpenCount = 1, " break", " breaks" ) & " open on " & DayText & ", "
+                    & ( [Aged over 5 days] + 0 ) & " of them more than five business days old" )
+    MEASURE 'Key measures'[Title: open value by type] =
+        // Overview, open value by type
+        VAR ByType = ADDCOLUMNS ( VALUES ( 'Break type'[Break type] ), "@value", [Open value (USD)] + 0 )
+        VAR TopType = TOPN ( 1, ByType, [@value], DESC, 'Break type'[Break type], ASC )
+        VAR TopValue = MAXX ( TopType, [@value] )
+        RETURN
+            IF ( ISBLANK ( [Open value (USD)] ), "No break open",
+                MAXX ( TopType, 'Break type'[Break type] ) & " holds the most open value: USD "
+                    & IF ( TopValue >= 1000000, FORMAT ( TopValue / 1000000, "#,0.0", "en-US" ) & "M", FORMAT ( TopValue, "#,0", "en-US" ) )
+                    & " of " & [Open value for cards] )
+    MEASURE 'Key measures'[Title: open breaks by fund] =
+        // Overview, the fund table: which fund has the most open breaks (all of them, if tied), and which the most value
+        VAR ByFund = ADDCOLUMNS ( VALUES ( Fund[Fund short] ), "@open", [Open breaks] + 0, "@value", [Open value (USD)] + 0 )
+        VAR MostOpen = MAXX ( ByFund, [@open] )
+        VAR OpenLeaders = FILTER ( ByFund, [@open] = MostOpen )
+        VAR OpenNames = CONCATENATEX ( OpenLeaders, Fund[Fund short], ", ", Fund[Fund short], ASC )
+        VAR ValueLeader = TOPN ( 1, ByFund, [@value], DESC, Fund[Fund short], ASC )
+        VAR ValueName = MAXX ( ValueLeader, Fund[Fund short] )
+        VAR MostValue = MAXX ( ValueLeader, [@value] )
+        VAR ValueText =
+            "USD " & IF ( MostValue >= 1000000, FORMAT ( MostValue / 1000000, "#,0.0", "en-US" ) & "M", FORMAT ( MostValue, "#,0", "en-US" ) )
+        VAR OpenPart =
+            OpenNames
+                & IF ( COUNTROWS ( OpenLeaders ) = 1, " has the most open breaks (" & MostOpen & ")",
+                    " have the most open breaks (" & MostOpen & " each)" )
+        RETURN
+            SWITCH ( TRUE (),
+                MostOpen = 0, "No break open",
+                COUNTROWS ( ByFund ) = 1, OpenNames & ": " & MostOpen & IF ( MostOpen = 1, " open break, worth ", " open breaks, worth " ) & ValueText,
+                OpenNames = ValueName, OpenPart & " and the most open value (" & ValueText & ")",
+                OpenPart & "; " & ValueName & " the most open value (" & ValueText & ")" )
+    MEASURE 'Key measures'[Title: age by type] =
+        // Break analysis, the matrix of types by age: how many are old, and which type has the most old ones
+        VAR OpenCount = [Open breaks] + 0
+        VAR AgedCount = [Aged over 5 days] + 0
+        VAR ByType = ADDCOLUMNS ( VALUES ( 'Break type'[Break type] ), "@aged", [Aged over 5 days] + 0 )
+        VAR MostAged = MAXX ( ByType, [@aged] )
+        VAR AgedLeaders = FILTER ( ByType, [@aged] = MostAged )
+        RETURN
+            IF ( OpenCount = 0, "No break open",
+                AgedCount & " of " & OpenCount & IF ( OpenCount = 1, " open break is", " open breaks are" )
+                    & " more than five business days old"
+                    & IF ( AgedCount > 0,
+                        "; most in " & CONCATENATEX ( AgedLeaders, 'Break type'[Break type], ", ", 'Break type'[Break type], ASC )
+                            & " (" & MostAged & IF ( COUNTROWS ( AgedLeaders ) > 1, " each)", ")" ) ) )
+    MEASURE 'Key measures'[Title: open breaks by owner] =
+        // Break analysis, open breaks by owner: the team with the most to clear (all of them, if tied)
+        VAR ByOwner =
+            FILTER ( ADDCOLUMNS ( VALUES ( 'Break type'[Owner] ), "@open", [Open breaks] ), NOT ISBLANK ( [@open] ) )
+        VAR MostOpen = MAXX ( ByOwner, [@open] )
+        VAR OwnerLeaders = FILTER ( ByOwner, [@open] = MostOpen )
+        VAR OwnerNames = CONCATENATEX ( OwnerLeaders, 'Break type'[Owner], ", ", 'Break type'[Owner], ASC )
+        VAR OpenCount = [Open breaks]
+        RETURN
+            SWITCH ( TRUE (),
+                ISEMPTY ( ByOwner ), "No break open",
+                COUNTROWS ( ByOwner ) = 1,
+                    IF ( OpenCount = 1, "The one open break in view is for ", "All " & OpenCount & " open breaks in view are for " )
+                        & OwnerNames & " to clear",
+                COUNTROWS ( OwnerLeaders ) = 1, OwnerNames & " has " & MostOpen & " of the " & OpenCount & " open breaks to clear",
+                OwnerNames & " have " & MostOpen & " each of the " & OpenCount & " open breaks to clear" )
+    MEASURE 'Key measures'[Title: ten largest open breaks] =
+        // Break analysis, the table of the ten largest. REMOVEFILTERS undoes the table's own top 10 filter,
+        // so "of the open value" compares with every open break in view, not just the ten
+        VAR AllBreaks =
+            ADDCOLUMNS (
+                CALCULATETABLE ( VALUES ( 'Break register'[Break ID] ), REMOVEFILTERS ( 'Break register'[Break ID] ) ),
+                "@value", [Open value (USD)]
+            )
+        VAR TenLargest = TOPN ( 10, FILTER ( AllBreaks, NOT ISBLANK ( [@value] ) ), [@value], DESC )
+        VAR ShownCount = COUNTROWS ( TenLargest )
+        VAR TenSum = SUMX ( TenLargest, [@value] )
+        VAR TenValue =
+            "USD " & IF ( TenSum >= 1000000, FORMAT ( TenSum / 1000000, "#,0.0", "en-US" ) & "M", FORMAT ( TenSum, "#,0", "en-US" ) )
+        VAR AllValue = CALCULATE ( [Open value (USD)], REMOVEFILTERS ( 'Break register'[Break ID] ) )
+        RETURN
+            SWITCH ( TRUE (),
+                ISBLANK ( AllValue ), "No break open",
+                ShownCount = 1, "The one open break in view is worth " & TenValue,
+                ShownCount < 10, "The " & ShownCount & " open breaks in view are worth " & TenValue,
+                "The 10 largest open breaks hold " & TenValue & ", "
+                    & FORMAT ( DIVIDE ( TenSum, AllValue ), "0%", "en-US" ) & " of the open value" )
+    MEASURE 'Key measures'[Title: controls] =
+        // Controls, the run log by day
+        VAR FailedChecks = [Checks failed] + 0
+        VAR DaysRun = [Days run] + 0
+        RETURN
+            SWITCH ( TRUE (),
+                DaysRun = 0, "The engine did not run on the days in view",
+                FailedChecks = 0,
+                    "All three controls passed on " & IF ( DaysRun = 1, "the one business day in view", "all " & DaysRun & " business days" ),
+                FailedChecks & IF ( FailedChecks = 1, " check failed, on ", " checks failed, on " ) & ( DaysRun - [Days all checks passed] )
+                    & " of " & DaysRun & IF ( DaysRun = 1, " business day", " business days" ) )
+    MEASURE 'Key measures'[Title: match rate] =
+        // Controls, the match rate by day. The second half holds only while the completeness check passes
+        VAR DayText = FORMAT ( [Last business day], "ddd d mmm", "en-US" )
+        RETURN
+            SWITCH ( TRUE (),
+                ISCROSSFILTERED ( Fund ) || ISCROSSFILTERED ( Security ),
+                    "The match rate exists for all funds together: clear the fund filter",
+                ISBLANK ( [Match rate] ), "No record was due by " & DayText,
+                FORMAT ( [Match rate], "0.0%", "en-US" ) & " of records matched by " & DayText
+                    & IF ( [Checks failed] + 0 = 0, "; every other record is on the break list" ) )
+    MEASURE 'Key measures'[Title: four eyes] =
+        // Controls, the four-eyes log
+        VAR RejectedCount = [Lines rejected]
+        RETURN
+            "The four-eyes rule rejected " & RejectedCount & " of the " & ( [Lines logged] + 0 ) & " lines people logged"
+                & IF ( RejectedCount > 0, "; each says why" )
+    MEASURE 'Key measures'[Title: engine score] =
+        // Engine evaluation, planted against found, by type
+        VAR FoundCount = [Breaks found] + 0
+        VAR PlantedCount = [Planted breaks]
+        VAR AllRightCount =
+            CALCULATE (
+                [Breaks found],
+                KEEPFILTERS ( Scorecard[Right type] = TRUE () ),
+                KEEPFILTERS ( Scorecard[Right first day] = TRUE () ),
+                KEEPFILTERS ( Scorecard[Right clear day] = TRUE () )
+            ) + 0
+        RETURN
+            IF ( ISBLANK ( PlantedCount ), "No planted break in view",
+                "The engine found " & FoundCount & " of " & PlantedCount & " planted breaks, "
+                    & IF ( AllRightCount = FoundCount, "each with the right type, first day and clear day",
+                        AllRightCount & " with the right type, first day and clear day" ) )
+    MEASURE 'Key measures'[Title: look-alikes] =
+        // Engine evaluation, the look-alikes
+        VAR FlaggedCount = [Look-alikes flagged]
+        RETURN
+            SWITCH ( TRUE (),
+                ISBLANK ( [Look-alikes planted] ), "No look-alike in view",
+                FlaggedCount = 0,
+                    "None of the " & [Look-alikes planted] & " look-alikes was flagged: each one matched, as it should",
+                FlaggedCount & " of " & [Look-alikes planted] & " look-alikes were wrongly flagged as breaks" )
+    MEASURE 'Key measures'[Title: pairs by pass] =
+        // Engine evaluation, pairs by pass
+        VAR AllPairs = [Pairs matched] + 0
+        VAR ExactPairs = [Exact pairs] + 0
+        RETURN
+            IF ( AllPairs = 0, "No pair was matched on the days in view",
+                FORMAT ( ExactPairs, "#,0", "en-US" ) & " of " & FORMAT ( AllPairs, "#,0", "en-US" )
+                    & " pairs matched exactly; the looser passes made the other " & FORMAT ( AllPairs - ExactPairs, "#,0", "en-US" ) )
+    MEASURE 'Key measures'[Detail: heading] =
+        // Break detail, the title of the register row: the break, its type and its latest status
+        VAR BreakId = SELECTEDVALUE ( 'Break register'[Break ID] )
+        RETURN
+            IF ( ISBLANK ( BreakId ), "Pick a break: right-click one on Break analysis, then Drill through, Break detail",
+                BreakId & " · " & SELECTEDVALUE ( 'Break register'[Break type] ) & " · "
+                    & SELECTEDVALUE ( 'Break register'[Latest status] ) )
+    MEASURE 'Key measures'[Detail: records title] =
+        // Break detail, the records table
+        SWITCH ( SELECTEDVALUE ( 'Break register'[Side] ),
+            "Both", "Both sides have a record, and they disagree: compare them line by line",
+            "Books", "Only the books have a record; the custodian has nothing to match it",
+            "Custodian", "Only the custodian has a record; the books have nothing to match it",
+            "The records behind the break" )
+    MEASURE 'Key measures'[Detail: history title] =
+        // Break detail, the break's value on each day it was listed
+        VAR DaysListed = COUNTROWS ( Breaks )
+        VAR FirstDay = MIN ( Breaks[Business date] )
+        VAR LastDay = MAX ( Breaks[Business date] )
+        RETURN
+            IF ( ISBLANK ( DaysListed ), "Not on the break list",
+                "On the break list for " & DaysListed & " business day" & IF ( DaysListed <> 1, "s" ) & ", "
+                    & FORMAT ( FirstDay, "d mmm", "en-US" )
+                    & IF ( LastDay <> FirstDay, " to " & FORMAT ( LastDay, "d mmm", "en-US" ) ) )
+    MEASURE 'Key measures'[Detail: AI note title] =
+        // Break detail, Claude's note
+        VAR NoteDay = SELECTEDVALUE ( 'Break register'[AI note date] )
+        RETURN
+            IF ( ISBLANK ( NoteDay ), "No AI note: Claude drafted one for the largest open break of each type on the last day",
+                "Claude's draft note, " & FORMAT ( NoteDay, "d mmm", "en-US" )
+                    & ": a program checked every number and date in it against the data" )
+
+// What the pages will show, for the whole month and all funds (step 5B.3 lists the values to expect)
+EVALUATE
+ROW (
+    "Open value for cards", [Open value for cards],
+    "Days passed of run", [Days passed of run],
+    "Breaks found of planted", [Breaks found of planted],
+    "Look-alikes flagged of planted", [Look-alikes flagged of planted],
+    "Lines logged", [Lines logged],
+    "Lines rejected", [Lines rejected],
+    "Right type", [Right type],
+    "Right first day", [Right first day],
+    "Right clear day", [Right clear day],
+    "Exact pairs", [Exact pairs]
+)
+EVALUATE
+ROW (
+    "Open breaks by day", [Title: open breaks by day],
+    "Open value by type", [Title: open value by type],
+    "Open breaks by fund", [Title: open breaks by fund],
+    "Age by type", [Title: age by type],
+    "Open breaks by owner", [Title: open breaks by owner],
+    "Ten largest", [Title: ten largest open breaks],
+    "Controls", [Title: controls],
+    "Match rate", [Title: match rate],
+    "Four eyes", [Title: four eyes],
+    "Engine score", [Title: engine score],
+    "Look-alikes", [Title: look-alikes],
+    "Pairs by pass", [Title: pairs by pass]
+)
+// One break, as the detail page shows it after a drill-through: C000823, the largest open break
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Heading", [Detail: heading],
+        "Records", [Detail: records title],
+        "History", [Detail: history title],
+        "AI note", [Detail: AI note title],
+        "Value on 30 Oct", CALCULATE ( [Break value on the day (USD)], 'Date'[Date] = DATE ( 2026, 10, 30 ) )
+    ),
+    'Break register'[Break ID] = "C000823"
+)
