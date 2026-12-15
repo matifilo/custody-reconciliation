@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4b625070bf3b53cca50c",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 2000,
+    "height": 164,
+    "width": 1240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Fund name"
+                }
+              },
+              "queryRef": "Break register.Fund name",
+              "nativeQueryRef": "Fund name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Security"
+                }
+              },
+              "queryRef": "Break register.Security",
+              "nativeQueryRef": "Security"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Owner"
+                }
+              },
+              "queryRef": "Break register.Owner",
+              "nativeQueryRef": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Side"
+                }
+              },
+              "queryRef": "Break register.Side",
+              "nativeQueryRef": "Side"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "First seen"
+                }
+              },
+              "queryRef": "Break register.First seen",
+              "nativeQueryRef": "First seen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Latest status"
+                }
+              },
+              "queryRef": "Break register.Latest status",
+              "nativeQueryRef": "Latest status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Resolved on"
+                }
+              },
+              "queryRef": "Break register.Resolved on",
+              "nativeQueryRef": "Resolved on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Resolution"
+                }
+              },
+              "queryRef": "Break register.Resolution",
+              "nativeQueryRef": "Resolution"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Detail: heading"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Source: dim_break, the break register'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

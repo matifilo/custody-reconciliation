@@ -1,0 +1,253 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e8d6fd9141b95190a642",
+  "position": {
+    "x": 20,
+    "y": 260,
+    "z": 3000,
+    "height": 184,
+    "width": 1240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Side"
+                }
+              },
+              "queryRef": "Break records.Side",
+              "nativeQueryRef": "Side"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Record ID"
+                }
+              },
+              "queryRef": "Break records.Record ID",
+              "nativeQueryRef": "Record ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Reported on"
+                }
+              },
+              "queryRef": "Break records.Reported on",
+              "nativeQueryRef": "Reported on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Transaction"
+                }
+              },
+              "queryRef": "Break records.Transaction",
+              "nativeQueryRef": "Transaction"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Reference"
+                }
+              },
+              "queryRef": "Break records.Reference",
+              "nativeQueryRef": "Reference"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Security as reported"
+                }
+              },
+              "queryRef": "Break records.Security as reported",
+              "nativeQueryRef": "Security as reported"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Shares"
+                }
+              },
+              "queryRef": "Break records.Shares",
+              "nativeQueryRef": "Shares"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Price or rate"
+                }
+              },
+              "queryRef": "Break records.Price or rate",
+              "nativeQueryRef": "Price or rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Currency"
+                }
+              },
+              "queryRef": "Break records.Currency",
+              "nativeQueryRef": "Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Cash"
+                }
+              },
+              "queryRef": "Break records.Cash",
+              "nativeQueryRef": "Cash"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Trade date"
+                }
+              },
+              "queryRef": "Break records.Trade date",
+              "nativeQueryRef": "Trade date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Settlement date"
+                }
+              },
+              "queryRef": "Break records.Settlement date",
+              "nativeQueryRef": "Settlement date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break records"
+                    }
+                  },
+                  "Property": "Tax rate"
+                }
+              },
+              "queryRef": "Break records.Tax rate",
+              "nativeQueryRef": "Tax rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Detail: records title"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'As each side reported it; cash in the record''s own currency · Source: fact_break_records'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
