@@ -1,0 +1,166 @@
+table 'Break records'
+	lineageTag: 8f20a917-5801-442c-b8fe-614949266d74
+
+	column 'Break ID'
+		dataType: string
+		isHidden
+		lineageTag: 459d21fc-ea95-4cee-b832-764df32f5c6f
+		summarizeBy: none
+		sourceColumn: Break ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Side
+		dataType: string
+		lineageTag: da87ff65-1562-49ea-9bcf-5ad54292d4f9
+		summarizeBy: none
+		sourceColumn: Side
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record ID'
+		dataType: string
+		lineageTag: 06a047fb-e238-4096-ae01-811fb63ffa2b
+		summarizeBy: none
+		sourceColumn: Record ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reported on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 90495ee8-bbba-41e2-9221-5591c635f4e9
+		summarizeBy: none
+		sourceColumn: Reported on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Transaction
+		dataType: string
+		lineageTag: ba062b2e-c290-47b7-941c-a89e24f57bd5
+		summarizeBy: none
+		sourceColumn: Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reference
+		dataType: string
+		lineageTag: 6122870d-ccdc-4d86-aa9f-d728d2b28e01
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Security as reported'
+		dataType: string
+		lineageTag: f4dd8bef-7a0b-4750-bfd1-8c6c85c43c63
+		summarizeBy: none
+		sourceColumn: Security as reported
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shares
+		dataType: int64
+		formatString: #,0
+		lineageTag: f4bc13b1-6ff6-4e41-af9b-b474df4a8716
+		summarizeBy: none
+		sourceColumn: Shares
+
+		annotation SummarizationSetBy = User
+
+	column 'Price or rate'
+		dataType: double
+		lineageTag: 8f1dd96d-c97c-4bff-bc3c-2f350fcca0a1
+		summarizeBy: none
+		sourceColumn: Price or rate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		lineageTag: 7da45609-6ae4-4c85-99da-47ac77587242
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cash
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 7486a94b-0d60-4261-9ca9-a6b0c4b747d1
+		summarizeBy: none
+		sourceColumn: Cash
+
+		annotation SummarizationSetBy = User
+
+	column 'Trade date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 62b753d8-bbe5-4ee5-ab61-de4682b2fffb
+		summarizeBy: none
+		sourceColumn: Trade date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Settlement date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d2608385-1e3b-4d8d-a783-32a8051b34de
+		summarizeBy: none
+		sourceColumn: Settlement date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tax rate'
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: ee61d3f2-67a1-4444-813d-141193e81385
+		summarizeBy: none
+		sourceColumn: Tax rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Source file'
+		dataType: string
+		lineageTag: 9943e1e2-0f89-497a-8086-b4d942632aba
+		summarizeBy: none
+		sourceColumn: Source file
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Break records' = m
+		mode: import
+		source =
+				// The records behind each break, one row per record: the books' record, the custodian's, or both (229 rows)
+				let
+				    Source = ReadCsv("fact_break_records.csv"),
+				    // As each side reported it: shares + received / - delivered, cash + in / - out, in the record's own currency
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"break_id", type text}, {"side", type text}, {"record_id", type text}, {"business_date", type date},
+				        {"txn_type", type text}, {"reference", type text}, {"security_id", type text}, {"quantity", Int64.Type},
+				        {"price", type number}, {"currency", type text}, {"amount", Currency.Type}, {"trade_date", type date},
+				        {"settle_date", type date}, {"tax_rate", type number}, {"source_file", type text}}, "en-US"),
+				    Capitals = Table.TransformColumns(Typed, {{"side", Text.Proper, type text}}),
+				    Renamed = Table.RenameColumns(Capitals, {
+				        {"break_id", "Break ID"}, {"side", "Side"}, {"record_id", "Record ID"}, {"business_date", "Reported on"},
+				        {"txn_type", "Transaction"}, {"reference", "Reference"}, {"security_id", "Security as reported"},
+				        {"quantity", "Shares"}, {"price", "Price or rate"}, {"currency", "Currency"}, {"amount", "Cash"},
+				        {"trade_date", "Trade date"}, {"settle_date", "Settlement date"}, {"tax_rate", "Tax rate"},
+				        {"source_file", "Source file"}})
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

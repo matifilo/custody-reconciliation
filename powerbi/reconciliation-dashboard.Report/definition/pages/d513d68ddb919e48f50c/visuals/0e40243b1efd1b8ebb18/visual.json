@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0e40243b1efd1b8ebb18",
+  "position": {
+    "x": 1427.9768786127167,
+    "y": 221.96531791907515,
+    "z": 7,
+    "height": 421.73410404624275,
+    "width": 492.0231213872832,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Break ID"
+                }
+              },
+              "queryRef": "Break register.Break ID",
+              "nativeQueryRef": "Break ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "Break type"
+                }
+              },
+              "queryRef": "Break register.Break type",
+              "nativeQueryRef": "Break type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Break register"
+                    }
+                  },
+                  "Property": "AI note"
+                }
+              },
+              "queryRef": "Break register.AI note",
+              "nativeQueryRef": "AI note"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9fc7f8b50d20f4dad123",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Break register"
+              }
+            },
+            "Property": "Break ID"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "75094ce825dc7843fdc7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Break register"
+              }
+            },
+            "Property": "Break type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bfcb34863415fb0986ee",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Break register"
+              }
+            },
+            "Property": "AI note"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "Break register",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "b"
+                            }
+                          },
+                          "Property": "AI note"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

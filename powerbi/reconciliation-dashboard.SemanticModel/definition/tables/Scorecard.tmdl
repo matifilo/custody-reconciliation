@@ -56,9 +56,12 @@ table Scorecard
 
 	column 'Break ID'
 		dataType: string
+		isHidden
 		lineageTag: 43e60eba-7fb6-497c-84a2-fdd6063ce562
 		summarizeBy: none
 		sourceColumn: Break ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

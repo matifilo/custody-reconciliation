@@ -1,0 +1,96 @@
+table 'Four-eyes log'
+	lineageTag: c058b19b-5b49-471d-b091-bc4bf84745bb
+
+	column 'Break ID'
+		dataType: string
+		lineageTag: 6e6f07e6-ee43-4219-bc98-867515224100
+		summarizeBy: none
+		sourceColumn: Break ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 5fb62153-49fd-4d19-834c-10e2ef359216
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logged on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d0688d4e-832c-400d-96b5-4258bf2efc59
+		summarizeBy: none
+		sourceColumn: Logged on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Note
+		dataType: string
+		lineageTag: 47cab7ca-830e-4a9a-9384-4798a79df823
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prepared by'
+		dataType: string
+		lineageTag: e58295b4-d7db-4e74-bd42-26179b5b0d39
+		summarizeBy: none
+		sourceColumn: Prepared by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approved by'
+		dataType: string
+		lineageTag: 4a82ba12-a99a-4827-944c-f900dabe157d
+		summarizeBy: none
+		sourceColumn: Approved by
+
+		annotation SummarizationSetBy = Automatic
+
+	column Verdict
+		dataType: string
+		lineageTag: bcae6ee8-56e4-414a-8fef-9ec29e91ee80
+		summarizeBy: none
+		sourceColumn: Verdict
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rejected because'
+		dataType: string
+		lineageTag: 832ba4f7-33c4-4ab7-89cc-90a398b75175
+		summarizeBy: none
+		sourceColumn: Rejected because
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Four-eyes log' = m
+		mode: import
+		source =
+				// Every line people logged in data\resolutions.csv, applied or rejected by the four-eyes checks (5 lines)
+				let
+				    Source = ReadCsv("fact_resolutions.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"break_id", type text}, {"action", type text}, {"on_date", type date}, {"note", type text},
+				        {"prepared_by", type text}, {"approved_by", type text}, {"applied", type text},
+				        {"rejected_because", type text}}, "en-US"),
+				    // investigate / resolve with a capital letter; yes / no in words, and anything else an error, not a wrong label
+				    Words = Table.TransformColumns(Typed, {
+				        {"action", Text.Proper, type text},
+				        {"applied", each if _ = "yes" then "Applied" else if _ = "no" then "Rejected"
+				            else error "Unknown verdict: " & _, type text}}),
+				    Renamed = Table.RenameColumns(Words, {
+				        {"break_id", "Break ID"}, {"action", "Action"}, {"on_date", "Logged on"}, {"note", "Note"},
+				        {"prepared_by", "Prepared by"}, {"approved_by", "Approved by"}, {"applied", "Verdict"},
+				        {"rejected_because", "Rejected because"}})
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

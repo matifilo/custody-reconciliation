@@ -3,6 +3,7 @@ table Breaks
 
 	column 'Break ID'
 		dataType: string
+		isHidden
 		lineageTag: 15b7cb12-60a5-4221-a6a6-6b7f7a7308ef
 		summarizeBy: none
 		sourceColumn: Break ID

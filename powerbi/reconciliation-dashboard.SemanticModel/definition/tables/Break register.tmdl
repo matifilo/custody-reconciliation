@@ -1,0 +1,134 @@
+table 'Break register'
+	lineageTag: b15ac3ff-76f4-4068-9e4a-7ea232eb7d7f
+
+	column 'Break ID'
+		dataType: string
+		lineageTag: ecbdc242-9fc6-47f7-a286-4ebbdbaa309f
+		summarizeBy: none
+		sourceColumn: Break ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fund name'
+		dataType: string
+		lineageTag: 68dfd8c1-203a-4eeb-860d-7dda12cba912
+		summarizeBy: none
+		sourceColumn: Fund name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Security
+		dataType: string
+		lineageTag: b8fc57d2-3c85-405e-9aa7-3dff6e8f44a0
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Break type'
+		dataType: string
+		lineageTag: 6aad0aff-1e16-43c4-8002-4acf0035ed5a
+		summarizeBy: none
+		sourceColumn: Break type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: d2cd438c-54b5-47af-a0f1-c1e0d82fe1f9
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Side
+		dataType: string
+		lineageTag: 36eff710-6eae-44e2-8957-cac3e2e03f99
+		summarizeBy: none
+		sourceColumn: Side
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First seen'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 62c685cf-7696-40dc-a499-b9cb2970b849
+		summarizeBy: none
+		sourceColumn: First seen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Latest status'
+		dataType: string
+		lineageTag: 298d5ca0-5ae0-439e-8259-9f07893b7673
+		summarizeBy: none
+		sourceColumn: Latest status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dd255d01-ae98-4ecd-818d-225222f7b5d2
+		summarizeBy: none
+		sourceColumn: Resolved on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Resolution
+		dataType: string
+		lineageTag: 72084f84-b3a6-4758-bb8c-b2ffb8c28848
+		summarizeBy: none
+		sourceColumn: Resolution
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI note'
+		dataType: string
+		lineageTag: 0bbf8c49-e3ad-48a3-8b4d-4d2a43add941
+		summarizeBy: none
+		sourceColumn: AI note
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI note date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ceba13c-c43a-4afb-96fc-a6e6f1efcd61
+		summarizeBy: none
+		sourceColumn: AI note date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Break register' = m
+		mode: import
+		source =
+				// One row per break, 164: what it is, how it ended, and Claude's note if the checker passed it
+				let
+				    Source = ReadCsv("dim_break.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"break_id", type text}, {"fund_name", type text}, {"security", type text}, {"break_type_label", type text},
+				        {"owner", type text}, {"side", type text}, {"first_seen", type date}, {"status", type text},
+				        {"resolved_on", type date}, {"resolution_reason", type text}, {"ai_note", type text},
+				        {"ai_note_date", type date}}, "en-US"),
+				    // books / custodian / both and open / investigating / resolved, with a capital letter, as in Breaks
+				    Capitals = Table.TransformColumns(Typed, {{"side", Text.Proper, type text}, {"status", Text.Proper, type text}}),
+				    // Latest status: how the month left the break. Breaks keeps the status of every day
+				    Renamed = Table.RenameColumns(Capitals, {
+				        {"break_id", "Break ID"}, {"fund_name", "Fund name"}, {"security", "Security"},
+				        {"break_type_label", "Break type"}, {"owner", "Owner"}, {"side", "Side"}, {"first_seen", "First seen"},
+				        {"status", "Latest status"}, {"resolved_on", "Resolved on"}, {"resolution_reason", "Resolution"},
+				        {"ai_note", "AI note"}, {"ai_note_date", "AI note date"}})
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

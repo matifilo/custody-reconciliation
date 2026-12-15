@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f62a9b8b71d7ba9435b4",
+  "position": {
+    "x": 449.95633187772927,
+    "y": 757.37991266375548,
+    "z": 6,
+    "height": 324.19213973799128,
+    "width": 774.14847161572061,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Break ID"
+                }
+              },
+              "queryRef": "Four-eyes log.Break ID",
+              "nativeQueryRef": "Break ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Logged on"
+                }
+              },
+              "queryRef": "Four-eyes log.Logged on",
+              "nativeQueryRef": "Logged on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Action"
+                }
+              },
+              "queryRef": "Four-eyes log.Action",
+              "nativeQueryRef": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Verdict"
+                }
+              },
+              "queryRef": "Four-eyes log.Verdict",
+              "nativeQueryRef": "Verdict"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Prepared by"
+                }
+              },
+              "queryRef": "Four-eyes log.Prepared by",
+              "nativeQueryRef": "Prepared by"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Approved by"
+                }
+              },
+              "queryRef": "Four-eyes log.Approved by",
+              "nativeQueryRef": "Approved by"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Four-eyes log"
+                    }
+                  },
+                  "Property": "Rejected because"
+                }
+              },
+              "queryRef": "Four-eyes log.Rejected because",
+              "nativeQueryRef": "Rejected because"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

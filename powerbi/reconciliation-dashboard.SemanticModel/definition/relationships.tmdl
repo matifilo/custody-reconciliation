@@ -44,3 +44,19 @@ relationship 430fe17c-d1d4-5264-149c-5826d0edc506
 	fromColumn: Scorecard.'Planted type code'
 	toColumn: 'Break type'.Code
 
+relationship eba6eda8-0cf6-95b8-f48c-83f55337e418
+	fromColumn: Breaks.'Break ID'
+	toColumn: 'Break register'.'Break ID'
+
+relationship c5979082-9291-89e8-a402-0b2b6cb97fe4
+	fromColumn: 'Break records'.'Break ID'
+	toColumn: 'Break register'.'Break ID'
+
+relationship 9f22472d-426a-c047-4365-fa711de7f33e
+	fromColumn: 'Four-eyes log'.'Break ID'
+	toColumn: 'Break register'.'Break ID'
+
+relationship f1c77f73-0137-83f3-1185-9088329fe6ac
+	fromColumn: Scorecard.'Break ID'
+	toColumn: 'Break register'.'Break ID'
+
