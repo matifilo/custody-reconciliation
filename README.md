@@ -20,7 +20,7 @@ The data is synthetic and fictional, because no real custody data is public: a g
 | The same on five fresh months (seeds 1 to 5) | 164 of 164, 0 of 60, 0, every time |
 | Daily controls (completeness, shares, cash) | passed on **22 of 22** business days |
 | Records matched automatically, month to date | 94.6% (the rest are the planted breaks: far more than real books have, on purpose) |
-| Automated tests | 38, in under a second, no API key needed |
+| Automated tests | 43, in under a second, no API key needed |
 
 ## How it works
 
@@ -141,6 +141,8 @@ On 30 October, all 8 notes passed in the first round. The call used about 9,000 
 
 `export_powerbi.py` writes a star schema to `output/powerbi/`, ready to load into Power BI. Dates are written `YYYY-MM-DD`, and decimals use a point. `tests/test_exports.py` checks that every file keeps these columns.
 
+The last three files feed the dashboard's break detail page: the records behind each break, every line people logged about a break with the four-eyes verdict, and the AI notes. The export checks the notes against the data again, as the report does, and leaves out any that no longer pass.
+
 | File | One row per | Columns |
 |---|---|---|
 | `fact_breaks.csv` | break per day it is on the list | break_id, business_date, first_seen, account_id, isin, break_type, side, qty_diff, amount_diff_usd, value_usd, age_days, age_bucket, status, resolution_reason, resolved_on |
@@ -151,6 +153,9 @@ On 30 October, all 8 notes passed in the first round. The call used about 9,000 
 | `dim_account.csv` | fund | account_id, fund_name, custodian, base_currency |
 | `dim_break_type.csv` | break type | code, label, description, typical_owner, first_check, auto_clears |
 | `dim_date.csv` | calendar day | date, is_business_day, week, month, weekday |
+| `dim_break.csv` | break | break_id, fund_name, security, break_type_label, owner, side, first_seen, status, resolved_on, resolution_reason, ai_note, ai_note_date |
+| `fact_break_records.csv` | record behind a break: two for a break on both sides | break_id, side, record_id, business_date, txn_type, reference, security_id, quantity, price, currency, amount, trade_date, settle_date, tax_rate, source_file |
+| `fact_resolutions.csv` | line in `data/resolutions.csv`, applied or rejected | break_id, action, on_date, note, prepared_by, approved_by, applied, rejected_because |
 
 ## Run it yourself
 
@@ -176,7 +181,7 @@ The result is `output/report.pdf`, plus the Power BI files in `output/powerbi/`.
 .venv\Scripts\python -m pytest
 ```
 
-38 tests in three files. None need an API key.
+43 tests in three files. None need an API key.
 
 - `tests/test_engine.py` (20): each test runs the real engine on a tiny month built in memory. They cover:
   - the tolerance edge: 5.00 apart matches, 5.01 breaks;
@@ -190,7 +195,7 @@ The result is `output/report.pdf`, plus the Power BI files in `output/powerbi/`.
 
   Six deliberate breaks of the engine each make a test fail: no one-to-one rule, `<` instead of `<=` in the tolerance, a LEFT JOIN, no pending check, the four-eyes rule switched off, and no-reference pairing switched off.
 - `tests/test_notes.py` (9): the checker passes the real AI notes and catches each kind of mistake, broken in code so the tests work with whatever words Claude chose. One test documents what still gets through.
-- `tests/test_exports.py` (9): every Power BI file keeps its columns, and the files agree with each other.
+- `tests/test_exports.py` (14): every Power BI file keeps its columns, and the files agree with each other: the detail files describe the same 164 breaks, each AI note sits on a break still open on its day, and each rejected four-eyes line says why.
 
 ## About
 
