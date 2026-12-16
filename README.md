@@ -21,6 +21,25 @@ The data is synthetic and fictional, because no real custody data is public: a g
 | Daily controls (completeness, shares, cash) | passed on **22 of 22** business days |
 | Records matched automatically, month to date | 94.6% (the rest are the planted breaks: far more than real books have, on purpose) |
 | Automated tests | 43, in under a second, no API key needed |
+## The dashboard
+
+A Power BI report reads the engine's export in `output/powerbi/` and shows the test month in five pages.
+
+| Page | The question it answers |
+|---|---|
+| Overview | Where the month ended: how many breaks are open, how old they are, how much they're worth, in which fund |
+| Break analysis | Which breaks to clear first, filtered by day, fund and team |
+| Break detail | One break: its row in the register, the records on both sides, its value at each close, Claude's note |
+| Controls | Did the engine's own checks pass every day, and what did the four-eyes rule reject |
+| Engine evaluation | How the engine scored against the answer key |
+
+[![The dashboard's Overview page: 121 open breaks on 30 October, worth USD 101.1M](docs/dashboard-overview.png)](docs/custody-reconciliation-dashboard.pdf)
+
+**[All five pages (PDF)](docs/custody-reconciliation-dashboard.pdf)** · The other pages as pictures: [Break analysis](docs/dashboard-break-analysis.png) · [Break detail](docs/dashboard-break-detail.png) · [Controls](docs/dashboard-controls.png) · [Engine evaluation](docs/dashboard-engine-evaluation.png)
+
+Every chart and table title is a measure that writes its finding from the data, so it stays true under any filter. The daily counts behind them (open, new, cleared and matched) equal the engine's own run log on all 22 business days, and the 28 text measures were tested in nine filter states, including a tie and a day with nothing due.
+
+To open the dashboard yourself, download [`powerbi/custody-reconciliation.pbix`](powerbi/custody-reconciliation.pbix). Power BI Desktop (free, for Windows) opens it with the data inside. Its source is the Power BI project beside it, [`powerbi/reconciliation-dashboard.pbip`](powerbi/reconciliation-dashboard.pbip), which keeps the model as TMDL and the pages as JSON, so every measure can be read here on GitHub. To load your own run of the engine, open the `.pbip`, go to **Home → Transform data → Edit parameters**, set `DataFolder` to your `output\powerbi\` folder, and apply the changes.
 
 ## How it works
 
