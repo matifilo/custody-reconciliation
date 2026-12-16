@@ -1,29 +1,40 @@
 # Custody reconciliation engine
 
+This engine reconciles three funds' records against their custodian's statements every business day, for securities and cash, under US, European and Hong Kong settlement rules. Every break (a difference between the two sides) gets a type, an age and an owner, daily controls confirm that nothing was lost, and a two-page exceptions report shows each open break's age and value. For the largest open break of each type, AI drafts an investigation note for the break's owner.
+
+The data is synthetic and fictional, because no real custody data is public: a generator made one month (October 2026) and **planted 164 breaks and 60 look-alikes on purpose**, with an answer key the engine never reads. That turns "it seems to work" into a score:
+
+| Result | What was measured |
+|---:|:---|
+| **164&nbsp;of&nbsp;164** | planted breaks found, each with the right type, first day and clearing day |
+| **0&nbsp;of&nbsp;60** | look-alikes wrongly flagged as breaks |
+| **0** | false breaks: records flagged where nothing was planted |
+| **5&nbsp;of&nbsp;5** | fresh months (seeds 1 to 5) with the same score |
+| **22&nbsp;of&nbsp;22** | business days on which all three daily controls passed: completeness, shares and cash |
+| **94.6%** | of records matched automatically, month to date. Every record left unmatched belongs to a planted break: far more breaks than real books have, on purpose |
+| **43** | automated tests, a few seconds to run, no API key needed |
+
+The engine is written in Python and SQL, and a Power BI dashboard reads its output. Its Overview page, on the last day of the test month:
+
+[![The dashboard's Overview page: 121 open breaks on 30 October, worth USD 101.1M](docs/dashboard-overview.png)](docs/custody-reconciliation-dashboard.pdf)
+
+**[The dashboard, all five pages (PDF)](docs/custody-reconciliation-dashboard.pdf)** · **[The daily report (PDF, 2 pages)](output/report.pdf)** · [Run it yourself](#run-it-yourself) · [Decisions log](docs/decisions.md)
+
+## Why I built it
+
 Every business day, a fund administrator has to prove that the funds' own books agree with what the custodian bank holds, share by share and cent by cent. Whatever doesn't agree is a break, and someone has to find, explain and fix it. I built this engine to learn how securities services teams do this work, and how automation and AI can accelerate it and improve its accuracy.
 
-It reconciles three funds' records against their custodian's statements every business day, for securities and cash, under US, European and Hong Kong settlement rules. Every break gets a type, an age and an owner, daily controls confirm that nothing was lost, and a two-page exceptions report shows each open break's age and value. For the largest open break of each type, AI drafts an investigation note for the break's owner.
+## The daily report
 
-The data is synthetic and fictional, because no real custody data is public: a generator made one month (October 2026) and **planted 164 breaks and 60 look-alikes on purpose**, with an answer key the engine never reads. That turns "it seems to work" into a score.
+Each day's run ends with a two-page exceptions report: the open breaks by type, age and fund, the day's controls, the engine's score, and the largest open break of each type with the AI's draft note for its owner.
 
-[![First page of the daily reconciliation report, 30 October 2026](docs/report-page1.png)](output/report.pdf)
+<p align="center"><a href="output/report.pdf"><img src="docs/report-page1.png" width="600" alt="First page of the daily reconciliation report, 30 October 2026"></a></p>
 
 **[Read the daily report (PDF, 2 pages)](output/report.pdf)**
 
-## The result
-
-| | |
-|---|---|
-| Planted breaks found | **164 of 164**, each with the right type, first seen on the right day, cleared on the right day |
-| Look-alikes wrongly flagged as breaks | **0 of 60** |
-| False breaks (flagged with nothing planted) | **0** |
-| The same on five fresh months (seeds 1 to 5) | 164 of 164, 0 of 60, 0, every time |
-| Daily controls (completeness, shares, cash) | passed on **22 of 22** business days |
-| Records matched automatically, month to date | 94.6% (the rest are the planted breaks: far more than real books have, on purpose) |
-| Automated tests | 43, in under a second, no API key needed |
 ## The dashboard
 
-A Power BI report reads the engine's export in `output/powerbi/` and shows the test month in five pages.
+A Power BI report reads the engine's export in `output/powerbi/` and shows the test month in five pages. Its Overview page is the picture at the top of this README.
 
 | Page | The question it answers |
 |---|---|
@@ -32,8 +43,6 @@ A Power BI report reads the engine's export in `output/powerbi/` and shows the t
 | Break detail | One break: its row in the register, the records on both sides, its value at each close, Claude's note |
 | Controls | Did the engine's own checks pass every day, and what did the four-eyes rule reject |
 | Engine evaluation | How the engine scored against the answer key |
-
-[![The dashboard's Overview page: 121 open breaks on 30 October, worth USD 101.1M](docs/dashboard-overview.png)](docs/custody-reconciliation-dashboard.pdf)
 
 **[All five pages (PDF)](docs/custody-reconciliation-dashboard.pdf)** · The other pages as pictures: [Break analysis](docs/dashboard-break-analysis.png) · [Break detail](docs/dashboard-break-detail.png) · [Controls](docs/dashboard-controls.png) · [Engine evaluation](docs/dashboard-engine-evaluation.png)
 
