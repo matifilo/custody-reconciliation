@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<!-- One A4 page. The PDF beside it was printed with headless Microsoft Edge, as report.py prints the daily report. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custody reconciliation engine: business case</title>
+<style>
+/* The house style of the daily report (templates/report.html) and the filings review: print first (A4),
+   navy for structure, greys for detail, burnt orange only for exceptions.
+   Fonts: Source Sans 3 for text, Source Serif 4 for the title. */
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: block;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: block;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: block;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.2.8/files/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: block;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.3.1/files/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+
+:root { --ink: #1b2430; --soft: #4d5b69; --faint: #7d8a97; --navy: #0f2a44;
+        --rule: #cfd6dd; --hair: #e3e8ec; --band: #f1f4f6; --flag: #b4461a; --ok: #2c6a45; }
+@page {
+  size: A4; margin: 10mm 14mm 12mm;
+  @bottom-left { content: "All the funds, the custodian, the companies and every record are fictional. A portfolio project, not a production system.";
+                 font: 6.8pt "Source Sans 3", sans-serif; color: #7d8a97; }
+  @bottom-right { content: "github.com/matifilo/custody-reconciliation"; font: 6.8pt "Source Sans 3", sans-serif; color: #7d8a97; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Source Sans 3", "Segoe UI", sans-serif; font-size: 8.4pt; line-height: 1.38; color: var(--ink);
+       background: #fff; font-variant-numeric: lining-nums; font-kerning: normal; }
+@media screen {
+  html { background: #e8ebee; }
+  body { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 10mm 14mm 12mm; box-shadow: 0 2px 16px rgba(0, 0, 0, .12); }
+}
+b, strong { font-weight: 600; }
+
+.mast { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 4pt;
+        border-bottom: 2.2pt solid var(--navy); font-size: 8.2pt; color: var(--soft); }
+.mast strong { font-size: 9.5pt; font-weight: 700; color: var(--navy); margin-right: 5pt; }
+.notice { margin-top: 6pt; padding: 3.6pt 7pt 3.8pt; background: var(--band); border-left: 2.2pt solid var(--navy);
+          font-size: 8pt; line-height: 1.38; color: var(--soft); }
+.notice b { color: var(--navy); font-weight: 700; }
+h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 16.5pt; line-height: 1.18;
+     color: var(--navy); margin: 8pt 0 3pt; max-width: 176mm; text-wrap: balance; }
+.dek { color: var(--soft); max-width: 176mm; }
+
+h2 { font-size: 9.2pt; font-weight: 700; color: var(--navy); padding-bottom: 2.2pt;
+     border-bottom: .6pt solid var(--navy); margin-bottom: 4pt; }
+h2 .n { display: inline-block; min-width: 10pt; color: var(--faint); font-weight: 600; }
+p + p { margin-top: 3pt; }
+.src { font-size: 6.8pt; color: var(--faint); margin-top: 3pt; line-height: 1.35; }
+.src code, .sources code { font-family: inherit; color: var(--soft); }
+figcaption { font-size: 8.2pt; padding-bottom: 2.6pt; border-bottom: .6pt solid var(--navy); margin-bottom: 4pt; }
+figcaption b { color: var(--navy); font-weight: 700; margin-right: 4pt; }
+
+/* key figures, as in the report's side column */
+table.kd { width: 100%; border-collapse: collapse; font-size: 7.7pt; font-variant-numeric: tabular-nums lining-nums; }
+.kd td { padding: 1.7pt 0; border-bottom: .4pt solid var(--hair); text-align: right; white-space: nowrap; vertical-align: top; }
+.kd td:first-child { text-align: left; color: var(--soft); white-space: normal; padding-right: 4pt; }
+.kd td:last-child { font-weight: 600; color: var(--navy); }
+
+/* assumptions: A1 ... A6 */
+ol.assume { list-style: none; font-size: 7.6pt; line-height: 1.34; }
+.assume li { display: grid; grid-template-columns: 13pt minmax(0, 1fr); padding: 1.3pt 0; border-bottom: .4pt solid var(--hair); }
+.assume li:last-child { border-bottom: none; }
+.assume .a { font-weight: 700; color: var(--navy); }
+
+.sources { margin-top: 5pt; padding-top: 3pt; border-top: .6pt solid var(--rule); font-size: 6.8pt; line-height: 1.38; color: var(--faint); }
+.sources b { color: var(--soft); font-weight: 600; }
+
+.nw { white-space: nowrap; }
+
+  /* The page: two exhibits first, then the four levers, then sizing, assumptions and the pilot in three columns. */
+  .exhibits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8mm; margin-top: 14pt; }
+  figure { margin: 0; }
+  .chart { display: block; width: 100%; height: auto; margin-top: 1pt; }
+  .exhibits .src { margin-top: 2pt; font-size: 7pt; }
+
+  section.levers { margin-top: 18pt; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8mm; }
+  .lever { display: grid; grid-template-columns: 25mm minmax(0, 1fr); gap: 0 3mm; padding: 5.5pt 0; border-bottom: .4pt solid var(--hair); }
+  .lever .k { font-weight: 700; color: var(--navy); }
+  .lever .k span { display: block; font-weight: 400; font-size: 7pt; color: var(--faint); }
+  .lever p { font-size: 8.3pt; line-height: 1.38; }
+  .lever p b { color: var(--navy); }
+  .lever .m { font-size: 7.6pt; color: var(--soft); margin-top: 2pt; }
+  .lever .m b { color: var(--soft); font-weight: 600; }
+
+  .three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr); gap: 0 5.5mm; margin-top: 18pt; }
+  .three p { font-size: 8pt; line-height: 1.38; }
+  .three ol.assume { font-size: 7.9pt; }
+  .formula { margin: 3pt 0; padding: 3.5pt 6pt; background: var(--band); font-size: 7.7pt; line-height: 1.45; }
+  .formula b { color: var(--navy); }
+  .formula .op { color: var(--faint); padding: 0 1.5pt; font-weight: 600; }
+  .inputs { color: var(--soft); }
+  .inputs b { color: var(--ink); }
+  .tests { margin-top: 2pt; counter-reset: t; }
+  .tests li { list-style: none; display: grid; grid-template-columns: 10pt minmax(0, 1fr); font-size: 7.9pt; line-height: 1.36;
+              padding: 1.3pt 0; border-bottom: .4pt solid var(--hair); }
+  .tests li:last-child { border-bottom: none; }
+  .tests li::before { counter-increment: t; content: counter(t); font-weight: 700; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div><strong>Custody reconciliation engine</strong>Business case for a custodian or fund administrator</div>
+  <div>Mateusz Filochowski · December 2026</div>
+</header>
+
+<p class="notice"><b>Synthetic data.</b> Three fictional funds and one fictional custodian, October 2026. Every figure here is what the engine did on that data, scored against an answer key of breaks planted on purpose. None is a result from a real bank.</p>
+
+<h1>An engine that flags only real breaks would let a custody team spend its day on them, largest and oldest first</h1>
+<p class="dek">On a synthetic month with 164 planted breaks and 60 <span class="nw">look-alikes</span>, it found every break, flagged nothing else and proved each day that nothing was lost. A one-fund pilot would show what that is worth on real data.</p>
+
+<div class="exhibits">
+  <figure>
+    <figcaption><b>Exhibit 1</b> Each pass clears <span class="nw">look-alikes</span>; none loses a real break</figcaption>
+    <svg class="chart" viewBox="0 0 250 160" role="img" font-family="Source Sans 3, sans-serif" aria-label="After passes 1 to 5, look-alikes still flagged: 60, 40, 20, 0, 0 of 60; records flagged with nothing planted: 48, 48, 48, 48, 0; planted breaks found: 164 of 164 after every pass.">
+<text x="4.00" y="9.00" font-size="7.6" font-weight="600" fill="#1b2430" text-anchor="start">Look-alikes still flagged,</text>
+<text x="4.00" y="18.50" font-size="7.6" font-weight="600" fill="#1b2430" text-anchor="start">of 60</text>
+<line x1="4" x2="118" y1="124" y2="124" stroke="#cfd6dd" stroke-width=".6"/>
+<path d="M9.00 124.00 V37.60 Q9.00 36.00 10.60 36.00 H21.40 Q23.00 36.00 23.00 37.60 V124.00 Z" fill="#b4461a"/>
+<text x="16.00" y="33.00" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">60</text>
+<text x="16.00" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">1</text>
+<path d="M31.50 124.00 V66.93 Q31.50 65.33 33.10 65.33 H43.90 Q45.50 65.33 45.50 66.93 V124.00 Z" fill="#b4461a"/>
+<text x="38.50" y="62.33" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">40</text>
+<text x="38.50" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">2</text>
+<path d="M54.00 124.00 V96.27 Q54.00 94.67 55.60 94.67 H66.40 Q68.00 94.67 68.00 96.27 V124.00 Z" fill="#b4461a"/>
+<text x="61.00" y="91.67" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">20</text>
+<text x="61.00" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">3</text>
+<text x="83.50" y="121.00" font-size="7.6" font-weight="700" fill="#2c6a45" text-anchor="middle">0</text>
+<text x="83.50" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">4</text>
+<text x="106.00" y="121.00" font-size="7.6" font-weight="700" fill="#2c6a45" text-anchor="middle">0</text>
+<text x="106.00" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">5</text>
+<text x="134.00" y="9.00" font-size="7.6" font-weight="600" fill="#1b2430" text-anchor="start">Records flagged with</text>
+<text x="134.00" y="18.50" font-size="7.6" font-weight="600" fill="#1b2430" text-anchor="start">nothing planted</text>
+<line x1="134" x2="248" y1="124" y2="124" stroke="#cfd6dd" stroke-width=".6"/>
+<path d="M139.00 124.00 V55.20 Q139.00 53.60 140.60 53.60 H151.40 Q153.00 53.60 153.00 55.20 V124.00 Z" fill="#b4461a"/>
+<text x="146.00" y="50.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">48</text>
+<text x="146.00" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">1</text>
+<path d="M161.50 124.00 V55.20 Q161.50 53.60 163.10 53.60 H173.90 Q175.50 53.60 175.50 55.20 V124.00 Z" fill="#b4461a"/>
+<text x="168.50" y="50.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">48</text>
+<text x="168.50" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">2</text>
+<path d="M184.00 124.00 V55.20 Q184.00 53.60 185.60 53.60 H196.40 Q198.00 53.60 198.00 55.20 V124.00 Z" fill="#b4461a"/>
+<text x="191.00" y="50.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">48</text>
+<text x="191.00" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">3</text>
+<path d="M206.50 124.00 V55.20 Q206.50 53.60 208.10 53.60 H218.90 Q220.50 53.60 220.50 55.20 V124.00 Z" fill="#b4461a"/>
+<text x="213.50" y="50.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="middle">48</text>
+<text x="213.50" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">4</text>
+<text x="236.00" y="121.00" font-size="7.6" font-weight="700" fill="#2c6a45" text-anchor="middle">0</text>
+<text x="236.00" y="133.00" font-size="7" font-weight="400" fill="#4d5b69" text-anchor="middle">5</text>
+<text x="61.00" y="143.00" font-size="7" font-weight="400" fill="#7d8a97" text-anchor="middle">after pass</text>
+<text x="191.00" y="143.00" font-size="7" font-weight="400" fill="#7d8a97" text-anchor="middle">after pass</text>
+<line x1="4" x2="248" y1="148.5" y2="148.5" stroke="#cfd6dd" stroke-width=".4"/>
+<text x="126.00" y="157.50" font-size="7.6" font-weight="700" fill="#0f2a44" text-anchor="middle">Planted breaks found after every pass: 164 of 164</text>
+</svg>
+    <p class="src">The whole month, matched with one pass, then two, and so on. Passes: 1 exact; 2 cash within tolerance; 3 ticker mapped to ISIN; 4 deliveries added up; 5 dividends, splits and fees paired on what they are.</p>
+  </figure>
+  <figure>
+    <figcaption><b>Exhibit 2</b> Counting breaks and sizing them point to different queues</figcaption>
+    <svg class="chart" viewBox="0 0 250 160" role="img" font-family="Source Sans 3, sans-serif" aria-label="Open breaks on 30 October by team: Fund accounting 71 breaks, USD 49.47 million; Settlements 18 breaks, USD 40.45 million; Treasury 15 breaks, USD 0.04 million; Tax and income 9 breaks, USD 0.11 million; Corporate actions 8 breaks, USD 10.97 million.">
+<text x="72.00" y="9.00" font-size="7.6" font-weight="600" fill="#1b2430" text-anchor="start">Open breaks</text>
+<text x="162.00" y="9.00" font-size="7.6" font-weight="600" fill="#1b2430" text-anchor="start">Their value, USD m</text>
+<line x1="72" x2="72" y1="16" y2="154" stroke="#cfd6dd" stroke-width=".6"/>
+<line x1="162" x2="162" y1="16" y2="154" stroke="#cfd6dd" stroke-width=".6"/>
+<text x="68.00" y="34.60" font-size="7.4" font-weight="400" fill="#1b2430" text-anchor="end">Fund accounting</text>
+<path d="M72.00 26.50 H126.20 Q128.00 26.50 128.00 28.30 V35.70 Q128.00 37.50 126.20 37.50 H72.00 Z" fill="#0f2a44"/>
+<text x="131.00" y="34.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">71</text>
+<path d="M162.00 26.50 H222.20 Q224.00 26.50 224.00 28.30 V35.70 Q224.00 37.50 222.20 37.50 H162.00 Z" fill="#0f2a44"/>
+<text x="227.00" y="34.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">49.5</text>
+<text x="68.00" y="62.60" font-size="7.4" font-weight="400" fill="#1b2430" text-anchor="end">Settlements</text>
+<path d="M72.00 54.50 H84.40 Q86.20 54.50 86.20 56.30 V63.70 Q86.20 65.50 84.40 65.50 H72.00 Z" fill="#0f2a44"/>
+<text x="89.20" y="62.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">18</text>
+<path d="M162.00 54.50 H210.90 Q212.70 54.50 212.70 56.30 V63.70 Q212.70 65.50 210.90 65.50 H162.00 Z" fill="#0f2a44"/>
+<text x="215.70" y="62.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">40.5</text>
+<text x="68.00" y="90.60" font-size="7.4" font-weight="400" fill="#1b2430" text-anchor="end">Treasury</text>
+<path d="M72.00 82.50 H82.03 Q83.83 82.50 83.83 84.30 V91.70 Q83.83 93.50 82.03 93.50 H72.00 Z" fill="#0f2a44"/>
+<text x="86.83" y="90.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">15</text>
+<path d="M162.00 82.50 H162.00 Q162.05 82.50 162.05 82.55 V93.45 Q162.05 93.50 162.00 93.50 H162.00 Z" fill="#0f2a44"/>
+<text x="165.05" y="90.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">0.04</text>
+<text x="68.00" y="118.60" font-size="7.4" font-weight="400" fill="#1b2430" text-anchor="end">Tax and income</text>
+<path d="M72.00 110.50 H77.30 Q79.10 110.50 79.10 112.30 V119.70 Q79.10 121.50 77.30 121.50 H72.00 Z" fill="#0f2a44"/>
+<text x="82.10" y="118.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">9</text>
+<path d="M162.00 110.50 H162.00 Q162.14 110.50 162.14 110.64 V121.36 Q162.14 121.50 162.00 121.50 H162.00 Z" fill="#0f2a44"/>
+<text x="165.14" y="118.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">0.11</text>
+<text x="68.00" y="146.60" font-size="7.4" font-weight="400" fill="#1b2430" text-anchor="end">Corporate actions</text>
+<path d="M72.00 138.50 H76.51 Q78.31 138.50 78.31 140.30 V147.70 Q78.31 149.50 76.51 149.50 H72.00 Z" fill="#0f2a44"/>
+<text x="81.31" y="146.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">8</text>
+<path d="M162.00 138.50 H173.95 Q175.75 138.50 175.75 140.30 V147.70 Q175.75 149.50 173.95 149.50 H162.00 Z" fill="#0f2a44"/>
+<text x="178.75" y="146.60" font-size="7.4" font-weight="600" fill="#1b2430" text-anchor="start">11.0</text>
+</svg>
+    <p class="src">All 121 breaks open on 30 October, by the team that owns each type. Settlements has a quarter of fund accounting's breaks and four-fifths of its value. The 10 largest breaks hold 42% of the USD&nbsp;101.1m.</p>
+  </figure>
+</div>
+
+<section class="levers">
+  <h2>What it would change for a custodian or fund administrator</h2>
+  <div class="grid2">
+    <div class="lever"><div class="k">Capacity<span>real breaks only</span></div>
+      <div><p>Five matching passes clear rounding, tickers, split deliveries, dividends and fees: <b>0&nbsp;of&nbsp;60</b> <span class="nw">look-alikes</span> and <b>0</b> false breaks reached the list.</p>
+      <p class="m"><b>A client would measure:</b> false breaks a day; items cleared per analyst.</p></div></div>
+    <div class="lever"><div class="k">Prioritisation<span>right team, biggest first</span></div>
+      <div><p>Every break gets a type, an age in business days, a size in USD and an owning team, so each team can start with its largest and oldest.</p>
+      <p class="m"><b>A client would measure:</b> aged breaks, by number and by value.</p></div></div>
+    <div class="lever"><div class="k">Control<span>daily proof, four eyes</span></div>
+      <div><p>Completeness, shares and cash proved on <b>22&nbsp;of&nbsp;22</b> days. A closure needs a reason and a second person: four eyes rejected <b>2&nbsp;of&nbsp;5</b> logged lines.</p>
+      <p class="m"><b>A client would measure:</b> days with an unexplained difference; audit findings.</p></div></div>
+    <div class="lever"><div class="k">Investigation<span>AI-drafted, checked</span></div>
+      <div><p>Claude drafts a note for the largest break of each type; code checks every number, date and record id. <b>8&nbsp;of&nbsp;8</b> passed in the first round; a person decides.</p>
+      <p class="m"><b>A client would measure:</b> time from break to first query; share of drafts used.</p></div></div>
+  </div>
+</section>
+
+<div class="three">
+  <section>
+    <h2>How to size it at a client</h2>
+    <p>No savings figure here: it needs a client's volumes and times, which a pilot measures rather than assumes.</p>
+    <p class="formula"><b>Hours released a day</b> <span class="op">=</span> items no longer raised <span class="op">×</span> minutes to clear one <span class="op">+</span> real breaks <span class="op">×</span> minutes saved on the first query</p>
+    <p class="inputs"><b>Inputs:</b> records a day on each side; today's auto-match and false-break rates; minutes per item; open breaks by age and value.</p>
+  </section>
+  <section>
+    <h2>What this assumes</h2>
+    <ol class="assume">
+      <li><span class="a">A1</span><span>Real breaks fall into the nine planted types: the score proves only breaks that were designed.</span></li>
+      <li><span class="a">A2</span><span>The custodian echoes the fund's trade reference.</span></li>
+      <li><span class="a">A3</span><span>A daily pending-trades report tells a late trade from a missing one.</span></li>
+      <li><span class="a">A4</span><span>Feeds map to one layout: SWIFT MT535/536/537/940 or ISO 20022.</span></li>
+      <li><span class="a">A5</span><span>The month's rates are not forecasts: it has far more breaks than real books, and USD&nbsp;101.1m is gross size, not money at risk.</span></li>
+      <li><span class="a">A6</span><span>AI notes pass model-risk review; a person closes every break, as the checker can't catch a made-up cause in words.</span></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Next step: a one-fund pilot</h2>
+    <p>In shadow beside today's process, one fund, one month. Extend it only if all four hold:</p>
+    <ol class="tests">
+      <li>Every break the team finds is on the engine's list.</li>
+      <li>It raises fewer false breaks than today's process.</li>
+      <li>Every open break has a type, age, size and owner each morning.</li>
+      <li>Time from a break to its first query falls.</li>
+    </ol>
+  </section>
+</div>
+
+<p class="sources"><b>Sources in the repo:</b> Exhibit 1, <code>score.py --each-pass</code>; Exhibit 2, <code>output/report.pdf</code>, <code>output/powerbi/fact_breaks.csv</code> and <code>dim_break_type.csv</code>; the score, <code>output/score_summary.csv</code>; controls, <code>output/run_log.csv</code>; four eyes, <code>output/powerbi/fact_resolutions.csv</code>; AI notes, <code>output/notes_log.json</code>.</p>
+
+</body>
+</html>

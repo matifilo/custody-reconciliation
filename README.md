@@ -18,7 +18,7 @@ The engine is written in Python and SQL, and a Power BI dashboard reads its outp
 
 [![The dashboard's Overview page: 121 open breaks on 30 October, worth USD 101.1M](docs/dashboard-overview.png)](docs/custody-reconciliation-dashboard.pdf)
 
-**[The dashboard, all five pages (PDF)](docs/custody-reconciliation-dashboard.pdf)** · **[The daily report (PDF, 2 pages)](output/report.pdf)** · [Run it yourself](#run-it-yourself) · [Decisions log](docs/decisions.md)
+**[The dashboard, all five pages (PDF)](docs/custody-reconciliation-dashboard.pdf)** · **[The daily report (PDF, 2 pages)](output/report.pdf)** · **[The business case (PDF, 1 page)](docs/business-case.pdf)** · [Run it yourself](#run-it-yourself) · [Decisions log](docs/decisions.md)
 
 ## Why I built it
 
@@ -227,7 +227,7 @@ The result is `output/report.pdf`, plus the Power BI files in `output/powerbi/`.
 
 ## About
 
-Built by Mateusz Filochowski, November and December 2026. I decided the scope, which is logged in [`docs/decisions.md`](docs/decisions.md), and built every engine file from guides and code that Claude wrote, running and checking each step; I built the Power BI model and measures the same way. Claude Code wrote the five Power BI report pages directly, and I checked everything it produced. The git history shows the build phase by phase.
+Built by Mateusz Filochowski, November and December 2026. I decided the scope, which is logged in [`docs/decisions.md`](docs/decisions.md), and built every engine file from guides and code that Claude wrote, running and checking each step; I built the Power BI model and measures the same way. Claude Code wrote the five Power BI report pages directly, and I checked everything it produced. For the one-page [business case](docs/business-case.pdf), I set the format and structure and chose the design from three prototypes; Claude Code wrote the text and built the page. The git history shows the build phase by phase.
 All the funds, the custodian, the companies and every record are fictional. This is a portfolio project, not a production system.
 
 [LinkedIn](https://www.linkedin.com/in/mateuszfilochowski)
