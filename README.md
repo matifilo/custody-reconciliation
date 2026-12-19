@@ -227,7 +227,7 @@ The result is `output/report.pdf`, plus the Power BI files in `output/powerbi/`.
 
 ## About
 
-Built by Mateusz Filochowski, November and December 2026. I decided the scope, which is logged in [`docs/decisions.md`](docs/decisions.md), and built every engine file from guides and code that Claude wrote, running and checking each step; I built the Power BI model and measures the same way. I designed and built the five Power BI report pages and the one-page [business case](docs/business-case.pdf) with Claude Code. The git history shows the build phase by phase.
+Built by Mateusz Filochowski, November and December 2026. I designed the engine, the Power BI dashboard and the one-page [business case](docs/business-case.pdf), and built them with Claude Code, checking every step against the data. My scope decisions are logged in [`docs/decisions.md`](docs/decisions.md), and the git history shows the build phase by phase.
 All the funds, the custodian, the companies and every record are fictional. This is a portfolio project, not a production system.
 
 [LinkedIn](https://www.linkedin.com/in/mateuszfilochowski)
